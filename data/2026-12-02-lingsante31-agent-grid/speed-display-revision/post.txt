@@ -1,0 +1,22 @@
+If you're planning a local coding session, here's Cruz's LingSante pack on one GB10: 16.70 tok/s on a short JSON run, with 16.23 and 16.03 tok/s on two near-35k client-shaped turns. All engine-reported.
+
+Setup
+LingSante-3.1-Flash-REXL3-SAGE-1.51bpw from Cruz's pack, with ExllamaV3/TabbyAPI forks, integrated locally on one GB10, TP1, Q4 KV cache, batch size 1, thinking off, 262144 context. All rates are engine-reported PP and TG from captured TabbyAPI usage, separate from independent wire decode or whole-app wall timing.
+
+Short JSON, C1, no added history: 79 actual prompt tokens, 0 cached, 47 generated. PP 125.40 tok/s; TG 16.70 tok/s. That is the highest TG among three JSON repeats, the others at 16.67 and 16.57. That is a 47-token sample, not a theoretical speed ceiling.
+
+After-fill depth ladder, paired engine-reported PP/TG (tok/s) from the same RoCE facts requests, 256 output tokens each and 0 cached:
+8,086 prompt tokens: PP 236.50 / TG 16.44
+32,185: PP 231.56 / TG 16.10
+128,473: PP 196.32 / TG 14.69
+256,961: PP 160.51 / TG 13.18
+JSON and depth are different protocols; the depth table stands on its own.
+
+Client-shaped first turns near 35k, engine-reported PP/TG (tok/s):
+OMP-shaped: 34,750 prompt, 2,048 completion, PP 231.36 / TG 16.23.
+Hermes-shaped: 36,033 prompt, 64 completion, PP 229.31 / TG 16.03.
+These are OMP-/Hermes-shaped single model turns, distinct from full official clients or whole app timing. The output lengths differ explicitly. The 64-token Hermes response was a tool handoff.
+
+These are saved per-turn measurements. Task correctness and completion are separate checks; this presentation adds no new experiments.
+
+Across the after-fill ladder, generation ranged from 16.44 to 13.18 tok/s while input processing ranged from 236.50 to 160.51 tok/s. The near-35k client turns reported about 16 tok/s generation under the same clock family.

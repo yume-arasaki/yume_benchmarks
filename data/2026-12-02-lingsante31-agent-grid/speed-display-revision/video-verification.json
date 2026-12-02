@@ -1,0 +1,186 @@
+{
+  "schema": "benchmark-speed-display-delivery/v2",
+  "fixture": false,
+  "status": "verified",
+  "at": "2026-12-02T20:37:29.259833+00:00",
+  "video": {
+    "source_file": "lingsante-speed-grid-animated.mp4",
+    "sha256": "4c8f221489cd0183078ee0706aa89a555045cc70e34c8b7b4e844666fe56ce0e"
+  },
+  "composition": {
+    "source_file": "index.html",
+    "sha256": "bddf1b00f0ce08779b4702a124544593fb40041ddaeb65408b5fdc0cb736388f"
+  },
+  "facts": {
+    "source_file": "facts.json",
+    "sha256": "4233cd53d3879a267fad641941a0e5d79ad0d36ddd0bd87eca735a46ad3930c3"
+  },
+  "measurement": {
+    "source_file": "measurement.json",
+    "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+  },
+  "format": {
+    "scenes": 1,
+    "cuts": 0,
+    "seconds": 18,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "nb_frames": "540"
+      }
+    ],
+    "format": {
+      "duration": "18.000000",
+      "size": "2683701"
+    }
+  },
+  "check": {
+    "source_file": "94dcae91-14c7-47f7-b268-28db84490a27.json",
+    "sha256": "1a3f5c370928f51f34bfa0111c5073133b68bf202ca9ccbb1e3481ce518645cb"
+  },
+  "seek_verification": {
+    "source_file": "receipt.json",
+    "sha256": "fad20dec0ae8cc0c05ca270869493c84f077428b453f23d2aab4443cdb4a4acd"
+  },
+  "lane_raw_verification": {
+    "source_file": "lane-raw-verification.json",
+    "sha256": "091193ba74ac3a6754565b7db59cb6eba13cac7335ca25af2a8870e7c578f1dc"
+  },
+  "actual_encoded_frames": [
+    {
+      "source_file": "encoded-2.5.png",
+      "sha256": "fcb8b2499770be4fbbe61402e8be08dc30057ed75b6da5fa0c2c74fabd3da80e"
+    },
+    {
+      "source_file": "encoded-6.5.png",
+      "sha256": "0f36eef5baf4ba8571d9450aad2794176e15d9043e2da747f5322e88255517ef"
+    },
+    {
+      "source_file": "encoded-10.png",
+      "sha256": "313c7b3c74c5c6f2c7032a9bd8558fc8d376ed210f5be5083c6ef7ae568867c3"
+    },
+    {
+      "source_file": "encoded-13.5.png",
+      "sha256": "dffb876f7614404a86bffd3110cdb6e1c91b0a3af6ec096523ae1ead1e9cff2c"
+    },
+    {
+      "source_file": "encoded-17.png",
+      "sha256": "a69527f3f92d96ccba666dce9b0a38d59fe00af248c9be289a09b4a98c395d84"
+    }
+  ],
+  "client_results": {
+    "omp": {
+      "status": {
+        "source_file": "status.json",
+        "sha256": "4c528971aa9302ae259a3c676d8e91c0dde78f50fb96c6a512cb96023f70ab23"
+      },
+      "outcome": "measured_deadline",
+      "app_completed": false,
+      "bounded_outcome": {
+        "source_file": "bounded-outcome.json",
+        "sha256": "3d4999b73ddcb41034bcd9a522ba06844e10282668afd71a0987d22623a58c9c"
+      },
+      "browser_verification": {
+        "source_file": "browser-verification.json",
+        "sha256": "53ba57fcb5cb452a0045090d30231782dbb7b50dc90885ebec896cbbe5b3a2ed"
+      },
+      "lineage_only_prior_diagnostic": true,
+      "displayed_timing_source": {
+        "record_id": "canonical-omp-client-omp-shaped-http-35000",
+        "protocol_id": "omp-tower-35k-v1",
+        "actual_prompt_tokens": 34750,
+        "cached_tokens": 0,
+        "completion_tokens": 2048,
+        "completion_cap": 2048,
+        "reported_pp_tok_s": 231.36,
+        "reported_pp_seconds": 150.2,
+        "reported_tg_tok_s": 16.23,
+        "reported_tg_seconds": 126.22,
+        "sources": {
+          "measurement": {
+            "source_file": "measurement.json",
+            "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+          },
+          "row_pointer": "/rows/34",
+          "wire": {
+            "source_file": "e08aefb6fdfa4cd783f79c6b41a245f6.json",
+            "sha256": "4f2559868f1d3b229a2e25bf17e7367d6c20aaba42bec5bc170ff793c3e34c27"
+          },
+          "raw_response": {
+            "source_file": "e08aefb6fdfa4cd783f79c6b41a245f6.bin",
+            "sha256": "ead42caf47c6be2c10114c621a5532f35f59d03fa51ca4ec0e461441377c99bd"
+          }
+        }
+      },
+      "scope": "Displayed speed is the canonical V1 shaped model turn. Prior V4 completion diagnostic retained for history only, not used in speed calculation or eligibility."
+    },
+    "hermes": {
+      "status": {
+        "source_file": "status.json",
+        "sha256": "40ae93ed8521c1c1ac120d49a79990717c4b0fb3884fa157478b06f657c39f18"
+      },
+      "outcome": "cap_limited",
+      "app_completed": false,
+      "lineage_only_prior_diagnostic": true,
+      "displayed_timing_source": {
+        "record_id": "canonical-hermes-client-hermes-shaped-http-35000",
+        "protocol_id": "hermes-research-app-35k-v1",
+        "actual_prompt_tokens": 36033,
+        "cached_tokens": 0,
+        "completion_tokens": 64,
+        "completion_cap": 2048,
+        "reported_pp_tok_s": 229.31,
+        "reported_pp_seconds": 157.14,
+        "reported_tg_tok_s": 16.03,
+        "reported_tg_seconds": 3.99,
+        "sources": {
+          "measurement": {
+            "source_file": "measurement.json",
+            "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+          },
+          "row_pointer": "/rows/35",
+          "wire": {
+            "source_file": "6978cacadc5a44f8ab01ba2410400ac5.json",
+            "sha256": "0d61ef94268e98c14173cb967e45455a0de878a204b44904836b986822f4ca19"
+          },
+          "raw_response": {
+            "source_file": "6978cacadc5a44f8ab01ba2410400ac5.bin",
+            "sha256": "674872b984f3b47c74f8fd6eba3d8055425e855d5829bea66a061aa82a7f3784"
+          }
+        }
+      },
+      "scope": "Displayed speed is the canonical V1 shaped model turn. Prior V4 completion diagnostic retained for history only, not used in speed calculation or eligibility."
+    }
+  },
+  "scope": "Speed-focused presentation of existing canonical timing experiments. Task completion is not a timing eligibility condition. No new inference or serving changes.",
+  "primary_timing_basis": "Engine-reported PP/TG; independent aggregate wire windows labelled separately.",
+  "root_visual_review": "Viewed actual encoded2.5s/10s/17s frames and five seeked phases. All32numericreadouts animate;15panels reveal sequentially;4bars resolve withtheirpairedcounters; header closeswithfiniteemphasis. Sourcevaluesunchanged, onepersistent18-secondconsole.",
+  "craft_warnings": [
+    "Intentional first-frame entrance",
+    "Silent instrument board",
+    "Small provenance metadata"
+  ],
+  "social_posted": false,
+  "motion_verification": {
+    "source_file": "receipt.json",
+    "sha256": "fad20dec0ae8cc0c05ca270869493c84f077428b453f23d2aab4443cdb4a4acd"
+  },
+  "motion_plan": {
+    "source_file": "motion-plan.json",
+    "sha256": "2b19d76d2c40fafb7b3128e0d989d7821018b009dcefb37a6fa172ec6e5a246f"
+  },
+  "workflow_gap": {
+    "source_file": "workflow-gap.json",
+    "sha256": "5465390ed8ff5a4c45c771de1863dd115dcf7c85017aec0b37c311779504800c"
+  }
+}

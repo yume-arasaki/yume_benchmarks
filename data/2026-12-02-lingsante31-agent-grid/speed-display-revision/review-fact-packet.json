@@ -1,0 +1,150 @@
+{
+  "schema": "yume-speed-editorial-evidence/v1",
+  "fixture": false,
+  "status": "verified_saved_speed_sources",
+  "source": {
+    "source_file": "metric-candidates.json",
+    "sha256": "740abf89ccf9f7c993b3ce6f3486d8b394eb832e86b34b760c27ddb9cd5eee16"
+  },
+  "selected_raw_trace_count": 26,
+  "primary_clock_family": "Engine-reported PP(inputprocessing/prefill) and TG(tokengeneration),bothfromcapturedTabbyAPIusage. Notindependentlytimedwiredecode;notwhole-appwall.",
+  "server_formula_source": {
+    "source_file": "server_backends_exllamav3_model.py",
+    "sha256": "e5c6ee00034f32396e8cbc4df1507fe59a71a23db62d88208ef411b249db3049"
+  },
+  "server_definitions": {
+    "PP": "(prompt_tokens - cached_tokens) / backend time_prefill, rounded by server",
+    "TG": "new_tokens / backend time_generate, rounded by server; reported generation counters may include buffered/unexposed tokens",
+    "rounding": "The server rounds phase times separately from rates; dividing already-rounded times need not reproduce its reported rate exactly."
+  },
+  "setup": {
+    "model": "LingSante-3.1-Flash-REXL3-SAGE-1.51bpw",
+    "pack": "vcruz305/LingSante-3.1-Flash-REXL3-SAGE-1.51bpw",
+    "pack_sha": "4b18ced32ba3de0194acb0f26b82b96f82f34030",
+    "engine_sha": "c702887ba7be368e1714339dd755a7c3c9b263d5",
+    "server_sha": "a2898191eed710b55066d699ce829a976b4b3272",
+    "local_recipe_sha256": "7a827bd1e18ed7988b02b11f2339443a74a81991a337dc9cfb846d27b335da37",
+    "config_sha256": "b71bdefe56119cf99f64d0883c69e9f3afbb63d75f791ef70122a2da64f1cf95",
+    "context": 262144,
+    "batch": 1,
+    "cache": "Q4",
+    "thinking": false,
+    "gpu_inventory": "NVIDIA GB10",
+    "gpu_inventory_source": {
+      "source_file": "derived-facts.json",
+      "sha256": "78f33c3b8f967020711a033618294bf0e2c209e17256fe7da552bc7aedc5ef77"
+    },
+    "topology": "TP1 / oneGB10",
+    "credit": "Cruz(vcruz305)weightpack+ExllamaV3/TabbyAPIforks;servingconfigurationintegratedlocally.No dedicatedCruzLingSantelaunchrecipewaslocated."
+  },
+  "JSON_C1": {
+    "record_id": "canonical-json-job-json-c1-r3",
+    "protocol_id": "sparkdash-json-catalog",
+    "actual_prompt_tokens": 79,
+    "cached_tokens": 0,
+    "completion_tokens": 47,
+    "completion_cap": 400,
+    "reported_pp_tok_s": 125.4,
+    "reported_pp_seconds": 0.63,
+    "reported_tg_tok_s": 16.7,
+    "reported_tg_seconds": 2.81,
+    "added_context": "No padded history, not zero prompt:79actualtokens,0cached.",
+    "selection": "Highest server-reported TG of three JSON repeats; not a theoretical model peak",
+    "other_repeat_TG": [
+      16.67,
+      16.57
+    ]
+  },
+  "after_fill": [
+    {
+      "record_id": "canonical-depth_decode-depth-decode-after-fill-8192",
+      "protocol_id": "ctx-decode-256-v1",
+      "actual_prompt_tokens": 8086,
+      "cached_tokens": 0,
+      "completion_tokens": 256,
+      "completion_cap": 256,
+      "reported_pp_tok_s": 236.5,
+      "reported_pp_seconds": 34.19,
+      "reported_tg_tok_s": 16.44,
+      "reported_tg_seconds": 15.57
+    },
+    {
+      "record_id": "canonical-depth_decode-depth-decode-after-fill-32768",
+      "protocol_id": "ctx-decode-256-v1",
+      "actual_prompt_tokens": 32185,
+      "cached_tokens": 0,
+      "completion_tokens": 256,
+      "completion_cap": 256,
+      "reported_pp_tok_s": 231.56,
+      "reported_pp_seconds": 138.99,
+      "reported_tg_tok_s": 16.1,
+      "reported_tg_seconds": 15.91
+    },
+    {
+      "record_id": "canonical-depth_decode-depth-decode-after-fill-131072",
+      "protocol_id": "ctx-decode-256-v1",
+      "actual_prompt_tokens": 128473,
+      "cached_tokens": 0,
+      "completion_tokens": 256,
+      "completion_cap": 256,
+      "reported_pp_tok_s": 196.32,
+      "reported_pp_seconds": 654.4,
+      "reported_tg_tok_s": 14.69,
+      "reported_tg_seconds": 17.43
+    },
+    {
+      "record_id": "canonical-depth_decode-depth-decode-after-fill-262144",
+      "protocol_id": "ctx-decode-256-v1",
+      "actual_prompt_tokens": 256961,
+      "cached_tokens": 0,
+      "completion_tokens": 256,
+      "completion_cap": 256,
+      "reported_pp_tok_s": 160.51,
+      "reported_pp_seconds": 1600.92,
+      "reported_tg_tok_s": 13.18,
+      "reported_tg_seconds": 19.43
+    }
+  ],
+  "client_first_turns": [
+    {
+      "record_id": "canonical-omp-client-omp-shaped-http-35000",
+      "protocol_id": "omp-tower-35k-v1",
+      "actual_prompt_tokens": 34750,
+      "cached_tokens": 0,
+      "completion_tokens": 2048,
+      "completion_cap": 2048,
+      "reported_pp_tok_s": 231.36,
+      "reported_pp_seconds": 150.2,
+      "reported_tg_tok_s": 16.23,
+      "reported_tg_seconds": 126.22
+    },
+    {
+      "record_id": "canonical-hermes-client-hermes-shaped-http-35000",
+      "protocol_id": "hermes-research-app-35k-v1",
+      "actual_prompt_tokens": 36033,
+      "cached_tokens": 0,
+      "completion_tokens": 64,
+      "completion_cap": 2048,
+      "reported_pp_tok_s": 229.31,
+      "reported_pp_seconds": 157.14,
+      "reported_tg_tok_s": 16.03,
+      "reported_tg_seconds": 3.99
+    }
+  ],
+  "client_scope": "CanonicalV1oneOMP-shapedmodelturnandoneHermes-shapedmodelturn,notfullnativeclients. Differenttasks/outputlengths2048vs64explicit;canonicalHermeswashandoffonly,notexecutedExasearch.",
+  "cross_protocol_scope": "JSONandRoCEfactsafter-fillladderaredifferentprotocols.DonotclaimcontrolledpercentagedeltafromJSONoratheoreticalglobalpeak.",
+  "cache_scope": "Capturedcached_tokens0fortheseselectedrequests;noforcedcold/cachecausalexperiment.",
+  "quality_scope": "Taskcompletion/outputqualityseparatefromtiming;noappfailureorwallhero,nofullapp-loopruntimesinthisperformancepost.",
+  "historical_diagnostics": "V4app-completionloopsarenotusedfortheselectedspeeds.Nonewinference/experimentsperformedforredraw.",
+  "energy_optional": {
+    "joules_per_token": 5.012956559218347,
+    "generated_tokens": 47,
+    "scope": "MatchedJSONR3GPU-sensorenvelopeincludingprefillandsampleroverhead,notwallenergy/puredecodeenergy.",
+    "memory_status": "unavailable"
+  },
+  "golden_hook": {
+    "source_file": "hook-pattern-methodology-v3.md",
+    "sha256": "ab65d3e8f004ffe091f6789caf90af6906d1adb5366dbe368599f19697338d1c"
+  },
+  "style": "Humanreaderdecisionorcost;exact3distinct<=280characterhookscreditCruz;noautomaticselection/publication."
+}

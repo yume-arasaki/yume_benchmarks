@@ -1,0 +1,1211 @@
+{
+  "schema": "benchmark-speed-public-receipts/v1",
+  "measurement": {
+    "source_file": "measurement.json",
+    "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+  },
+  "primary_panels": {
+    "primary_clock_family": "ENGINE-REPORTED PP/TG from captured TabbyAPI usage; not independent content-window decode",
+    "top_left_json": {
+      "record_id": "canonical-json-job-json-c1-r3",
+      "protocol_id": "sparkdash-json-catalog",
+      "actual_prompt_tokens": 79,
+      "cached_tokens": 0,
+      "completion_tokens": 47,
+      "completion_cap": 400,
+      "reported_pp_tok_s": 125.4,
+      "reported_pp_seconds": 0.63,
+      "reported_tg_tok_s": 16.7,
+      "reported_tg_seconds": 2.81,
+      "sources": {
+        "measurement": {
+          "source_file": "measurement.json",
+          "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+        },
+        "row_pointer": "/rows/11",
+        "wire": {
+          "source_file": "aeb360bf3a8f4ec980b4e4262ce12bfc.json",
+          "sha256": "1c97f634acfd4f7a5eee38a7e6b509b20decda98deb581c7beca8e9668dd6c76"
+        },
+        "raw_response": {
+          "source_file": "aeb360bf3a8f4ec980b4e4262ce12bfc.bin",
+          "sha256": "4847a093174e65bb52d8b81c102bcdd0965381c524e7f3da54f9c34f6f3de832"
+        }
+      },
+      "title": "JSON / C1 / 0 added context",
+      "statistic": "Highest server-reported TG of three JSON repeats; not a theoretical model peak",
+      "all_repeats": {
+        "maximum": 16.7,
+        "median": 16.67,
+        "minimum": 16.57,
+        "n": 3,
+        "selected_record_id": "canonical-json-job-json-c1-r3",
+        "all_record_ids": [
+          "canonical-json-job-json-c1-r1",
+          "canonical-json-job-json-c1-r2",
+          "canonical-json-job-json-c1-r3"
+        ]
+      },
+      "matched_sensor": {
+        "status": "matched_to_exact_request",
+        "row_pointer": "/rail_observations/14",
+        "source": {
+          "source_file": "f502168847fb472698ef0247f5610f86.json",
+          "sha256": "d7c2f3fe44deccd0da1844cbdacdb1fe9e9e1d92080da117ae83d6e88a604acf"
+        },
+        "wire_ids": [
+          "aeb360bf3a8f4ec980b4e4262ce12bfc"
+        ],
+        "energy_joules": 235.60895828326233,
+        "completion_tokens": 47,
+        "joules_per_token": 5.012956559218347,
+        "sampled_gpu_memory_mib": null,
+        "sample_count": 4,
+        "sample_span_seconds": 3.8572918539866805,
+        "issues": [
+          "spark-1: memory sensor unavailable/incomplete"
+        ],
+        "scope": "GPU sensor envelope including sampler overhead; not wall energy or process-attributed memory",
+        "memory_status": "unavailable; never substitute host RAM, pack size or generated JSON examples"
+      },
+      "display_suggestion": {
+        "tg": "16.70 tok/s",
+        "energy": "5.01 J/tok",
+        "memory": "Unavailable",
+        "sample_note": "47 generated tokens; 79 prompt tokens; max of 3"
+      }
+    },
+    "depth_prefill_and_generation": [
+      {
+        "record_id": "canonical-depth_decode-depth-decode-after-fill-8192",
+        "protocol_id": "ctx-decode-256-v1",
+        "actual_prompt_tokens": 8086,
+        "cached_tokens": 0,
+        "completion_tokens": 256,
+        "completion_cap": 256,
+        "reported_pp_tok_s": 236.5,
+        "reported_pp_seconds": 34.19,
+        "reported_tg_tok_s": 16.44,
+        "reported_tg_seconds": 15.57,
+        "sources": {
+          "measurement": {
+            "source_file": "measurement.json",
+            "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+          },
+          "row_pointer": "/rows/19",
+          "wire": {
+            "source_file": "7e7ee0fb16424404bbb00e188b74d0a3.json",
+            "sha256": "d58873f069da9dd377d369b1adf30747eb0c9a9c4566d3898b5ccad88ac99c70"
+          },
+          "raw_response": {
+            "source_file": "7e7ee0fb16424404bbb00e188b74d0a3.bin",
+            "sha256": "f1350b299571030164bf6617a94232861304043c76f2a419cc4f849253fe3d96"
+          }
+        }
+      },
+      {
+        "record_id": "canonical-depth_decode-depth-decode-after-fill-32768",
+        "protocol_id": "ctx-decode-256-v1",
+        "actual_prompt_tokens": 32185,
+        "cached_tokens": 0,
+        "completion_tokens": 256,
+        "completion_cap": 256,
+        "reported_pp_tok_s": 231.56,
+        "reported_pp_seconds": 138.99,
+        "reported_tg_tok_s": 16.1,
+        "reported_tg_seconds": 15.91,
+        "sources": {
+          "measurement": {
+            "source_file": "measurement.json",
+            "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+          },
+          "row_pointer": "/rows/21",
+          "wire": {
+            "source_file": "85e7cf917997484caebec6794cb5cc45.json",
+            "sha256": "80de937bcd5ba7a5a27799c6c08e3d7a5210cbaed4ca3ae11fdd791b31ffd0ad"
+          },
+          "raw_response": {
+            "source_file": "85e7cf917997484caebec6794cb5cc45.bin",
+            "sha256": "05141f6a0e458bb7e9999dd34ab513d0528cf30bcb140e89bd6c015e3cf10aef"
+          }
+        }
+      },
+      {
+        "record_id": "canonical-depth_decode-depth-decode-after-fill-131072",
+        "protocol_id": "ctx-decode-256-v1",
+        "actual_prompt_tokens": 128473,
+        "cached_tokens": 0,
+        "completion_tokens": 256,
+        "completion_cap": 256,
+        "reported_pp_tok_s": 196.32,
+        "reported_pp_seconds": 654.4,
+        "reported_tg_tok_s": 14.69,
+        "reported_tg_seconds": 17.43,
+        "sources": {
+          "measurement": {
+            "source_file": "measurement.json",
+            "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+          },
+          "row_pointer": "/rows/23",
+          "wire": {
+            "source_file": "32122f594a034b5a8faa80783ec8a942.json",
+            "sha256": "c5b7039b6c209c566113d2b110c86657b14291a81c61bcee2c0cdbd59179b624"
+          },
+          "raw_response": {
+            "source_file": "32122f594a034b5a8faa80783ec8a942.bin",
+            "sha256": "d941e15db23f6f4a4c49a87d2e74f72c4192f24b30be2268e9f3e733e59e56db"
+          }
+        }
+      },
+      {
+        "record_id": "canonical-depth_decode-depth-decode-after-fill-262144",
+        "protocol_id": "ctx-decode-256-v1",
+        "actual_prompt_tokens": 256961,
+        "cached_tokens": 0,
+        "completion_tokens": 256,
+        "completion_cap": 256,
+        "reported_pp_tok_s": 160.51,
+        "reported_pp_seconds": 1600.92,
+        "reported_tg_tok_s": 13.18,
+        "reported_tg_seconds": 19.43,
+        "sources": {
+          "measurement": {
+            "source_file": "measurement.json",
+            "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+          },
+          "row_pointer": "/rows/25",
+          "wire": {
+            "source_file": "b560e2b19f98485aa286fbe979edfc6d.json",
+            "sha256": "e8045923b8944cc5023e6c8eb2875eb919e2528347a82bb073a73c8582b496f6"
+          },
+          "raw_response": {
+            "source_file": "b560e2b19f98485aa286fbe979edfc6d.bin",
+            "sha256": "94ffcf1127ee8647b413fc2e77bbc92c319e3e6b205eac25b0ca17140f718c15"
+          }
+        }
+      }
+    ],
+    "canonical_client_first_turns": [
+      {
+        "record_id": "canonical-omp-client-omp-shaped-http-35000",
+        "protocol_id": "omp-tower-35k-v1",
+        "actual_prompt_tokens": 34750,
+        "cached_tokens": 0,
+        "completion_tokens": 2048,
+        "completion_cap": 2048,
+        "reported_pp_tok_s": 231.36,
+        "reported_pp_seconds": 150.2,
+        "reported_tg_tok_s": 16.23,
+        "reported_tg_seconds": 126.22,
+        "sources": {
+          "measurement": {
+            "source_file": "measurement.json",
+            "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+          },
+          "row_pointer": "/rows/34",
+          "wire": {
+            "source_file": "e08aefb6fdfa4cd783f79c6b41a245f6.json",
+            "sha256": "4f2559868f1d3b229a2e25bf17e7367d6c20aaba42bec5bc170ff793c3e34c27"
+          },
+          "raw_response": {
+            "source_file": "e08aefb6fdfa4cd783f79c6b41a245f6.bin",
+            "sha256": "ead42caf47c6be2c10114c621a5532f35f59d03fa51ca4ec0e461441377c99bd"
+          }
+        }
+      },
+      {
+        "record_id": "canonical-hermes-client-hermes-shaped-http-35000",
+        "protocol_id": "hermes-research-app-35k-v1",
+        "actual_prompt_tokens": 36033,
+        "cached_tokens": 0,
+        "completion_tokens": 64,
+        "completion_cap": 2048,
+        "reported_pp_tok_s": 229.31,
+        "reported_pp_seconds": 157.14,
+        "reported_tg_tok_s": 16.03,
+        "reported_tg_seconds": 3.99,
+        "sources": {
+          "measurement": {
+            "source_file": "measurement.json",
+            "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+          },
+          "row_pointer": "/rows/35",
+          "wire": {
+            "source_file": "6978cacadc5a44f8ab01ba2410400ac5.json",
+            "sha256": "0d61ef94268e98c14173cb967e45455a0de878a204b44904836b986822f4ca19"
+          },
+          "raw_response": {
+            "source_file": "6978cacadc5a44f8ab01ba2410400ac5.bin",
+            "sha256": "674872b984f3b47c74f8fd6eba3d8055425e855d5829bea66a061aa82a7f3784"
+          }
+        }
+      }
+    ],
+    "v4_first_call_alternative": [
+      {
+        "record_id": "v4-omp-call-1",
+        "protocol_id": "omp-real-workload-35k-v4",
+        "actual_prompt_tokens": 35484,
+        "cached_tokens": 0,
+        "completion_tokens": 33,
+        "completion_cap": 8192,
+        "reported_pp_tok_s": 232.26,
+        "reported_pp_seconds": 152.78,
+        "reported_tg_tok_s": 16.0,
+        "reported_tg_seconds": 2.06,
+        "sources": {
+          "wire": {
+            "source_file": "95af8cb9d3a1403497aa4cd53dc8a1b2.json",
+            "sha256": "7a78ad6ebc40298c39aa83265a99a16618b8772b535a70b28f8b9e1b1e8d291b"
+          },
+          "raw_response": {
+            "source_file": "95af8cb9d3a1403497aa4cd53dc8a1b2.bin",
+            "sha256": "0f62d1911a67a05f9a175fe703e44040069b5fdf02db4da069a6e1edf4ac4892"
+          },
+          "request": {
+            "source_file": "001-request.json",
+            "sha256": "75ccdf2bfe40676c108796e07f0fdf9fa02730a35fe1fc6aa8e61ed4c10e2cad"
+          },
+          "response": {
+            "source_file": "001-response.json",
+            "sha256": "9397d7b1028d29d20231ede871b1b5893461b33e35cc5a02e046db7a35e4e4ab"
+          },
+          "contract": {
+            "source_file": "contract.json",
+            "sha256": "750d5b7bb4f74b4d5554a957e39ecec988566ad06abbb96128c52c597dcaae76"
+          }
+        }
+      },
+      {
+        "record_id": "v4-hermes-call-1",
+        "protocol_id": "hermes-real-workload-35k-v4",
+        "actual_prompt_tokens": 36134,
+        "cached_tokens": 0,
+        "completion_tokens": 85,
+        "completion_cap": 8192,
+        "reported_pp_tok_s": 232.0,
+        "reported_pp_seconds": 155.75,
+        "reported_tg_tok_s": 16.02,
+        "reported_tg_seconds": 5.31,
+        "sources": {
+          "wire": {
+            "source_file": "74214f425f60420a81fef491d612b6fa.json",
+            "sha256": "ca4af642870e3fae592b713be96b202162a92e4543f4eab7b2a0ad29f9a3b91f"
+          },
+          "raw_response": {
+            "source_file": "74214f425f60420a81fef491d612b6fa.bin",
+            "sha256": "5c43136e9a1e88f4130e84a5198962b6856b77d879eef86e25b0af41a556844c"
+          },
+          "request": {
+            "source_file": "001-request.json",
+            "sha256": "548b7ce4a8f355a28b684c128dd20b18d7c9532fd5b7bce6449113ca54bdb21c"
+          },
+          "response": {
+            "source_file": "001-response.json",
+            "sha256": "37c3fa0b67bf1d1931ffb627d8b4e33f4106391b1f070e52b62948ecb8e558ab"
+          },
+          "contract": {
+            "source_file": "contract.json",
+            "sha256": "ec40c7a7c24b663c1d45e1ad3cdf94f50d684cede5f254dd0439438006259932"
+          }
+        }
+      }
+    ],
+    "selection_policy": "Use BOTH canonical V1 client first turns for the primary client axis. Do not mix a V1 client row with a V4 multi-turn wall. Task completion is not required for timing. Use PP/TG labels explicitly.",
+    "independent_wire_policy": "All independent wire values remain separately source-pinned below. Do not mix JSON wire18.08 with reported client TG16.23/16.03 on an unlabeled common scale."
+  },
+  "glyph_values": {
+    "json_tg": 16.7,
+    "json_energy": 5.012956559218347,
+    "c1_aggregate": 16.659233659520943,
+    "c128_aggregate": 16.3718877353149,
+    "context": 262144,
+    "job_prose": 16.71,
+    "job_code": 16.61,
+    "job_structured": 16.71,
+    "job_maths": 16.56,
+    "job_tools": 16.53,
+    "depth_0_tg": 16.44,
+    "depth_0_pp": 236.5,
+    "depth_1_tg": 16.1,
+    "depth_1_pp": 231.56,
+    "depth_2_tg": 14.69,
+    "depth_2_pp": 196.32,
+    "depth_3_tg": 13.18,
+    "depth_3_pp": 160.51,
+    "omp_tg": 16.23,
+    "omp_pp": 231.36,
+    "hermes_tg": 16.03,
+    "hermes_pp": 229.31,
+    "json_prompt": 79,
+    "json_generated": 47,
+    "depth_0_prompt": 8086,
+    "depth_1_prompt": 32185,
+    "depth_2_prompt": 128473,
+    "depth_3_prompt": 256961,
+    "omp_prompt": 34750,
+    "omp_generated": 2048,
+    "hermes_prompt": 36033,
+    "hermes_generated": 64
+  },
+  "glyph_sources": {
+    "json_tg": {
+      "record_id": "canonical-json-job-json-c1-r3",
+      "protocol_id": "sparkdash-json-catalog",
+      "actual_prompt_tokens": 79,
+      "cached_tokens": 0,
+      "completion_tokens": 47,
+      "completion_cap": 400,
+      "reported_pp_tok_s": 125.4,
+      "reported_pp_seconds": 0.63,
+      "reported_tg_tok_s": 16.7,
+      "reported_tg_seconds": 2.81,
+      "sources": {
+        "measurement": {
+          "source_file": "measurement.json",
+          "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+        },
+        "row_pointer": "/rows/11",
+        "wire": {
+          "source_file": "aeb360bf3a8f4ec980b4e4262ce12bfc.json",
+          "sha256": "1c97f634acfd4f7a5eee38a7e6b509b20decda98deb581c7beca8e9668dd6c76"
+        },
+        "raw_response": {
+          "source_file": "aeb360bf3a8f4ec980b4e4262ce12bfc.bin",
+          "sha256": "4847a093174e65bb52d8b81c102bcdd0965381c524e7f3da54f9c34f6f3de832"
+        }
+      },
+      "title": "JSON / C1 / 0 added context",
+      "statistic": "Highest server-reported TG of three JSON repeats; not a theoretical model peak",
+      "all_repeats": {
+        "maximum": 16.7,
+        "median": 16.67,
+        "minimum": 16.57,
+        "n": 3,
+        "selected_record_id": "canonical-json-job-json-c1-r3",
+        "all_record_ids": [
+          "canonical-json-job-json-c1-r1",
+          "canonical-json-job-json-c1-r2",
+          "canonical-json-job-json-c1-r3"
+        ]
+      },
+      "matched_sensor": {
+        "status": "matched_to_exact_request",
+        "row_pointer": "/rail_observations/14",
+        "source": {
+          "source_file": "f502168847fb472698ef0247f5610f86.json",
+          "sha256": "d7c2f3fe44deccd0da1844cbdacdb1fe9e9e1d92080da117ae83d6e88a604acf"
+        },
+        "wire_ids": [
+          "aeb360bf3a8f4ec980b4e4262ce12bfc"
+        ],
+        "energy_joules": 235.60895828326233,
+        "completion_tokens": 47,
+        "joules_per_token": 5.012956559218347,
+        "sampled_gpu_memory_mib": null,
+        "sample_count": 4,
+        "sample_span_seconds": 3.8572918539866805,
+        "issues": [
+          "spark-1: memory sensor unavailable/incomplete"
+        ],
+        "scope": "GPU sensor envelope including sampler overhead; not wall energy or process-attributed memory",
+        "memory_status": "unavailable; never substitute host RAM, pack size or generated JSON examples"
+      },
+      "display_suggestion": {
+        "tg": "16.70 tok/s",
+        "energy": "5.01 J/tok",
+        "memory": "Unavailable",
+        "sample_note": "47 generated tokens; 79 prompt tokens; max of 3"
+      }
+    },
+    "json_energy": {
+      "status": "matched_to_exact_request",
+      "row_pointer": "/rail_observations/14",
+      "source": {
+        "source_file": "f502168847fb472698ef0247f5610f86.json",
+        "sha256": "d7c2f3fe44deccd0da1844cbdacdb1fe9e9e1d92080da117ae83d6e88a604acf"
+      },
+      "wire_ids": [
+        "aeb360bf3a8f4ec980b4e4262ce12bfc"
+      ],
+      "energy_joules": 235.60895828326233,
+      "completion_tokens": 47,
+      "joules_per_token": 5.012956559218347,
+      "sampled_gpu_memory_mib": null,
+      "sample_count": 4,
+      "sample_span_seconds": 3.8572918539866805,
+      "issues": [
+        "spark-1: memory sensor unavailable/incomplete"
+      ],
+      "scope": "GPU sensor envelope including sampler overhead; not wall energy or process-attributed memory",
+      "memory_status": "unavailable; never substitute host RAM, pack size or generated JSON examples"
+    },
+    "c1_aggregate": {
+      "measurement": {
+        "source_file": "measurement.json",
+        "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+      },
+      "pointer": "/concurrency_rungs/0/decode_tok_s",
+      "clock": "Independent aggregate wire generation window"
+    },
+    "c128_aggregate": {
+      "measurement": {
+        "source_file": "measurement.json",
+        "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+      },
+      "pointer": "/concurrency_rungs/7/decode_tok_s",
+      "clock": "Independent aggregate wire generation window"
+    },
+    "context": {
+      "target": "sha256:ba8f4d021d2d2e4d623c76913929d6f5a4c118a93bc1963b4a7bbb3f1938ef00",
+      "field": "target.max_model_len"
+    },
+    "job_prose": {
+      "measurement": {
+        "source_file": "measurement.json",
+        "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+      },
+      "pointer": "/rows/3/observation/usage/completion_tokens_per_sec",
+      "wire": "[private source location omitted; SHA-256 anchors retained]",
+      "scope": "R1 engine-reported TG, timing only"
+    },
+    "job_code": {
+      "measurement": {
+        "source_file": "measurement.json",
+        "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+      },
+      "pointer": "/rows/6/observation/usage/completion_tokens_per_sec",
+      "wire": "[private source location omitted; SHA-256 anchors retained]",
+      "scope": "R1 engine-reported TG, timing only"
+    },
+    "job_structured": {
+      "measurement": {
+        "source_file": "measurement.json",
+        "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+      },
+      "pointer": "/rows/0/observation/usage/completion_tokens_per_sec",
+      "wire": "[private source location omitted; SHA-256 anchors retained]",
+      "scope": "R1 engine-reported TG, timing only"
+    },
+    "job_maths": {
+      "measurement": {
+        "source_file": "measurement.json",
+        "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+      },
+      "pointer": "/rows/12/observation/usage/completion_tokens_per_sec",
+      "wire": "[private source location omitted; SHA-256 anchors retained]",
+      "scope": "R1 engine-reported TG, timing only"
+    },
+    "job_tools": {
+      "measurement": {
+        "source_file": "measurement.json",
+        "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+      },
+      "pointer": "/rows/15/observation/usage/completion_tokens_per_sec",
+      "wire": "[private source location omitted; SHA-256 anchors retained]",
+      "scope": "R1 engine-reported TG, timing only"
+    },
+    "depth_0_tg": {
+      "record_id": "canonical-depth_decode-depth-decode-after-fill-8192",
+      "protocol_id": "ctx-decode-256-v1",
+      "actual_prompt_tokens": 8086,
+      "cached_tokens": 0,
+      "completion_tokens": 256,
+      "completion_cap": 256,
+      "reported_pp_tok_s": 236.5,
+      "reported_pp_seconds": 34.19,
+      "reported_tg_tok_s": 16.44,
+      "reported_tg_seconds": 15.57,
+      "sources": {
+        "measurement": {
+          "source_file": "measurement.json",
+          "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+        },
+        "row_pointer": "/rows/19",
+        "wire": {
+          "source_file": "7e7ee0fb16424404bbb00e188b74d0a3.json",
+          "sha256": "d58873f069da9dd377d369b1adf30747eb0c9a9c4566d3898b5ccad88ac99c70"
+        },
+        "raw_response": {
+          "source_file": "7e7ee0fb16424404bbb00e188b74d0a3.bin",
+          "sha256": "f1350b299571030164bf6617a94232861304043c76f2a419cc4f849253fe3d96"
+        }
+      }
+    },
+    "depth_0_pp": {
+      "record_id": "canonical-depth_decode-depth-decode-after-fill-8192",
+      "protocol_id": "ctx-decode-256-v1",
+      "actual_prompt_tokens": 8086,
+      "cached_tokens": 0,
+      "completion_tokens": 256,
+      "completion_cap": 256,
+      "reported_pp_tok_s": 236.5,
+      "reported_pp_seconds": 34.19,
+      "reported_tg_tok_s": 16.44,
+      "reported_tg_seconds": 15.57,
+      "sources": {
+        "measurement": {
+          "source_file": "measurement.json",
+          "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+        },
+        "row_pointer": "/rows/19",
+        "wire": {
+          "source_file": "7e7ee0fb16424404bbb00e188b74d0a3.json",
+          "sha256": "d58873f069da9dd377d369b1adf30747eb0c9a9c4566d3898b5ccad88ac99c70"
+        },
+        "raw_response": {
+          "source_file": "7e7ee0fb16424404bbb00e188b74d0a3.bin",
+          "sha256": "f1350b299571030164bf6617a94232861304043c76f2a419cc4f849253fe3d96"
+        }
+      }
+    },
+    "depth_1_tg": {
+      "record_id": "canonical-depth_decode-depth-decode-after-fill-32768",
+      "protocol_id": "ctx-decode-256-v1",
+      "actual_prompt_tokens": 32185,
+      "cached_tokens": 0,
+      "completion_tokens": 256,
+      "completion_cap": 256,
+      "reported_pp_tok_s": 231.56,
+      "reported_pp_seconds": 138.99,
+      "reported_tg_tok_s": 16.1,
+      "reported_tg_seconds": 15.91,
+      "sources": {
+        "measurement": {
+          "source_file": "measurement.json",
+          "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+        },
+        "row_pointer": "/rows/21",
+        "wire": {
+          "source_file": "85e7cf917997484caebec6794cb5cc45.json",
+          "sha256": "80de937bcd5ba7a5a27799c6c08e3d7a5210cbaed4ca3ae11fdd791b31ffd0ad"
+        },
+        "raw_response": {
+          "source_file": "85e7cf917997484caebec6794cb5cc45.bin",
+          "sha256": "05141f6a0e458bb7e9999dd34ab513d0528cf30bcb140e89bd6c015e3cf10aef"
+        }
+      }
+    },
+    "depth_1_pp": {
+      "record_id": "canonical-depth_decode-depth-decode-after-fill-32768",
+      "protocol_id": "ctx-decode-256-v1",
+      "actual_prompt_tokens": 32185,
+      "cached_tokens": 0,
+      "completion_tokens": 256,
+      "completion_cap": 256,
+      "reported_pp_tok_s": 231.56,
+      "reported_pp_seconds": 138.99,
+      "reported_tg_tok_s": 16.1,
+      "reported_tg_seconds": 15.91,
+      "sources": {
+        "measurement": {
+          "source_file": "measurement.json",
+          "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+        },
+        "row_pointer": "/rows/21",
+        "wire": {
+          "source_file": "85e7cf917997484caebec6794cb5cc45.json",
+          "sha256": "80de937bcd5ba7a5a27799c6c08e3d7a5210cbaed4ca3ae11fdd791b31ffd0ad"
+        },
+        "raw_response": {
+          "source_file": "85e7cf917997484caebec6794cb5cc45.bin",
+          "sha256": "05141f6a0e458bb7e9999dd34ab513d0528cf30bcb140e89bd6c015e3cf10aef"
+        }
+      }
+    },
+    "depth_2_tg": {
+      "record_id": "canonical-depth_decode-depth-decode-after-fill-131072",
+      "protocol_id": "ctx-decode-256-v1",
+      "actual_prompt_tokens": 128473,
+      "cached_tokens": 0,
+      "completion_tokens": 256,
+      "completion_cap": 256,
+      "reported_pp_tok_s": 196.32,
+      "reported_pp_seconds": 654.4,
+      "reported_tg_tok_s": 14.69,
+      "reported_tg_seconds": 17.43,
+      "sources": {
+        "measurement": {
+          "source_file": "measurement.json",
+          "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+        },
+        "row_pointer": "/rows/23",
+        "wire": {
+          "source_file": "32122f594a034b5a8faa80783ec8a942.json",
+          "sha256": "c5b7039b6c209c566113d2b110c86657b14291a81c61bcee2c0cdbd59179b624"
+        },
+        "raw_response": {
+          "source_file": "32122f594a034b5a8faa80783ec8a942.bin",
+          "sha256": "d941e15db23f6f4a4c49a87d2e74f72c4192f24b30be2268e9f3e733e59e56db"
+        }
+      }
+    },
+    "depth_2_pp": {
+      "record_id": "canonical-depth_decode-depth-decode-after-fill-131072",
+      "protocol_id": "ctx-decode-256-v1",
+      "actual_prompt_tokens": 128473,
+      "cached_tokens": 0,
+      "completion_tokens": 256,
+      "completion_cap": 256,
+      "reported_pp_tok_s": 196.32,
+      "reported_pp_seconds": 654.4,
+      "reported_tg_tok_s": 14.69,
+      "reported_tg_seconds": 17.43,
+      "sources": {
+        "measurement": {
+          "source_file": "measurement.json",
+          "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+        },
+        "row_pointer": "/rows/23",
+        "wire": {
+          "source_file": "32122f594a034b5a8faa80783ec8a942.json",
+          "sha256": "c5b7039b6c209c566113d2b110c86657b14291a81c61bcee2c0cdbd59179b624"
+        },
+        "raw_response": {
+          "source_file": "32122f594a034b5a8faa80783ec8a942.bin",
+          "sha256": "d941e15db23f6f4a4c49a87d2e74f72c4192f24b30be2268e9f3e733e59e56db"
+        }
+      }
+    },
+    "depth_3_tg": {
+      "record_id": "canonical-depth_decode-depth-decode-after-fill-262144",
+      "protocol_id": "ctx-decode-256-v1",
+      "actual_prompt_tokens": 256961,
+      "cached_tokens": 0,
+      "completion_tokens": 256,
+      "completion_cap": 256,
+      "reported_pp_tok_s": 160.51,
+      "reported_pp_seconds": 1600.92,
+      "reported_tg_tok_s": 13.18,
+      "reported_tg_seconds": 19.43,
+      "sources": {
+        "measurement": {
+          "source_file": "measurement.json",
+          "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+        },
+        "row_pointer": "/rows/25",
+        "wire": {
+          "source_file": "b560e2b19f98485aa286fbe979edfc6d.json",
+          "sha256": "e8045923b8944cc5023e6c8eb2875eb919e2528347a82bb073a73c8582b496f6"
+        },
+        "raw_response": {
+          "source_file": "b560e2b19f98485aa286fbe979edfc6d.bin",
+          "sha256": "94ffcf1127ee8647b413fc2e77bbc92c319e3e6b205eac25b0ca17140f718c15"
+        }
+      }
+    },
+    "depth_3_pp": {
+      "record_id": "canonical-depth_decode-depth-decode-after-fill-262144",
+      "protocol_id": "ctx-decode-256-v1",
+      "actual_prompt_tokens": 256961,
+      "cached_tokens": 0,
+      "completion_tokens": 256,
+      "completion_cap": 256,
+      "reported_pp_tok_s": 160.51,
+      "reported_pp_seconds": 1600.92,
+      "reported_tg_tok_s": 13.18,
+      "reported_tg_seconds": 19.43,
+      "sources": {
+        "measurement": {
+          "source_file": "measurement.json",
+          "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+        },
+        "row_pointer": "/rows/25",
+        "wire": {
+          "source_file": "b560e2b19f98485aa286fbe979edfc6d.json",
+          "sha256": "e8045923b8944cc5023e6c8eb2875eb919e2528347a82bb073a73c8582b496f6"
+        },
+        "raw_response": {
+          "source_file": "b560e2b19f98485aa286fbe979edfc6d.bin",
+          "sha256": "94ffcf1127ee8647b413fc2e77bbc92c319e3e6b205eac25b0ca17140f718c15"
+        }
+      }
+    },
+    "omp_tg": {
+      "record_id": "canonical-omp-client-omp-shaped-http-35000",
+      "protocol_id": "omp-tower-35k-v1",
+      "actual_prompt_tokens": 34750,
+      "cached_tokens": 0,
+      "completion_tokens": 2048,
+      "completion_cap": 2048,
+      "reported_pp_tok_s": 231.36,
+      "reported_pp_seconds": 150.2,
+      "reported_tg_tok_s": 16.23,
+      "reported_tg_seconds": 126.22,
+      "sources": {
+        "measurement": {
+          "source_file": "measurement.json",
+          "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+        },
+        "row_pointer": "/rows/34",
+        "wire": {
+          "source_file": "e08aefb6fdfa4cd783f79c6b41a245f6.json",
+          "sha256": "4f2559868f1d3b229a2e25bf17e7367d6c20aaba42bec5bc170ff793c3e34c27"
+        },
+        "raw_response": {
+          "source_file": "e08aefb6fdfa4cd783f79c6b41a245f6.bin",
+          "sha256": "ead42caf47c6be2c10114c621a5532f35f59d03fa51ca4ec0e461441377c99bd"
+        }
+      }
+    },
+    "omp_pp": {
+      "record_id": "canonical-omp-client-omp-shaped-http-35000",
+      "protocol_id": "omp-tower-35k-v1",
+      "actual_prompt_tokens": 34750,
+      "cached_tokens": 0,
+      "completion_tokens": 2048,
+      "completion_cap": 2048,
+      "reported_pp_tok_s": 231.36,
+      "reported_pp_seconds": 150.2,
+      "reported_tg_tok_s": 16.23,
+      "reported_tg_seconds": 126.22,
+      "sources": {
+        "measurement": {
+          "source_file": "measurement.json",
+          "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+        },
+        "row_pointer": "/rows/34",
+        "wire": {
+          "source_file": "e08aefb6fdfa4cd783f79c6b41a245f6.json",
+          "sha256": "4f2559868f1d3b229a2e25bf17e7367d6c20aaba42bec5bc170ff793c3e34c27"
+        },
+        "raw_response": {
+          "source_file": "e08aefb6fdfa4cd783f79c6b41a245f6.bin",
+          "sha256": "ead42caf47c6be2c10114c621a5532f35f59d03fa51ca4ec0e461441377c99bd"
+        }
+      }
+    },
+    "hermes_tg": {
+      "record_id": "canonical-hermes-client-hermes-shaped-http-35000",
+      "protocol_id": "hermes-research-app-35k-v1",
+      "actual_prompt_tokens": 36033,
+      "cached_tokens": 0,
+      "completion_tokens": 64,
+      "completion_cap": 2048,
+      "reported_pp_tok_s": 229.31,
+      "reported_pp_seconds": 157.14,
+      "reported_tg_tok_s": 16.03,
+      "reported_tg_seconds": 3.99,
+      "sources": {
+        "measurement": {
+          "source_file": "measurement.json",
+          "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+        },
+        "row_pointer": "/rows/35",
+        "wire": {
+          "source_file": "6978cacadc5a44f8ab01ba2410400ac5.json",
+          "sha256": "0d61ef94268e98c14173cb967e45455a0de878a204b44904836b986822f4ca19"
+        },
+        "raw_response": {
+          "source_file": "6978cacadc5a44f8ab01ba2410400ac5.bin",
+          "sha256": "674872b984f3b47c74f8fd6eba3d8055425e855d5829bea66a061aa82a7f3784"
+        }
+      }
+    },
+    "hermes_pp": {
+      "record_id": "canonical-hermes-client-hermes-shaped-http-35000",
+      "protocol_id": "hermes-research-app-35k-v1",
+      "actual_prompt_tokens": 36033,
+      "cached_tokens": 0,
+      "completion_tokens": 64,
+      "completion_cap": 2048,
+      "reported_pp_tok_s": 229.31,
+      "reported_pp_seconds": 157.14,
+      "reported_tg_tok_s": 16.03,
+      "reported_tg_seconds": 3.99,
+      "sources": {
+        "measurement": {
+          "source_file": "measurement.json",
+          "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+        },
+        "row_pointer": "/rows/35",
+        "wire": {
+          "source_file": "6978cacadc5a44f8ab01ba2410400ac5.json",
+          "sha256": "0d61ef94268e98c14173cb967e45455a0de878a204b44904836b986822f4ca19"
+        },
+        "raw_response": {
+          "source_file": "6978cacadc5a44f8ab01ba2410400ac5.bin",
+          "sha256": "674872b984f3b47c74f8fd6eba3d8055425e855d5829bea66a061aa82a7f3784"
+        }
+      }
+    },
+    "json_prompt": {
+      "record_id": "canonical-json-job-json-c1-r3",
+      "protocol_id": "sparkdash-json-catalog",
+      "actual_prompt_tokens": 79,
+      "cached_tokens": 0,
+      "completion_tokens": 47,
+      "completion_cap": 400,
+      "reported_pp_tok_s": 125.4,
+      "reported_pp_seconds": 0.63,
+      "reported_tg_tok_s": 16.7,
+      "reported_tg_seconds": 2.81,
+      "sources": {
+        "measurement": {
+          "source_file": "measurement.json",
+          "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+        },
+        "row_pointer": "/rows/11",
+        "wire": {
+          "source_file": "aeb360bf3a8f4ec980b4e4262ce12bfc.json",
+          "sha256": "1c97f634acfd4f7a5eee38a7e6b509b20decda98deb581c7beca8e9668dd6c76"
+        },
+        "raw_response": {
+          "source_file": "aeb360bf3a8f4ec980b4e4262ce12bfc.bin",
+          "sha256": "4847a093174e65bb52d8b81c102bcdd0965381c524e7f3da54f9c34f6f3de832"
+        }
+      },
+      "title": "JSON / C1 / 0 added context",
+      "statistic": "Highest server-reported TG of three JSON repeats; not a theoretical model peak",
+      "all_repeats": {
+        "maximum": 16.7,
+        "median": 16.67,
+        "minimum": 16.57,
+        "n": 3,
+        "selected_record_id": "canonical-json-job-json-c1-r3",
+        "all_record_ids": [
+          "canonical-json-job-json-c1-r1",
+          "canonical-json-job-json-c1-r2",
+          "canonical-json-job-json-c1-r3"
+        ]
+      },
+      "matched_sensor": {
+        "status": "matched_to_exact_request",
+        "row_pointer": "/rail_observations/14",
+        "source": {
+          "source_file": "f502168847fb472698ef0247f5610f86.json",
+          "sha256": "d7c2f3fe44deccd0da1844cbdacdb1fe9e9e1d92080da117ae83d6e88a604acf"
+        },
+        "wire_ids": [
+          "aeb360bf3a8f4ec980b4e4262ce12bfc"
+        ],
+        "energy_joules": 235.60895828326233,
+        "completion_tokens": 47,
+        "joules_per_token": 5.012956559218347,
+        "sampled_gpu_memory_mib": null,
+        "sample_count": 4,
+        "sample_span_seconds": 3.8572918539866805,
+        "issues": [
+          "spark-1: memory sensor unavailable/incomplete"
+        ],
+        "scope": "GPU sensor envelope including sampler overhead; not wall energy or process-attributed memory",
+        "memory_status": "unavailable; never substitute host RAM, pack size or generated JSON examples"
+      },
+      "display_suggestion": {
+        "tg": "16.70 tok/s",
+        "energy": "5.01 J/tok",
+        "memory": "Unavailable",
+        "sample_note": "47 generated tokens; 79 prompt tokens; max of 3"
+      }
+    },
+    "json_generated": {
+      "record_id": "canonical-json-job-json-c1-r3",
+      "protocol_id": "sparkdash-json-catalog",
+      "actual_prompt_tokens": 79,
+      "cached_tokens": 0,
+      "completion_tokens": 47,
+      "completion_cap": 400,
+      "reported_pp_tok_s": 125.4,
+      "reported_pp_seconds": 0.63,
+      "reported_tg_tok_s": 16.7,
+      "reported_tg_seconds": 2.81,
+      "sources": {
+        "measurement": {
+          "source_file": "measurement.json",
+          "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+        },
+        "row_pointer": "/rows/11",
+        "wire": {
+          "source_file": "aeb360bf3a8f4ec980b4e4262ce12bfc.json",
+          "sha256": "1c97f634acfd4f7a5eee38a7e6b509b20decda98deb581c7beca8e9668dd6c76"
+        },
+        "raw_response": {
+          "source_file": "aeb360bf3a8f4ec980b4e4262ce12bfc.bin",
+          "sha256": "4847a093174e65bb52d8b81c102bcdd0965381c524e7f3da54f9c34f6f3de832"
+        }
+      },
+      "title": "JSON / C1 / 0 added context",
+      "statistic": "Highest server-reported TG of three JSON repeats; not a theoretical model peak",
+      "all_repeats": {
+        "maximum": 16.7,
+        "median": 16.67,
+        "minimum": 16.57,
+        "n": 3,
+        "selected_record_id": "canonical-json-job-json-c1-r3",
+        "all_record_ids": [
+          "canonical-json-job-json-c1-r1",
+          "canonical-json-job-json-c1-r2",
+          "canonical-json-job-json-c1-r3"
+        ]
+      },
+      "matched_sensor": {
+        "status": "matched_to_exact_request",
+        "row_pointer": "/rail_observations/14",
+        "source": {
+          "source_file": "f502168847fb472698ef0247f5610f86.json",
+          "sha256": "d7c2f3fe44deccd0da1844cbdacdb1fe9e9e1d92080da117ae83d6e88a604acf"
+        },
+        "wire_ids": [
+          "aeb360bf3a8f4ec980b4e4262ce12bfc"
+        ],
+        "energy_joules": 235.60895828326233,
+        "completion_tokens": 47,
+        "joules_per_token": 5.012956559218347,
+        "sampled_gpu_memory_mib": null,
+        "sample_count": 4,
+        "sample_span_seconds": 3.8572918539866805,
+        "issues": [
+          "spark-1: memory sensor unavailable/incomplete"
+        ],
+        "scope": "GPU sensor envelope including sampler overhead; not wall energy or process-attributed memory",
+        "memory_status": "unavailable; never substitute host RAM, pack size or generated JSON examples"
+      },
+      "display_suggestion": {
+        "tg": "16.70 tok/s",
+        "energy": "5.01 J/tok",
+        "memory": "Unavailable",
+        "sample_note": "47 generated tokens; 79 prompt tokens; max of 3"
+      }
+    },
+    "depth_0_prompt": {
+      "record_id": "canonical-depth_decode-depth-decode-after-fill-8192",
+      "protocol_id": "ctx-decode-256-v1",
+      "actual_prompt_tokens": 8086,
+      "cached_tokens": 0,
+      "completion_tokens": 256,
+      "completion_cap": 256,
+      "reported_pp_tok_s": 236.5,
+      "reported_pp_seconds": 34.19,
+      "reported_tg_tok_s": 16.44,
+      "reported_tg_seconds": 15.57,
+      "sources": {
+        "measurement": {
+          "source_file": "measurement.json",
+          "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+        },
+        "row_pointer": "/rows/19",
+        "wire": {
+          "source_file": "7e7ee0fb16424404bbb00e188b74d0a3.json",
+          "sha256": "d58873f069da9dd377d369b1adf30747eb0c9a9c4566d3898b5ccad88ac99c70"
+        },
+        "raw_response": {
+          "source_file": "7e7ee0fb16424404bbb00e188b74d0a3.bin",
+          "sha256": "f1350b299571030164bf6617a94232861304043c76f2a419cc4f849253fe3d96"
+        }
+      }
+    },
+    "depth_1_prompt": {
+      "record_id": "canonical-depth_decode-depth-decode-after-fill-32768",
+      "protocol_id": "ctx-decode-256-v1",
+      "actual_prompt_tokens": 32185,
+      "cached_tokens": 0,
+      "completion_tokens": 256,
+      "completion_cap": 256,
+      "reported_pp_tok_s": 231.56,
+      "reported_pp_seconds": 138.99,
+      "reported_tg_tok_s": 16.1,
+      "reported_tg_seconds": 15.91,
+      "sources": {
+        "measurement": {
+          "source_file": "measurement.json",
+          "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+        },
+        "row_pointer": "/rows/21",
+        "wire": {
+          "source_file": "85e7cf917997484caebec6794cb5cc45.json",
+          "sha256": "80de937bcd5ba7a5a27799c6c08e3d7a5210cbaed4ca3ae11fdd791b31ffd0ad"
+        },
+        "raw_response": {
+          "source_file": "85e7cf917997484caebec6794cb5cc45.bin",
+          "sha256": "05141f6a0e458bb7e9999dd34ab513d0528cf30bcb140e89bd6c015e3cf10aef"
+        }
+      }
+    },
+    "depth_2_prompt": {
+      "record_id": "canonical-depth_decode-depth-decode-after-fill-131072",
+      "protocol_id": "ctx-decode-256-v1",
+      "actual_prompt_tokens": 128473,
+      "cached_tokens": 0,
+      "completion_tokens": 256,
+      "completion_cap": 256,
+      "reported_pp_tok_s": 196.32,
+      "reported_pp_seconds": 654.4,
+      "reported_tg_tok_s": 14.69,
+      "reported_tg_seconds": 17.43,
+      "sources": {
+        "measurement": {
+          "source_file": "measurement.json",
+          "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+        },
+        "row_pointer": "/rows/23",
+        "wire": {
+          "source_file": "32122f594a034b5a8faa80783ec8a942.json",
+          "sha256": "c5b7039b6c209c566113d2b110c86657b14291a81c61bcee2c0cdbd59179b624"
+        },
+        "raw_response": {
+          "source_file": "32122f594a034b5a8faa80783ec8a942.bin",
+          "sha256": "d941e15db23f6f4a4c49a87d2e74f72c4192f24b30be2268e9f3e733e59e56db"
+        }
+      }
+    },
+    "depth_3_prompt": {
+      "record_id": "canonical-depth_decode-depth-decode-after-fill-262144",
+      "protocol_id": "ctx-decode-256-v1",
+      "actual_prompt_tokens": 256961,
+      "cached_tokens": 0,
+      "completion_tokens": 256,
+      "completion_cap": 256,
+      "reported_pp_tok_s": 160.51,
+      "reported_pp_seconds": 1600.92,
+      "reported_tg_tok_s": 13.18,
+      "reported_tg_seconds": 19.43,
+      "sources": {
+        "measurement": {
+          "source_file": "measurement.json",
+          "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+        },
+        "row_pointer": "/rows/25",
+        "wire": {
+          "source_file": "b560e2b19f98485aa286fbe979edfc6d.json",
+          "sha256": "e8045923b8944cc5023e6c8eb2875eb919e2528347a82bb073a73c8582b496f6"
+        },
+        "raw_response": {
+          "source_file": "b560e2b19f98485aa286fbe979edfc6d.bin",
+          "sha256": "94ffcf1127ee8647b413fc2e77bbc92c319e3e6b205eac25b0ca17140f718c15"
+        }
+      }
+    },
+    "omp_prompt": {
+      "record_id": "canonical-omp-client-omp-shaped-http-35000",
+      "protocol_id": "omp-tower-35k-v1",
+      "actual_prompt_tokens": 34750,
+      "cached_tokens": 0,
+      "completion_tokens": 2048,
+      "completion_cap": 2048,
+      "reported_pp_tok_s": 231.36,
+      "reported_pp_seconds": 150.2,
+      "reported_tg_tok_s": 16.23,
+      "reported_tg_seconds": 126.22,
+      "sources": {
+        "measurement": {
+          "source_file": "measurement.json",
+          "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+        },
+        "row_pointer": "/rows/34",
+        "wire": {
+          "source_file": "e08aefb6fdfa4cd783f79c6b41a245f6.json",
+          "sha256": "4f2559868f1d3b229a2e25bf17e7367d6c20aaba42bec5bc170ff793c3e34c27"
+        },
+        "raw_response": {
+          "source_file": "e08aefb6fdfa4cd783f79c6b41a245f6.bin",
+          "sha256": "ead42caf47c6be2c10114c621a5532f35f59d03fa51ca4ec0e461441377c99bd"
+        }
+      }
+    },
+    "omp_generated": {
+      "record_id": "canonical-omp-client-omp-shaped-http-35000",
+      "protocol_id": "omp-tower-35k-v1",
+      "actual_prompt_tokens": 34750,
+      "cached_tokens": 0,
+      "completion_tokens": 2048,
+      "completion_cap": 2048,
+      "reported_pp_tok_s": 231.36,
+      "reported_pp_seconds": 150.2,
+      "reported_tg_tok_s": 16.23,
+      "reported_tg_seconds": 126.22,
+      "sources": {
+        "measurement": {
+          "source_file": "measurement.json",
+          "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+        },
+        "row_pointer": "/rows/34",
+        "wire": {
+          "source_file": "e08aefb6fdfa4cd783f79c6b41a245f6.json",
+          "sha256": "4f2559868f1d3b229a2e25bf17e7367d6c20aaba42bec5bc170ff793c3e34c27"
+        },
+        "raw_response": {
+          "source_file": "e08aefb6fdfa4cd783f79c6b41a245f6.bin",
+          "sha256": "ead42caf47c6be2c10114c621a5532f35f59d03fa51ca4ec0e461441377c99bd"
+        }
+      }
+    },
+    "hermes_prompt": {
+      "record_id": "canonical-hermes-client-hermes-shaped-http-35000",
+      "protocol_id": "hermes-research-app-35k-v1",
+      "actual_prompt_tokens": 36033,
+      "cached_tokens": 0,
+      "completion_tokens": 64,
+      "completion_cap": 2048,
+      "reported_pp_tok_s": 229.31,
+      "reported_pp_seconds": 157.14,
+      "reported_tg_tok_s": 16.03,
+      "reported_tg_seconds": 3.99,
+      "sources": {
+        "measurement": {
+          "source_file": "measurement.json",
+          "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+        },
+        "row_pointer": "/rows/35",
+        "wire": {
+          "source_file": "6978cacadc5a44f8ab01ba2410400ac5.json",
+          "sha256": "0d61ef94268e98c14173cb967e45455a0de878a204b44904836b986822f4ca19"
+        },
+        "raw_response": {
+          "source_file": "6978cacadc5a44f8ab01ba2410400ac5.bin",
+          "sha256": "674872b984f3b47c74f8fd6eba3d8055425e855d5829bea66a061aa82a7f3784"
+        }
+      }
+    },
+    "hermes_generated": {
+      "record_id": "canonical-hermes-client-hermes-shaped-http-35000",
+      "protocol_id": "hermes-research-app-35k-v1",
+      "actual_prompt_tokens": 36033,
+      "cached_tokens": 0,
+      "completion_tokens": 64,
+      "completion_cap": 2048,
+      "reported_pp_tok_s": 229.31,
+      "reported_pp_seconds": 157.14,
+      "reported_tg_tok_s": 16.03,
+      "reported_tg_seconds": 3.99,
+      "sources": {
+        "measurement": {
+          "source_file": "measurement.json",
+          "sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+        },
+        "row_pointer": "/rows/35",
+        "wire": {
+          "source_file": "6978cacadc5a44f8ab01ba2410400ac5.json",
+          "sha256": "0d61ef94268e98c14173cb967e45455a0de878a204b44904836b986822f4ca19"
+        },
+        "raw_response": {
+          "source_file": "6978cacadc5a44f8ab01ba2410400ac5.bin",
+          "sha256": "674872b984f3b47c74f8fd6eba3d8055425e855d5829bea66a061aa82a7f3784"
+        }
+      }
+    }
+  },
+  "method": {
+    "reference": {
+      "source_file": "yume-arasaki-agent-bench-grid.md",
+      "sha256": "7cc3366fbb8ccfafc6af6d64fa84f9030d74545450e25ff0c84e035f35b93727"
+    },
+    "canonical_wire_generation": "usage.completion_tokens / (last visible content/tool event - first visible content/tool event); only admitted reconciled windows",
+    "canonical_effective_input": "usage.prompt_tokens / TTFT; queue/network/first-output overhead included",
+    "reported_backend_pp": "(prompt_tokens - cached_tokens) / backend time_prefill, rounded by server",
+    "reported_backend_tg": "new_tokens / backend time_generate, rounded by server; reported generation counters may include buffered/unexposed tokens",
+    "reported_field_precision": "The server rounds phase times separately from rates; dividing already-rounded times need not reproduce its reported rate exactly.",
+    "server_formula_source": {
+      "source_file": "server_backends_exllamav3_model.py",
+      "sha256": "e5c6ee00034f32396e8cbc4df1507fe59a71a23db62d88208ef411b249db3049"
+    },
+    "presentation_assessor_source": {
+      "source_file": "benchmark_client_completion_projection.py",
+      "sha256": "0dba296c0dd55380d40372b17629722aa38b12385e294099e8766ee132530bfe"
+    },
+    "sensor_assessor_source": {
+      "source_file": "benchmark_rail.py",
+      "sha256": "0626c02b0bf2c7fe4c86cd2076c7089539119ccdb67c3db70ad116e8af0b9896"
+    }
+  },
+  "scope": "Existing captured timing data. Task correctness/completion is not a per-turn timing criterion. No new experiments."
+}

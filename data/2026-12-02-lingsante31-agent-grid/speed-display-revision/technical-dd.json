@@ -1,0 +1,30 @@
+{
+  "draft_sha256": "8fc0edb97c648d16426a3e855f6401cd04f5b084c3c58f2995fb3846a7afc136",
+  "status": "complete",
+  "verdict": "pass",
+  "review_kind": "technical_dd",
+  "reviewer": "Grok CLI / DeepSeek V4.1 Flash",
+  "findings": [
+    {
+      "reason": "JSON C1 matches the verified record: 79 actual prompt tokens, 0 cached, 47 completion, PP 125.40 tok/s, and TG 16.70 tok/s. The draft correctly frames 16.70 as the highest of three JSON repeats at 16.67 and 16.57 and as a 47-token sample."
+    },
+    {
+      "reason": "The four after-fill depth rows match the paired record values: 8,086 prompt / PP 236.50 / TG 16.44; 32,185 / 231.56 / 16.10; 128,473 / 196.32 / 14.69; 256,961 / 160.51 / 13.18, each with 256 completion tokens and 0 cached. The draft states that JSON and depth are separate protocols."
+    },
+    {
+      "reason": "The OMP-shaped and Hermes-shaped turns match 34,750 prompt / 2,048 completion / PP 231.36 / TG 16.23 and 36,033 / 64 / 229.31 / 16.03. The draft identifies them as shaped single model turns, notes the differing output lengths, and labels the Hermes response a tool handoff."
+    },
+    {
+      "reason": "Setup details match the supplied facts: LingSante-3.1-Flash-REXL3-SAGE-1.51bpw, Cruz's pack with ExllamaV3/TabbyAPI forks, local integration on one GB10, TP1, Q4 KV cache, batch 1, thinking off, and 262144 context."
+    },
+    {
+      "reason": "Source pins match the pack, engine fork, server fork, recipe SHA-256, and config SHA-256. Credit is accurate for Cruz's pack and forks plus local integration, and the report URL appears as a publication destination pointer."
+    },
+    {
+      "reason": "The three hooks are distinct, credit Cruz, stay within the 280-character limit, and use verified values: JSON 16.70; OMP 16.23; Hermes 16.03; long-context TG 13.18 with PP 160.51; and 8,086-token PP 236.50 / TG 16.44 with 256,961-token PP 160.51 / TG 13.18."
+    },
+    {
+      "reason": "The post keeps task correctness and whole-app timing outside the speed scores and introduces no energy, memory, diagnostic wire-throughput, quantization-causality, or new-experiment claims."
+    }
+  ]
+}

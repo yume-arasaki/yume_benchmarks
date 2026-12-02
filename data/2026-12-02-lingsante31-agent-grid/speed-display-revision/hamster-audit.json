@@ -1,0 +1,36 @@
+{
+  "reviewer": "Hamster",
+  "review_kind": "hamster_audit",
+  "status": "complete",
+  "verdict": "pass",
+  "draft_sha256": "8fc0edb97c648d16426a3e855f6401cd04f5b084c3c58f2995fb3846a7afc136",
+  "findings": [
+    {
+      "reason": "Draft hash verified: sha256 of the literal draft text (no trailing newline) reproduces 8fc0edb97c648d16426a3e855f6401cd04f5b084c3c58f2995fb3846a7afc136 exactly, so the audited text is the text the operator hashed."
+    },
+    {
+      "reason": "Setup block matches the verified packet field-for-field: LingSante-3.1-Flash-REXL3-SAGE-1.51bpw, Cruz pack + ExllamaV3/TabbyAPI forks, one GB10, TP1, Q4 KV, batch 1, thinking off, 262144 context. Clock family is correctly stated as engine-reported PP/TG from captured TabbyAPI usage, explicitly separated from wire decode and whole-app wall, with no silent substitution anywhere in the draft."
+    },
+    {
+      "reason": "JSON C1 claims match the packet exactly: 79 actual prompt tokens, 0 cached, 47 generated, PP 125.40, TG 16.70. The draft discloses this is the highest TG of three repeats (16.67, 16.57) and labels it a 47-token sample, not a theoretical speed ceiling, matching the packet's selection and cross-protocol scope."
+    },
+    {
+      "reason": "After-fill depth ladder matches all four packet rows exactly (8,086: 236.50/16.44; 32,185: 231.56/16.10; 128,473: 196.32/14.69; 256,961: 160.51/13.18), with 256 output tokens and 0 cached stated. The draft keeps JSON and depth as separate protocols and claims no controlled percentage delta, per the packet's cross_protocol_scope."
+    },
+    {
+      "reason": "Client-shaped turns match the packet exactly: OMP 34,750 prompt / 2,048 completion / 231.36 / 16.23 and Hermes 36,033 / 64 / 229.31 / 16.03. Scope is honest: labeled OMP-/Hermes-shaped single model turns distinct from full clients, output lengths differ explicitly, the 64-token Hermes response is identified as a tool handoff, and no real search execution or completed-app claim appears."
+    },
+    {
+      "reason": "Arithmetic re-derived from the packet's own token and second counts: all 7 rows reproduce the reported rates within 0.03 tok/s, consistent with the packet's note that the server rounds phase times and rates separately, so dividing rounded times need not reproduce the reported rate exactly. No numeric claim fails this consistency check."
+    },
+    {
+      "reason": "Hooks verified against the style contract: exactly 3 distinct hooks, lengths 202/203/195 characters (all under 280), each credits Cruz, and every number in each hook (16.70, 16.23, 16.03, 13.18, 160.51, 236.50, 16.44, 8,086, 256,961) traces directly to the packet. Human selection, no automatic publication."
+    },
+    {
+      "reason": "Sources and attribution check out: pack URL and SHA 4b18ced..., engine SHA c702887..., server SHA a289819..., recipe and config SHA-256s all match the packet's setup fields verbatim, and Cruz is credited for pack and forks while the local integration is stated as the author's, matching the packet's credit note."
+    },
+    {
+      "reason": "No invention detected: the draft claims only saved per-turn measurements, states task correctness and completion are separate checks, adds no new experiments, and uses no V4 app-completion loop, wire clocks, wall timing, or energy figures, matching the packet's quality, cache, and historical scope. No blocker found."
+    }
+  ]
+}
