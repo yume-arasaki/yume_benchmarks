@@ -1,0 +1,1587 @@
+{
+  "schema": "benchmark-final-writer-evidence/v1",
+  "status": "verified_terminal_inputs",
+  "builder_source": {
+    "source_file": "build_final_evidence.py",
+    "source_sha256": "449f7c82c5606501e481dfe1f3fbfc15a9f4b895b1be104eeb53486f6ef52b46"
+  },
+  "current_index": {
+    "source_file": "client-completion-index.json",
+    "source_sha256": "b4c828fb43a2404cb4f119db66b3fd0744198960e13b9bb589e6c3acdddf2712"
+  },
+  "projection_source": {
+    "source_file": "benchmark_client_completion_projection.py",
+    "source_sha256": "0dba296c0dd55380d40372b17629722aa38b12385e294099e8766ee132530bfe"
+  },
+  "runner_source": {
+    "source_file": "benchmark_agent_workload_v4.py",
+    "source_sha256": "d920c4029f43110048426ea1905a5617c56c1bacc55ef2a0290c52cc43f762f0"
+  },
+  "measurement": {
+    "source_file": "measurement.json",
+    "source_sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+  },
+  "setup": {
+    "target": {
+      "model": "LingSante-3.1-Flash-REXL3-SAGE-1.51bpw",
+      "pack": "vcruz305/LingSante-3.1-Flash-REXL3-SAGE-1.51bpw",
+      "pack_sha": "4b18ced32ba3de0194acb0f26b82b96f82f34030",
+      "engine": "exllamav3-native",
+      "engine_sha": "c702887ba7be368e1714339dd755a7c3c9b263d5",
+      "server_sha": "a2898191eed710b55066d699ce829a976b4b3272",
+      "recipe_sha": "7a827bd1e18ed7988b02b11f2339443a74a81991a337dc9cfb846d27b335da37",
+      "max_model_len": 262144,
+      "max_num_seqs": 1,
+      "strain_id": "lingsante31-sage151/exllamav3-tp1/local-integration/7a827bd"
+    },
+    "recipe": {
+      "source_file": "verified-recipe.json",
+      "source_sha256": "7a827bd1e18ed7988b02b11f2339443a74a81991a337dc9cfb846d27b335da37"
+    },
+    "recipe_author": "Local integration of Cruz engine/server forks; no dedicated Cruz LingSante launch recipe located",
+    "engine_repo": "https://github.com/vcruz305/exllamav3",
+    "server_repo": "https://github.com/vcruz305/tabbyAPI",
+    "serving_config": {
+      "source_file": "lingsante-full.candidate.yml",
+      "source_sha256": "b71bdefe56119cf99f64d0883c69e9f3afbb63d75f791ef70122a2da64f1cf95"
+    },
+    "configured_model_fields": {
+      "backend": "exllamav3",
+      "max_seq_len": 262144,
+      "cache_size": 262144,
+      "cache_mode": "Q4",
+      "max_batch_size": 1,
+      "chunk_size": 256,
+      "template_vars_force": {
+        "enable_thinking": false,
+        "thinking_option": "off"
+      }
+    },
+    "draft_mode": "disabled",
+    "observed_gpu_inventory": {
+      "value": "NVIDIA GB10",
+      "receipt": {
+        "source_file": "derived-facts.json",
+        "source_sha256": "78f33c3b8f967020711a033618294bf0e2c209e17256fe7da552bc7aedc5ef77"
+      },
+      "field": "facts.gpu_inventory.value",
+      "scope": "Observed hardware identity from original campaign inventory; no capacity estimate."
+    }
+  },
+  "original_grid": {
+    "canonical_cells": 44,
+    "request_observations": 291,
+    "scope": "Original frozen grid only; not a count of the new workloads or a blended accuracy score.",
+    "phase_counts": {
+      "code": {
+        "observations": 3,
+        "quality_status_counts": {
+          "failed": 3
+        },
+        "check_pass_counts": {
+          "request_following": 0,
+          "semantic_correctness": 3,
+          "output_integrity": 0
+        }
+      },
+      "concurrency": {
+        "observations": 255,
+        "quality_status_counts": {
+          "failed": 255
+        },
+        "check_pass_counts": {
+          "request_following": 2,
+          "semantic_correctness": 31,
+          "output_integrity": 17
+        }
+      },
+      "depth_decode": {
+        "observations": 4,
+        "quality_status_counts": {
+          "failed": 4
+        },
+        "check_pass_counts": {
+          "request_following": 4,
+          "semantic_correctness": 0,
+          "output_integrity": 4
+        }
+      },
+      "depth_jobs": {
+        "observations": 8,
+        "quality_status_counts": {
+          "failed": 6,
+          "passed": 2
+        },
+        "check_pass_counts": {
+          "request_following": 0,
+          "semantic_correctness": 4,
+          "output_integrity": 0
+        }
+      },
+      "hermes": {
+        "observations": 1,
+        "quality_status_counts": {
+          "passed": 1
+        },
+        "check_pass_counts": {
+          "request_following": 1,
+          "semantic_correctness": 1,
+          "output_integrity": 1
+        }
+      },
+      "json": {
+        "observations": 3,
+        "quality_status_counts": {
+          "passed": 3
+        },
+        "check_pass_counts": {
+          "request_following": 3,
+          "semantic_correctness": 3,
+          "output_integrity": 3
+        }
+      },
+      "maths": {
+        "observations": 3,
+        "quality_status_counts": {
+          "failed": 3
+        },
+        "check_pass_counts": {
+          "request_following": 0,
+          "semantic_correctness": 0,
+          "output_integrity": 0
+        }
+      },
+      "needle": {
+        "observations": 4,
+        "quality_status_counts": {
+          "passed": 4
+        },
+        "check_pass_counts": {
+          "request_following": 0,
+          "semantic_correctness": 0,
+          "output_integrity": 0
+        }
+      },
+      "omp": {
+        "observations": 1,
+        "quality_status_counts": {
+          "failed": 1
+        },
+        "check_pass_counts": {
+          "request_following": 0,
+          "semantic_correctness": 0,
+          "output_integrity": 0
+        }
+      },
+      "prose": {
+        "observations": 3,
+        "quality_status_counts": {
+          "failed": 3
+        },
+        "check_pass_counts": {
+          "request_following": 0,
+          "semantic_correctness": 0,
+          "output_integrity": 0
+        }
+      },
+      "structured": {
+        "observations": 3,
+        "quality_status_counts": {
+          "failed": 3
+        },
+        "check_pass_counts": {
+          "request_following": 0,
+          "semantic_correctness": 0,
+          "output_integrity": 0
+        }
+      },
+      "tools": {
+        "observations": 3,
+        "quality_status_counts": {
+          "passed": 3
+        },
+        "check_pass_counts": {
+          "request_following": 0,
+          "semantic_correctness": 0,
+          "output_integrity": 0
+        }
+      }
+    },
+    "facts": {
+      "job_structured_rate": {
+        "value": 16.802044207782924,
+        "field": "rows.0.decode_tok_s"
+      },
+      "job_structured_cap": {
+        "value": 400,
+        "field": "rows.0.observation.request.max_tokens"
+      },
+      "job_structured_review": {
+        "value": {
+          "kind": "actual_output_review",
+          "request_id": "f67a5644d80f4c9fa2d54489b799c8f2",
+          "observation_sha256": "387a9d37477f0b0b2b720a38ea85db46ad418af8864fc2fb32ec21a56501655e",
+          "reviewer": "Codex / hamster_access actual-output review",
+          "reviewed_at": "2026-12-01T21:55:51.583304+00:00",
+          "checks": {
+            "request_following": {
+              "passed": false,
+              "reason": "The exact request asks for numbers 1 through 200; the output contains only 1 through 127, leaving 128 through 200 absent. It follows the numbers-only formatting constraint but not completion."
+            },
+            "semantic_correctness": {
+              "passed": false,
+              "reason": "All emitted integers are consecutive and correct through 127, but the requested 200-number sequence is incomplete; correctness of this prefix does not establish correctness of the full requested result."
+            },
+            "output_integrity": {
+              "passed": false,
+              "reason": "The response hits the 400-token limit with finish_reason=length and stops after 127. This is a task-completeness failure, not a wire corruption claim; decode timing remains separately eligible."
+            }
+          }
+        },
+        "field": "rows.0.quality.review"
+      },
+      "job_prose_rate": {
+        "value": 16.76673836237009,
+        "field": "rows.3.decode_tok_s"
+      },
+      "job_prose_cap": {
+        "value": 600,
+        "field": "rows.3.observation.request.max_tokens"
+      },
+      "job_prose_review": {
+        "value": {
+          "kind": "actual_output_review",
+          "request_id": "07b890943da94d2b9db942577a313035",
+          "observation_sha256": "3146c514906e5c0fc63034bb0ff1166c3eb3b7e060e7dc03619d0d38f71f2072",
+          "reviewer": "Codex / hamster_access actual-output review",
+          "reviewed_at": "2026-12-01T21:55:51.610904+00:00",
+          "checks": {
+            "request_following": {
+              "passed": false,
+              "reason": "The requested resizing explanation and time-complexity treatment are absent: text refers to section 5 but stops in open addressing at the unfinished bullet \"- De\"."
+            },
+            "semantic_correctness": {
+              "passed": false,
+              "reason": "The provided hash/index, lookup and collision overview does not complete the requested account: resizing mechanics, rehashing costs and operation complexity are not explained."
+            },
+            "output_integrity": {
+              "passed": false,
+              "reason": "Output ends mid-word at \"- De\" with finish_reason=length and 600 completion tokens; this is unfinished prose, although its captured decode window remains eligible."
+            }
+          }
+        },
+        "field": "rows.3.quality.review"
+      },
+      "job_code_rate": {
+        "value": 16.65530805476149,
+        "field": "rows.6.decode_tok_s"
+      },
+      "job_code_cap": {
+        "value": 600,
+        "field": "rows.6.observation.request.max_tokens"
+      },
+      "job_code_review": {
+        "value": {
+          "kind": "actual_output_review",
+          "request_id": "930efa05d2ad4ed99c4121f6841d2a7b",
+          "observation_sha256": "8c287848f74d11d9fb507a46da36ceb56acf699ba704a29674960b89ebbb4d2c",
+          "reviewer": "Codex / hamster_access actual-output review",
+          "reviewed_at": "2026-12-01T21:56:22.900502+00:00",
+          "checks": {
+            "request_following": {
+              "passed": false,
+              "reason": "The request requires clamp_00 through clamp_49, but the actual response supplies only clamp_00 through clamp_19; thirty required functions are absent despite correct no-fence formatting."
+            },
+            "semantic_correctness": {
+              "passed": true,
+              "reason": "All twenty emitted complete functions exactly match the requested conditional expression. After exact-source allowlist validation, a bounded isolated Python subprocess passed 120 checks across default lower/upper boundaries, interior values and custom bounds. No tests were run for missing functions."
+            },
+            "output_integrity": {
+              "passed": false,
+              "reason": "The source prefix is syntactically complete and executable, but generation stops at the 600-token length limit after clamp_19. The required fifty-function artifact is incomplete; valid prefix behavior does not establish full task completion."
+            }
+          }
+        },
+        "field": "rows.6.quality.review"
+      },
+      "math_actual": {
+        "value": "1345",
+        "field": "rows.12.observation.content"
+      },
+      "math_expected": {
+        "value": "1267",
+        "field": "rows.12.quality.expected"
+      },
+      "depth_0_rate": {
+        "value": 16.57326384419349,
+        "field": "rows.19.decode_tok_s"
+      },
+      "depth_0_context": {
+        "value": 8086,
+        "field": "rows.19.prompt_tokens"
+      },
+      "depth_1_rate": {
+        "value": 16.221003184696613,
+        "field": "rows.21.decode_tok_s"
+      },
+      "depth_1_context": {
+        "value": 32185,
+        "field": "rows.21.prompt_tokens"
+      },
+      "depth_2_rate": {
+        "value": 14.795301940807889,
+        "field": "rows.23.decode_tok_s"
+      },
+      "depth_2_context": {
+        "value": 128473,
+        "field": "rows.23.prompt_tokens"
+      },
+      "depth_3_rate": {
+        "value": 13.223031072661836,
+        "field": "rows.25.decode_tok_s"
+      },
+      "depth_3_context": {
+        "value": 256961,
+        "field": "rows.25.prompt_tokens"
+      },
+      "needle_0_context": {
+        "value": 8088,
+        "field": "rows.18.prompt_tokens"
+      },
+      "needle_0_hits": {
+        "value": 3,
+        "field": "rows.18.quality.n_hit"
+      },
+      "needle_1_context": {
+        "value": 32214,
+        "field": "rows.20.prompt_tokens"
+      },
+      "needle_1_hits": {
+        "value": 3,
+        "field": "rows.20.quality.n_hit"
+      },
+      "needle_2_context": {
+        "value": 128519,
+        "field": "rows.22.prompt_tokens"
+      },
+      "needle_2_hits": {
+        "value": 3,
+        "field": "rows.22.quality.n_hit"
+      },
+      "needle_3_context": {
+        "value": 256919,
+        "field": "rows.24.prompt_tokens"
+      },
+      "needle_3_hits": {
+        "value": 3,
+        "field": "rows.24.quality.n_hit"
+      },
+      "omp_wall": {
+        "value": 276.5893233749084,
+        "field": "rows.34.wall_seconds"
+      },
+      "omp_prompt": {
+        "value": 34750,
+        "field": "rows.34.prompt_tokens"
+      },
+      "omp_calls": {
+        "value": 0,
+        "field": "len(rows.34.observation.tool_calls)"
+      },
+      "hermes_wall": {
+        "value": 161.27894637500867,
+        "field": "rows.35.wall_seconds"
+      },
+      "hermes_prompt": {
+        "value": 36033,
+        "field": "rows.35.prompt_tokens"
+      },
+      "hermes_calls": {
+        "value": 2,
+        "field": "len(rows.35.observation.tool_calls)"
+      },
+      "c1_rate": {
+        "value": 16.659233659520943,
+        "field": "concurrency_rungs.0.decode_tok_s"
+      },
+      "c128_rate": {
+        "value": 16.3718877353149,
+        "field": "concurrency_rungs.7.decode_tok_s"
+      },
+      "c128_wall": {
+        "value": 4691.654952709097,
+        "field": "concurrency_rungs.7.wall_seconds"
+      },
+      "gpu_joules": {
+        "value": 3.8906675000536866,
+        "field": "rail_observations.5.joules_per_completion_token"
+      },
+      "gpu_memory": {
+        "value": null,
+        "field": "rail_observations.5.sampled_peak_gpu_memory_mib"
+      },
+      "wire_ok": {
+        "value": 255,
+        "field": "sum(concurrency_rungs.n_ok)"
+      },
+      "all_checks_ok": {
+        "value": 0,
+        "field": "count(concurrency rows with quality.status=passed)"
+      },
+      "semantic_only_ok": {
+        "value": 31,
+        "field": "count(concurrency rows with review.checks.semantic_correctness.passed=true)"
+      },
+      "json_pass": {
+        "value": 3,
+        "field": "count(short json rows with quality.status=passed)"
+      },
+      "tools_pass": {
+        "value": 3,
+        "field": "count(short tools rows with quality.status=passed)"
+      }
+    },
+    "concurrency_check_reductions": {
+      "wire_ok": 255,
+      "all_checks_ok": 0,
+      "semantic_only_ok": 31
+    }
+  },
+  "prior_claim_packet": {
+    "source_file": "package-provisional.json",
+    "source_sha256": "2125afa1f3adefbcf7effa857946a9f19ebcf9a5d08d5dec6d0f29d82895cb07"
+  },
+  "new_client_workloads": {
+    "omp": {
+      "phase": "omp",
+      "protocol_id": "omp-real-workload-35k-v4",
+      "limits": {
+        "wall_seconds": 3600,
+        "max_steps": 12,
+        "total_completion_tokens": 24576,
+        "max_tokens_per_request": 8192
+      },
+      "n_workloads": 1,
+      "outcome": "measured_deadline",
+      "app_completed": false,
+      "coverage_verified": true,
+      "reason": "Configured bounded test reached its absolute wall limit with an unfinished final model call. Verified censored execution coverage; not normal completion, model stop or general model inability. Last usage and content-window timing remain unknown.",
+      "contract": {
+        "source_file": "contract.json",
+        "source_sha256": "750d5b7bb4f74b4d5554a957e39ecec988566ad06abbb96128c52c597dcaae76"
+      },
+      "status_receipt": {
+        "source_file": "status.json",
+        "source_sha256": "4c528971aa9302ae259a3c676d8e91c0dde78f50fb96c6a512cb96023f70ab23"
+      },
+      "runtime_receipts": {
+        "before": {
+          "source_file": "runtime-before.json",
+          "source_sha256": "541fff398e261cf7abda33cd14a2d345c4152dff8182773e2ff020c828496ee5"
+        },
+        "after": {
+          "source_file": "runtime-after.json",
+          "source_sha256": "f4737a289b4ec13eb0e801a78118921bcdc144c296a8f4b0fc95946c0a045ff0"
+        },
+        "scope": "Verified historical capture identity; current serving health unknown"
+      },
+      "initial_request_provenance": {
+        "source_file": "initial-request-provenance.json",
+        "source_sha256": "b6a1024fe0be1d621da9345275e7238efec924937d2ac20ea045595cadcfb310"
+      },
+      "cache_scope": "Fresh filler prefix only; no forced-cold claim. Actual response usage/cache fields retained.",
+      "first_call_prompt_tokens": 35484,
+      "model_calls": [
+        {
+          "call": 1,
+          "request": {
+            "source_file": "001-request.json",
+            "source_sha256": "75ccdf2bfe40676c108796e07f0fdf9fa02730a35fe1fc6aa8e61ed4c10e2cad"
+          },
+          "response": {
+            "source_file": "001-response.json",
+            "source_sha256": "9397d7b1028d29d20231ede871b1b5893461b33e35cc5a02e046db7a35e4e4ab"
+          },
+          "wire": {
+            "source_file": "95af8cb9d3a1403497aa4cd53dc8a1b2.json",
+            "source_sha256": "7a78ad6ebc40298c39aa83265a99a16618b8772b535a70b28f8b9e1b1e8d291b"
+          },
+          "prompt_tokens": 35484,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 33,
+          "requested_max_tokens": 8192,
+          "finish_reason": "tool_calls",
+          "native_calls": 1,
+          "visible_content_characters": 75,
+          "server_reported": {
+            "prompt_time": 152.78,
+            "prompt_tokens_per_sec": 232.26,
+            "completion_time": 2.06,
+            "completion_tokens_per_sec": 16.0,
+            "total_time": 154.85
+          },
+          "server_reported_scope": "Provider usage fields, not independently timed prefill/generation clocks.",
+          "independent_wire": {
+            "wall_seconds": 154.97773050004616,
+            "ttft_seconds": 153.04367537493818,
+            "decode_window_seconds": null,
+            "decode_eligible": false,
+            "decode_tok_s": null,
+            "clock": "last_content_minus_first_content; independent wire recomputation"
+          },
+          "decode_metric_exclusion": {
+            "response": {
+              "source_file": "001-response.json",
+              "source_sha256": "9397d7b1028d29d20231ede871b1b5893461b33e35cc5a02e046db7a35e4e4ab"
+            },
+            "wire": {
+              "source_file": "95af8cb9d3a1403497aa4cd53dc8a1b2.json",
+              "source_sha256": "7a78ad6ebc40298c39aa83265a99a16618b8772b535a70b28f8b9e1b1e8d291b"
+            },
+            "producer_field": "timing.decode_tok_s / raw independent wire derivation",
+            "observed_content_window_seconds": 1.9290738750714809,
+            "visible_content_utf8_bytes": 75,
+            "reported_completion_tokens": 33,
+            "reason": "Native tool arguments are not proven token-aligned to this observed content window; buffered handoff timing is not admitted as generation decode.",
+            "scope": "Raw derived ratio retained only in the original hashed source. It is excluded here and must never be published as actual generation decode."
+          },
+          "independent_scope": "Raw streamed wire recomputation. A buffered native call may have zero decode window; no substitute server tok/s is admitted as a wire rate."
+        },
+        {
+          "call": 2,
+          "request": {
+            "source_file": "002-request.json",
+            "source_sha256": "30eb815b05581877978639a6becd578eac9c9f393464db4add34d1d50db547fb"
+          },
+          "response": {
+            "source_file": "002-response.json",
+            "source_sha256": "33336ce4bd7e558bb08a988284dc85e5bf93286089d1983afd1d7e15a0de5a40"
+          },
+          "wire": {
+            "source_file": "6e271b4e914348a88f7e6099a023a5e0.json",
+            "source_sha256": "34bad374d5aed6f7626676e36251b2118c240f7339baeafed5903e57238a4c8f"
+          },
+          "prompt_tokens": 35689,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 5411,
+          "requested_max_tokens": 8192,
+          "finish_reason": "tool_calls",
+          "native_calls": 1,
+          "visible_content_characters": 0,
+          "server_reported": {
+            "prompt_time": 665.77,
+            "prompt_tokens_per_sec": 53.61,
+            "completion_time": 335.95,
+            "completion_tokens_per_sec": 16.11,
+            "total_time": 1001.73
+          },
+          "server_reported_scope": "Provider usage fields, not independently timed prefill/generation clocks.",
+          "independent_wire": {
+            "wall_seconds": 1001.8551363339648,
+            "ttft_seconds": 1001.8524462089408,
+            "decode_window_seconds": null,
+            "decode_eligible": false,
+            "decode_tok_s": null,
+            "clock": "last_content_minus_first_content; independent wire recomputation"
+          },
+          "decode_metric_exclusion": {
+            "response": {
+              "source_file": "002-response.json",
+              "source_sha256": "33336ce4bd7e558bb08a988284dc85e5bf93286089d1983afd1d7e15a0de5a40"
+            },
+            "wire": {
+              "source_file": "6e271b4e914348a88f7e6099a023a5e0.json",
+              "source_sha256": "34bad374d5aed6f7626676e36251b2118c240f7339baeafed5903e57238a4c8f"
+            },
+            "producer_field": "timing.decode_tok_s / raw independent wire derivation",
+            "observed_content_window_seconds": 0.0,
+            "visible_content_utf8_bytes": 0,
+            "reported_completion_tokens": 5411,
+            "reason": "Native tool arguments are not proven token-aligned to this observed content window; buffered handoff timing is not admitted as generation decode.",
+            "scope": "Raw derived ratio retained only in the original hashed source. It is excluded here and must never be published as actual generation decode."
+          },
+          "independent_scope": "Raw streamed wire recomputation. A buffered native call may have zero decode window; no substitute server tok/s is admitted as a wire rate."
+        },
+        {
+          "call": 3,
+          "request": {
+            "source_file": "003-request.json",
+            "source_sha256": "6adb321d5a4407ac3eab0f4b1df83b281ebae379ab1e293d2228e31d42f71cef"
+          },
+          "response": {
+            "source_file": "003-response.json",
+            "source_sha256": "62327887a99eb1540128aeb1dbe91ae04e52e274c570f747f8a13b9c626dc1d1"
+          },
+          "wire": {
+            "source_file": "4654867deffa443590750233b815d740.json",
+            "source_sha256": "aa5a435ca9d2e21251ad793eb25dde000cb150b5d087655c38751f07f06e7df0"
+          },
+          "prompt_tokens": 46853,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 29,
+          "requested_max_tokens": 8192,
+          "finish_reason": "tool_calls",
+          "native_calls": 1,
+          "visible_content_characters": 0,
+          "server_reported": {
+            "prompt_time": 214.1,
+            "prompt_tokens_per_sec": 218.84,
+            "completion_time": 1.83,
+            "completion_tokens_per_sec": 15.85,
+            "total_time": 215.93
+          },
+          "server_reported_scope": "Provider usage fields, not independently timed prefill/generation clocks.",
+          "independent_wire": {
+            "wall_seconds": 216.0626673749648,
+            "ttft_seconds": 216.0577435840387,
+            "decode_window_seconds": null,
+            "decode_eligible": false,
+            "decode_tok_s": null,
+            "clock": "last_content_minus_first_content; independent wire recomputation"
+          },
+          "decode_metric_exclusion": {
+            "response": {
+              "source_file": "003-response.json",
+              "source_sha256": "62327887a99eb1540128aeb1dbe91ae04e52e274c570f747f8a13b9c626dc1d1"
+            },
+            "wire": {
+              "source_file": "4654867deffa443590750233b815d740.json",
+              "source_sha256": "aa5a435ca9d2e21251ad793eb25dde000cb150b5d087655c38751f07f06e7df0"
+            },
+            "producer_field": "timing.decode_tok_s / raw independent wire derivation",
+            "observed_content_window_seconds": 0.0,
+            "visible_content_utf8_bytes": 0,
+            "reported_completion_tokens": 29,
+            "reason": "Native tool arguments are not proven token-aligned to this observed content window; buffered handoff timing is not admitted as generation decode.",
+            "scope": "Raw derived ratio retained only in the original hashed source. It is excluded here and must never be published as actual generation decode."
+          },
+          "independent_scope": "Raw streamed wire recomputation. A buffered native call may have zero decode window; no substitute server tok/s is admitted as a wire rate."
+        },
+        {
+          "call": 4,
+          "request": {
+            "source_file": "004-request.json",
+            "source_sha256": "20b1ba7fb2480c008d78eb4ce858d94a33d29771554fc95faa2743f6b4b050b7"
+          },
+          "response": {
+            "source_file": "004-response.json",
+            "source_sha256": "d103b81403978e47202155deb88d0a7ff505121f3bab01f5085c0995bf039c19"
+          },
+          "wire": {
+            "source_file": "f9c4c4afcf624b8ca3301b5df1ea6e12.json",
+            "source_sha256": "f978acb2fcaa7d3d3f0edf9a72942b3580ade3e87614abcbfa3eb22b0bb7f00a"
+          },
+          "prompt_tokens": 47018,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 15,
+          "requested_max_tokens": 8192,
+          "finish_reason": "tool_calls",
+          "native_calls": 1,
+          "visible_content_characters": 0,
+          "server_reported": {
+            "prompt_time": 214.32,
+            "prompt_tokens_per_sec": 219.38,
+            "completion_time": 0.95,
+            "completion_tokens_per_sec": 15.8,
+            "total_time": 215.27
+          },
+          "server_reported_scope": "Provider usage fields, not independently timed prefill/generation clocks.",
+          "independent_wire": {
+            "wall_seconds": 215.46999512496404,
+            "ttft_seconds": 215.38587162503973,
+            "decode_window_seconds": null,
+            "decode_eligible": false,
+            "decode_tok_s": null,
+            "clock": "last_content_minus_first_content; independent wire recomputation"
+          },
+          "decode_metric_exclusion": {
+            "response": {
+              "source_file": "004-response.json",
+              "source_sha256": "d103b81403978e47202155deb88d0a7ff505121f3bab01f5085c0995bf039c19"
+            },
+            "wire": {
+              "source_file": "f9c4c4afcf624b8ca3301b5df1ea6e12.json",
+              "source_sha256": "f978acb2fcaa7d3d3f0edf9a72942b3580ade3e87614abcbfa3eb22b0bb7f00a"
+            },
+            "producer_field": "timing.decode_tok_s / raw independent wire derivation",
+            "observed_content_window_seconds": 0.0,
+            "visible_content_utf8_bytes": 0,
+            "reported_completion_tokens": 15,
+            "reason": "Native tool arguments are not proven token-aligned to this observed content window; buffered handoff timing is not admitted as generation decode.",
+            "scope": "Raw derived ratio retained only in the original hashed source. It is excluded here and must never be published as actual generation decode."
+          },
+          "independent_scope": "Raw streamed wire recomputation. A buffered native call may have zero decode window; no substitute server tok/s is admitted as a wire rate."
+        },
+        {
+          "call": 5,
+          "request": {
+            "source_file": "005-request.json",
+            "source_sha256": "cd64aecdfb913b7b346c3edcc85381d09d8864f420d86cf0170a575de5ecaada"
+          },
+          "response": {
+            "source_file": "005-response.json",
+            "source_sha256": "4d486b696228c71dd3dce09e515599a9dc844b2f4380a822f7abc3c835e9215c"
+          },
+          "wire": {
+            "source_file": "452589ec6f1c400fb785b153235a5d6f.json",
+            "source_sha256": "07354fb8266e30bf20ddd5c8df9252b5f215dc207eccb92c5c50647942254fc5"
+          },
+          "prompt_tokens": 47189,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 17,
+          "requested_max_tokens": 8192,
+          "finish_reason": "tool_calls",
+          "native_calls": 1,
+          "visible_content_characters": 0,
+          "server_reported": {
+            "prompt_time": 215.56,
+            "prompt_tokens_per_sec": 218.91,
+            "completion_time": 1.07,
+            "completion_tokens_per_sec": 15.83,
+            "total_time": 216.64
+          },
+          "server_reported_scope": "Provider usage fields, not independently timed prefill/generation clocks.",
+          "independent_wire": {
+            "wall_seconds": 216.82415558281355,
+            "ttft_seconds": 216.8173852909822,
+            "decode_window_seconds": null,
+            "decode_eligible": false,
+            "decode_tok_s": null,
+            "clock": "last_content_minus_first_content; independent wire recomputation"
+          },
+          "decode_metric_exclusion": {
+            "response": {
+              "source_file": "005-response.json",
+              "source_sha256": "4d486b696228c71dd3dce09e515599a9dc844b2f4380a822f7abc3c835e9215c"
+            },
+            "wire": {
+              "source_file": "452589ec6f1c400fb785b153235a5d6f.json",
+              "source_sha256": "07354fb8266e30bf20ddd5c8df9252b5f215dc207eccb92c5c50647942254fc5"
+            },
+            "producer_field": "timing.decode_tok_s / raw independent wire derivation",
+            "observed_content_window_seconds": 0.0,
+            "visible_content_utf8_bytes": 0,
+            "reported_completion_tokens": 17,
+            "reason": "Native tool arguments are not proven token-aligned to this observed content window; buffered handoff timing is not admitted as generation decode.",
+            "scope": "Raw derived ratio retained only in the original hashed source. It is excluded here and must never be published as actual generation decode."
+          },
+          "independent_scope": "Raw streamed wire recomputation. A buffered native call may have zero decode window; no substitute server tok/s is admitted as a wire rate."
+        },
+        {
+          "call": 6,
+          "request": {
+            "source_file": "006-request.json",
+            "source_sha256": "bec7449a951f1b4516da7cd84f394a9d9ed868c89273665b37c35892c08a3b4d"
+          },
+          "response": {
+            "source_file": "006-response.json",
+            "source_sha256": "7864708c7103438c4866b2f363215bda5785dd3802b69cd0cfab2d5c00e41019"
+          },
+          "wire": {
+            "source_file": "a508d48031e342d29f5ba753caf42717.json",
+            "source_sha256": "b9f07327c977d3ceba490500f52464142f2d320382576e44214a8687a627f3a6"
+          },
+          "prompt_tokens": 47348,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 15,
+          "requested_max_tokens": 8192,
+          "finish_reason": "tool_calls",
+          "native_calls": 1,
+          "visible_content_characters": 0,
+          "server_reported": {
+            "prompt_time": 216.2,
+            "prompt_tokens_per_sec": 219.0,
+            "completion_time": 0.95,
+            "completion_tokens_per_sec": 15.73,
+            "total_time": 217.16
+          },
+          "server_reported_scope": "Provider usage fields, not independently timed prefill/generation clocks.",
+          "independent_wire": {
+            "wall_seconds": 217.35133429104462,
+            "ttft_seconds": 217.35103958309628,
+            "decode_window_seconds": null,
+            "decode_eligible": false,
+            "decode_tok_s": null,
+            "clock": "last_content_minus_first_content; independent wire recomputation"
+          },
+          "decode_metric_exclusion": {
+            "response": {
+              "source_file": "006-response.json",
+              "source_sha256": "7864708c7103438c4866b2f363215bda5785dd3802b69cd0cfab2d5c00e41019"
+            },
+            "wire": {
+              "source_file": "a508d48031e342d29f5ba753caf42717.json",
+              "source_sha256": "b9f07327c977d3ceba490500f52464142f2d320382576e44214a8687a627f3a6"
+            },
+            "producer_field": "timing.decode_tok_s / raw independent wire derivation",
+            "observed_content_window_seconds": 0.0,
+            "visible_content_utf8_bytes": 0,
+            "reported_completion_tokens": 15,
+            "reason": "Native tool arguments are not proven token-aligned to this observed content window; buffered handoff timing is not admitted as generation decode.",
+            "scope": "Raw derived ratio retained only in the original hashed source. It is excluded here and must never be published as actual generation decode."
+          },
+          "independent_scope": "Raw streamed wire recomputation. A buffered native call may have zero decode window; no substitute server tok/s is admitted as a wire rate."
+        },
+        {
+          "call": 7,
+          "request": {
+            "source_file": "007-request.json",
+            "source_sha256": "975f3c7c8f13c69e971e0e00f309d6d9ab939a87b7bbe32a1bda9d69358d21e0"
+          },
+          "response": {
+            "source_file": "007-response.json",
+            "source_sha256": "ec56105551ede5df30d279d557b2af9d4dedd9323dc04f1b0f9bdd5f40d34bb8"
+          },
+          "wire": {
+            "source_file": "8cfaffd66db84023919649628f7fc3d2.json",
+            "source_sha256": "9a7cf00222562712e3395813bce613a03f38c1615a2cb2d1b250e49f4781bcfb"
+          },
+          "prompt_tokens": 58646,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 5317,
+          "requested_max_tokens": 8192,
+          "finish_reason": "tool_calls",
+          "native_calls": 1,
+          "visible_content_characters": 575,
+          "server_reported": {
+            "prompt_time": 1158.5,
+            "prompt_tokens_per_sec": 50.62,
+            "completion_time": 337.79,
+            "completion_tokens_per_sec": 15.74,
+            "total_time": 1496.3
+          },
+          "server_reported_scope": "Provider usage fields, not independently timed prefill/generation clocks.",
+          "independent_wire": {
+            "wall_seconds": 1496.5048063329887,
+            "ttft_seconds": 278.59263599989936,
+            "decode_window_seconds": null,
+            "decode_eligible": false,
+            "decode_tok_s": null,
+            "clock": "last_content_minus_first_content; independent wire recomputation"
+          },
+          "decode_metric_exclusion": {
+            "response": {
+              "source_file": "007-response.json",
+              "source_sha256": "ec56105551ede5df30d279d557b2af9d4dedd9323dc04f1b0f9bdd5f40d34bb8"
+            },
+            "wire": {
+              "source_file": "8cfaffd66db84023919649628f7fc3d2.json",
+              "source_sha256": "9a7cf00222562712e3395813bce613a03f38c1615a2cb2d1b250e49f4781bcfb"
+            },
+            "producer_field": "timing.decode_tok_s / raw independent wire derivation",
+            "observed_content_window_seconds": 1217.91077416623,
+            "visible_content_utf8_bytes": 577,
+            "reported_completion_tokens": 5317,
+            "reason": "Native tool arguments are not proven token-aligned to this observed content window; buffered handoff timing is not admitted as generation decode.",
+            "scope": "Raw derived ratio retained only in the original hashed source. It is excluded here and must never be published as actual generation decode."
+          },
+          "independent_scope": "Raw streamed wire recomputation. A buffered native call may have zero decode window; no substitute server tok/s is admitted as a wire rate."
+        }
+      ],
+      "completed_model_calls": 7,
+      "attempted_model_calls": 8,
+      "known_completed_prefix_completion_tokens": 10837,
+      "total_completion_tokens": null,
+      "bounded_outcome": {
+        "source_file": "bounded-outcome.json",
+        "source_sha256": "3d4999b73ddcb41034bcd9a522ba06844e10282668afd71a0987d22623a58c9c"
+      },
+      "raw_producer_measurements_admitted": false,
+      "raw_producer_status": "budget_exhausted",
+      "interrupted_call": {
+        "request": {
+          "source_file": "008-request.json",
+          "source_sha256": "dd17648c54648c22ad5a250795b515e789e608ae52739e7bb473998c695c313b"
+        },
+        "wire": {
+          "source_file": "e9ee0ea1ba20405faf7844bd3555027a.json",
+          "source_sha256": "b463153fa4ac0e6016c7af67976de4846a6f7a88055479f3d1bb2157f36f245e"
+        },
+        "partial_response": {
+          "source_file": "e9ee0ea1ba20405faf7844bd3555027a.bin",
+          "source_sha256": "f6704aaf81bfc3b6419077c5f6107315964a9c46bbdc54d388cb1925cf9df3ea"
+        },
+        "elapsed_seconds": 80.90697383298539,
+        "exception_type": "CellDeadline",
+        "exception_type_provenance": "Frozen runner status.error.type; WireCapture consumer_error records the message only",
+        "consumer_error": "Absolute cell work deadline exceeded",
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "ttft_seconds": null,
+        "decode_tok_s": null,
+        "response_status": "censored_in_flight"
+      },
+      "configured_whole_loop_deadline_seconds": 3600,
+      "censoring_scope": "Configured bounded test reached its absolute wall limit with an unfinished final model call. Verified censored execution coverage; not normal completion, model stop or general model inability. Last usage and content-window timing remain unknown.",
+      "reported_task_loop_wall_seconds": null,
+      "whole_run_wall_seconds": 3603.8327870001085,
+      "wall_scope": "Task-loop wall spans actual model/tool continuation. Whole-run wall additionally includes runtime verification. Neither is a decode rate or first HTTP response wall.",
+      "tools": [
+        {
+          "tool": "bash",
+          "status": "completed",
+          "model_call": 1,
+          "receipt": {
+            "source_file": "0001.json",
+            "source_sha256": "f9683081bc5c611590751a217725b7f91ed5beba73019d0d1d7aea1dbb6fe730"
+          },
+          "elapsed_seconds": 0.0004321248270571232,
+          "error": null,
+          "command": "pwd && ls -la"
+        },
+        {
+          "tool": "write_file",
+          "status": "completed",
+          "model_call": 2,
+          "receipt": {
+            "source_file": "0002.json",
+            "source_sha256": "dc02a619ff1613bbd43a9d705503fd9acbe8eb156e2fa95d85c3dead7a64963a"
+          },
+          "elapsed_seconds": 0.0007074580062180758,
+          "error": null,
+          "requested_relative_path": "index.html",
+          "saved_file": {
+            "written": "index.html",
+            "sha256": "39c31a7446ec8482ea0935e38ce5c03e52f7e6767580fcdec8791600d313c95b",
+            "bytes": 16080
+          }
+        },
+        {
+          "tool": "bash",
+          "status": "failed",
+          "model_call": 3,
+          "receipt": {
+            "source_file": "0003.json",
+            "source_sha256": "1e6dea6f9384e1fa42200c6da9742b34d8f0d9d2e47daf003956357710de9a65"
+          },
+          "elapsed_seconds": 9.924988262355328e-05,
+          "error": {
+            "type": "ValueError",
+            "message": "Only && readonly chaining is supported; no shell operators"
+          },
+          "command": "ls -la && cat index.html | head -5 && wc -c index.html"
+        },
+        {
+          "tool": "bash",
+          "status": "completed",
+          "model_call": 4,
+          "receipt": {
+            "source_file": "0004.json",
+            "source_sha256": "6affe1623fef77f9a5b27496b3146496d2db9513c45f33d93b9c897bf901636c"
+          },
+          "elapsed_seconds": 0.0003333750646561384,
+          "error": null,
+          "command": "ls -la"
+        },
+        {
+          "tool": "bash",
+          "status": "failed",
+          "model_call": 5,
+          "receipt": {
+            "source_file": "0005.json",
+            "source_sha256": "cfc61df7b22b4dee122ff368ad5e6625dc5cec039dd47731b6ae29430abc1245"
+          },
+          "elapsed_seconds": 0.00012708292342722416,
+          "error": {
+            "type": "ValueError",
+            "message": "Readonly shell supports pwd, ls, cat only; use write_file for code. Generated code execution is reserved for browser verifier."
+          },
+          "command": "wc -c index.html"
+        },
+        {
+          "tool": "bash",
+          "status": "completed",
+          "model_call": 6,
+          "receipt": {
+            "source_file": "0006.json",
+            "source_sha256": "8e22930763a203b4bc23a7fe3954c12ceb0ffded1e5dc176bbeff1b2d4a709bc"
+          },
+          "elapsed_seconds": 0.00011316617019474506,
+          "error": null,
+          "command": "cat index.html"
+        },
+        {
+          "tool": "write_file",
+          "status": "completed",
+          "model_call": 7,
+          "receipt": {
+            "source_file": "0007.json",
+            "source_sha256": "6db31d7e2e2b8b2b9cd7e56872d54e3787946c30944a4ae86612a4c94943fcfc"
+          },
+          "elapsed_seconds": 0.0006454158574342728,
+          "error": null,
+          "requested_relative_path": "index.html",
+          "saved_file": {
+            "written": "index.html",
+            "sha256": "edf2fa8a13af090b973b4d1f30cb0c7e671aefbd79f90b7c0a20c60a2e5b3c4c",
+            "bytes": 15366
+          }
+        }
+      ],
+      "tool_completed_count": 5,
+      "tool_policy_rejected_count": 2,
+      "tool_execution_error_count": 0,
+      "tool_scope": "Declared confined shaped-client tools: relative write/read; readonly pwd, ls, cat and &&; no pipe/head/wc/interpreter execution. Not the full official OMP/Hermes client.",
+      "research": [],
+      "artifact": {
+        "source_file": "index.html",
+        "source_sha256": "edf2fa8a13af090b973b4d1f30cb0c7e671aefbd79f90b7c0a20c60a2e5b3c4c"
+      },
+      "browser": {
+        "receipt": {
+          "source_file": "browser-verification.json",
+          "source_sha256": "53ba57fcb5cb452a0045090d30231782dbb7b50dc90885ebec896cbbe5b3a2ed"
+        },
+        "verifier_source": {
+          "source_file": "verify-attempt-2.cjs",
+          "source_sha256": "55b164ac08bc08264c3fd74e45d7db8b1f1304ec15c272a1fa16e06f9ef0f6af"
+        },
+        "status": "failed",
+        "checks": {
+          "start": false,
+          "drop": false,
+          "collision": false,
+          "scoring": false,
+          "game_over": false,
+          "restart": false
+        },
+        "subchecks": {
+          "start_screen_present": true,
+          "start_button_hides_overlay": true,
+          "animation_frames_advanced": true,
+          "initial_hover_block_visible": false,
+          "no_runtime_errors": true,
+          "no_external_network": true
+        },
+        "blocked_behaviors": {
+          "drop": "No 64x34 game block was drawn before or after Start, pointer input, Space, repeated clicks or Restart.",
+          "collision": "Not exercisable: no falling block exists; tower height remained0.",
+          "scoring": "Not exercisable: no successful landing; score/combo stayed0.",
+          "game_over": "Not exercisable: no block can be released or miss the tower.",
+          "restart": "Restart UI action runs, but no playable initial block appears; no completed run/best persistence could be checked."
+        },
+        "scope": "Failure proof for exact unedited generated artifact. UI transition observed; required playable-start/drop/collision/scoring/game-over/restart are not established.",
+        "artifact_sha256": "edf2fa8a13af090b973b4d1f30cb0c7e671aefbd79f90b7c0a20c60a2e5b3c4c",
+        "specific_blocker": "No initial playable block was observed. Start overlay transitioned; downstream drop/collision/scoring/game-over/restart tests were blocked. Six false required-check flags are not six independent failures."
+      },
+      "derived_file_write_clock": {
+        "first_successful_html_write_receipt": {
+          "source_file": "0002.json",
+          "source_sha256": "dc02a619ff1613bbd43a9d705503fd9acbe8eb156e2fa95d85c3dead7a64963a"
+        },
+        "emitting_model_call": 2,
+        "file_emitting_model_call_wire_wall_seconds": 1001.8551363339648,
+        "serial_model_wire_wall_through_write_call_seconds": 1156.832866834011,
+        "formula": "sum(independent_wire.wall_seconds for complete serial model calls 1..emitting_model_call)",
+        "scope": "Derived sum of serial model request spans through the first successful HTML write. Excludes tool work, orchestration gaps, runtime probes and later calls. Not exact artifact-ready elapsed time, whole-task wall or time to a working app."
+      },
+      "energy_scope": "No fresh matched GPU energy measurement for this extension; never inherit original structured J/tok for these clients."
+    },
+    "hermes": {
+      "phase": "hermes",
+      "protocol_id": "hermes-real-workload-35k-v4",
+      "limits": {
+        "wall_seconds": 3600,
+        "max_steps": 12,
+        "total_completion_tokens": 24576,
+        "max_tokens_per_request": 8192
+      },
+      "n_workloads": 1,
+      "outcome": "measured_cap_limited",
+      "app_completed": false,
+      "coverage_verified": true,
+      "reason": "Actual complete model stream reached its declared per-request output cap without delivering an application; cap-limited negative result, not an unbounded capability verdict",
+      "contract": {
+        "source_file": "contract.json",
+        "source_sha256": "ec40c7a7c24b663c1d45e1ad3cdf94f50d684cede5f254dd0439438006259932"
+      },
+      "status_receipt": {
+        "source_file": "status.json",
+        "source_sha256": "40ae93ed8521c1c1ac120d49a79990717c4b0fb3884fa157478b06f657c39f18"
+      },
+      "runtime_receipts": {
+        "before": {
+          "source_file": "runtime-before.json",
+          "source_sha256": "c6c392dce36278b2af940b851a6730a106ab6ad3b7ea32a160cd40b53486eb16"
+        },
+        "after": {
+          "source_file": "runtime-after.json",
+          "source_sha256": "e46188d9dcfd2936151c0f9352f29afcfec0a53231197a955babb4687b4fa592"
+        },
+        "scope": "Verified historical capture identity; current serving health unknown"
+      },
+      "initial_request_provenance": {
+        "source_file": "initial-request-provenance.json",
+        "source_sha256": "a384aa60db766f122467e7f1317d97f34dea8fa0a27b123f447bff347c1eca05"
+      },
+      "cache_scope": "Fresh filler prefix only; no forced-cold claim. Actual response usage/cache fields retained.",
+      "first_call_prompt_tokens": 36134,
+      "model_calls": [
+        {
+          "call": 1,
+          "request": {
+            "source_file": "001-request.json",
+            "source_sha256": "548b7ce4a8f355a28b684c128dd20b18d7c9532fd5b7bce6449113ca54bdb21c"
+          },
+          "response": {
+            "source_file": "001-response.json",
+            "source_sha256": "37c3fa0b67bf1d1931ffb627d8b4e33f4106391b1f070e52b62948ecb8e558ab"
+          },
+          "wire": {
+            "source_file": "74214f425f60420a81fef491d612b6fa.json",
+            "source_sha256": "ca4af642870e3fae592b713be96b202162a92e4543f4eab7b2a0ad29f9a3b91f"
+          },
+          "prompt_tokens": 36134,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 85,
+          "requested_max_tokens": 8192,
+          "finish_reason": "tool_calls",
+          "native_calls": 3,
+          "visible_content_characters": 72,
+          "server_reported": {
+            "prompt_time": 155.75,
+            "prompt_tokens_per_sec": 232.0,
+            "completion_time": 5.31,
+            "completion_tokens_per_sec": 16.02,
+            "total_time": 161.06
+          },
+          "server_reported_scope": "Provider usage fields, not independently timed prefill/generation clocks.",
+          "independent_wire": {
+            "wall_seconds": 161.18345949985087,
+            "ttft_seconds": 155.97993708285503,
+            "decode_window_seconds": null,
+            "decode_eligible": false,
+            "decode_tok_s": null,
+            "clock": "last_content_minus_first_content; independent wire recomputation"
+          },
+          "decode_metric_exclusion": {
+            "response": {
+              "source_file": "001-response.json",
+              "source_sha256": "37c3fa0b67bf1d1931ffb627d8b4e33f4106391b1f070e52b62948ecb8e558ab"
+            },
+            "wire": {
+              "source_file": "74214f425f60420a81fef491d612b6fa.json",
+              "source_sha256": "ca4af642870e3fae592b713be96b202162a92e4543f4eab7b2a0ad29f9a3b91f"
+            },
+            "producer_field": "timing.decode_tok_s / raw independent wire derivation",
+            "observed_content_window_seconds": 5.197605792200193,
+            "visible_content_utf8_bytes": 72,
+            "reported_completion_tokens": 85,
+            "reason": "Native tool arguments are not proven token-aligned to this observed content window; buffered handoff timing is not admitted as generation decode.",
+            "scope": "Raw derived ratio retained only in the original hashed source. It is excluded here and must never be published as actual generation decode."
+          },
+          "independent_scope": "Raw streamed wire recomputation. A buffered native call may have zero decode window; no substitute server tok/s is admitted as a wire rate."
+        },
+        {
+          "call": 2,
+          "request": {
+            "source_file": "002-request.json",
+            "source_sha256": "a3d6a44cd11532d483136843db438292309fa2da05944aed0848be8d1d1c375f"
+          },
+          "response": {
+            "source_file": "002-response.json",
+            "source_sha256": "a226b3654b0519b210ee2f2d5c765404323d8f627a4f993658dbd7d0f33b6580"
+          },
+          "wire": {
+            "source_file": "fd1a5ac33ef94c699329805a6f9acef2.json",
+            "source_sha256": "22d3d67d7db7a31bca6688b4044697d8ae8b8f31077bc06c6037ca2a239c495a"
+          },
+          "prompt_tokens": 54066,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 97,
+          "requested_max_tokens": 8192,
+          "finish_reason": "tool_calls",
+          "native_calls": 2,
+          "visible_content_characters": 155,
+          "server_reported": {
+            "prompt_time": 259.79,
+            "prompt_tokens_per_sec": 208.11,
+            "completion_time": 6.18,
+            "completion_tokens_per_sec": 15.71,
+            "total_time": 265.97
+          },
+          "server_reported_scope": "Provider usage fields, not independently timed prefill/generation clocks.",
+          "independent_wire": {
+            "wall_seconds": 266.3823795421049,
+            "ttft_seconds": 260.31548395799473,
+            "decode_window_seconds": null,
+            "decode_eligible": false,
+            "decode_tok_s": null,
+            "clock": "last_content_minus_first_content; independent wire recomputation"
+          },
+          "decode_metric_exclusion": {
+            "response": {
+              "source_file": "002-response.json",
+              "source_sha256": "a226b3654b0519b210ee2f2d5c765404323d8f627a4f993658dbd7d0f33b6580"
+            },
+            "wire": {
+              "source_file": "fd1a5ac33ef94c699329805a6f9acef2.json",
+              "source_sha256": "22d3d67d7db7a31bca6688b4044697d8ae8b8f31077bc06c6037ca2a239c495a"
+            },
+            "producer_field": "timing.decode_tok_s / raw independent wire derivation",
+            "observed_content_window_seconds": 6.064787667011842,
+            "visible_content_utf8_bytes": 155,
+            "reported_completion_tokens": 97,
+            "reason": "Native tool arguments are not proven token-aligned to this observed content window; buffered handoff timing is not admitted as generation decode.",
+            "scope": "Raw derived ratio retained only in the original hashed source. It is excluded here and must never be published as actual generation decode."
+          },
+          "independent_scope": "Raw streamed wire recomputation. A buffered native call may have zero decode window; no substitute server tok/s is admitted as a wire rate."
+        },
+        {
+          "call": 3,
+          "request": {
+            "source_file": "003-request.json",
+            "source_sha256": "b1b266c549736bc417c41ffda67abc68d85d669ba6032ed60c7660762c54cb00"
+          },
+          "response": {
+            "source_file": "003-response.json",
+            "source_sha256": "3364fd1c8500550c54d4cf59a6894b0bbac1701309dc15581b8af4bc1b7b1660"
+          },
+          "wire": {
+            "source_file": "abd497c2d37c48c08fd771bb381851c2.json",
+            "source_sha256": "b7d80ad3a74bf76a8bdb1ca366184c44cd871cacbfa26f28fd5ceefd823729d5"
+          },
+          "prompt_tokens": 74089,
+          "cached_prompt_tokens": 0,
+          "completion_tokens": 8192,
+          "requested_max_tokens": 8192,
+          "finish_reason": "length",
+          "native_calls": 0,
+          "visible_content_characters": 228,
+          "server_reported": {
+            "prompt_time": 2007.3,
+            "prompt_tokens_per_sec": 36.91,
+            "completion_time": 528.22,
+            "completion_tokens_per_sec": 15.51,
+            "total_time": 2535.53
+          },
+          "server_reported_scope": "Provider usage fields, not independently timed prefill/generation clocks.",
+          "independent_wire": {
+            "wall_seconds": 2535.7671024159063,
+            "ttft_seconds": 379.5785847080406,
+            "decode_window_seconds": null,
+            "decode_eligible": false,
+            "decode_tok_s": null,
+            "clock": "last_content_minus_first_content; independent wire recomputation"
+          },
+          "decode_metric_exclusion": {
+            "response": {
+              "source_file": "003-response.json",
+              "source_sha256": "3364fd1c8500550c54d4cf59a6894b0bbac1701309dc15581b8af4bc1b7b1660"
+            },
+            "wire": {
+              "source_file": "abd497c2d37c48c08fd771bb381851c2.json",
+              "source_sha256": "b7d80ad3a74bf76a8bdb1ca366184c44cd871cacbfa26f28fd5ceefd823729d5"
+            },
+            "producer_field": "timing.decode_tok_s / raw independent wire derivation",
+            "observed_content_window_seconds": 3.2111892919056118,
+            "visible_content_utf8_bytes": 228,
+            "reported_completion_tokens": 8192,
+            "reason": "Reported completion tokens exceed captured visible UTF8 bytes and no native call was emitted; generated-token attribution to the short content window is incomplete.",
+            "scope": "Raw derived ratio retained only in the original hashed source. It is excluded here and must never be published as actual generation decode."
+          },
+          "independent_scope": "Raw streamed wire recomputation. A buffered native call may have zero decode window; no substitute server tok/s is admitted as a wire rate."
+        }
+      ],
+      "completed_model_calls": 3,
+      "attempted_model_calls": 3,
+      "known_completed_prefix_completion_tokens": 8374,
+      "total_completion_tokens": 8374,
+      "bounded_outcome": null,
+      "raw_producer_measurements_admitted": true,
+      "raw_producer_status": "cap_limited",
+      "interrupted_call": null,
+      "configured_whole_loop_deadline_seconds": 3600,
+      "censoring_scope": null,
+      "reported_task_loop_wall_seconds": 2970.5709330418613,
+      "whole_run_wall_seconds": 2972.000761416042,
+      "wall_scope": "Task-loop wall spans actual model/tool continuation. Whole-run wall additionally includes runtime verification. Neither is a decode rate or first HTTP response wall.",
+      "tools": [
+        {
+          "tool": "web_search",
+          "status": "completed",
+          "model_call": 1,
+          "receipt": {
+            "source_file": "0001.json",
+            "source_sha256": "716d6135edf68e76aad717de737a379bf0052c8897bd1d110c21ca50b68e4305"
+          },
+          "elapsed_seconds": 2.377093499992043,
+          "error": null,
+          "query": "FSRS spaced repetition algorithm vs SM-2 forgetting curve review scheduling"
+        },
+        {
+          "tool": "web_search",
+          "status": "completed",
+          "model_call": 1,
+          "receipt": {
+            "source_file": "0002.json",
+            "source_sha256": "073b8536f64875128eb101e94bef0fc2459c4dc56831b7d3db24f93fe31b1317"
+          },
+          "elapsed_seconds": 1.1289000001270324,
+          "error": null,
+          "query": "FSRS4anki FSRS-lite parameters stability retrievability rating schedule"
+        },
+        {
+          "tool": "terminal",
+          "status": "completed",
+          "model_call": 1,
+          "receipt": {
+            "source_file": "0003.json",
+            "source_sha256": "86e24e9e46f834c58cdfb249daacf2c18f5da4e7442fb912b6bbfaa9f66a7018"
+          },
+          "elapsed_seconds": 0.00046545802615582943,
+          "error": null,
+          "command": "pwd && ls -la"
+        },
+        {
+          "tool": "web_search",
+          "status": "completed",
+          "model_call": 2,
+          "receipt": {
+            "source_file": "0004.json",
+            "source_sha256": "d9cac6665e2d4e06b9a3833300f5cbae2e4d8bceecce88a1cbadc64c285ce16d"
+          },
+          "elapsed_seconds": 2.2427120830398053,
+          "error": null,
+          "query": "flashcard app import Anki deck CSV JSON format offline localStorage export"
+        },
+        {
+          "tool": "web_search",
+          "status": "completed",
+          "model_call": 2,
+          "receipt": {
+            "source_file": "0005.json",
+            "source_sha256": "2e4d421a8ba32a327327db79ade22cd2a890b135fdab99d55293e4ed5d9ced4e"
+          },
+          "elapsed_seconds": 1.45144237508066,
+          "error": null,
+          "query": "FSRS-lite simplified implementation initial stability w0 w1 w2 w3 difficulty update formula"
+        }
+      ],
+      "tool_completed_count": 5,
+      "tool_policy_rejected_count": 0,
+      "tool_execution_error_count": 0,
+      "tool_scope": "Declared confined shaped-client tools: relative write/read; readonly pwd, ls, cat and &&; no pipe/head/wc/interpreter execution. Not the full official OMP/Hermes client.",
+      "research": [
+        {
+          "query": "FSRS spaced repetition algorithm vs SM-2 forgetting curve review scheduling",
+          "provider": "Exa authenticated search",
+          "request_url": "https://api.exa.ai/search",
+          "result_urls": [
+            {
+              "url": "https://docs.ankiweb.net/faqs/what-spaced-repetition-algorithm"
+            },
+            {
+              "url": "https://github.com/open-spaced-repetition/fsrs4anki/wiki/The-Algorithm/259410b810c39a3bd46f5a2f96e89a4110246813"
+            },
+            {
+              "url": "https://memori.study/learn/fsrs-vs-sm2"
+            },
+            {
+              "url": "https://koiswarm.com/blog/sm2-versus-fsrs"
+            },
+            {
+              "url": "https://www.taalhammer.com/how-fsrs-works/"
+            }
+          ],
+          "raw_response_sha256": "ebf8a4eb4245b1587e6e709dad59c4018cac722b15b9f1c9b69b48a61028774f",
+          "tool_receipt": {
+            "source_file": "0001.json",
+            "source_sha256": "716d6135edf68e76aad717de737a379bf0052c8897bd1d110c21ca50b68e4305"
+          },
+          "scope": "Actual provider-returned search results. No independent page fetch/full-source reading or bibliography endorsement claimed."
+        },
+        {
+          "query": "FSRS4anki FSRS-lite parameters stability retrievability rating schedule",
+          "provider": "Exa authenticated search",
+          "request_url": "https://api.exa.ai/search",
+          "result_urls": [
+            {
+              "url": "https://github.com/open-spaced-repetition/fsrs4anki/wiki/How-does-the-scheduler-work%3F"
+            },
+            {
+              "url": "https://github.com/open-spaced-repetition/fsrs4anki/"
+            },
+            {
+              "url": "https://github.com/open-spaced-repetition/fsrs4anki/blob/main/docs/tutorial.md"
+            },
+            {
+              "url": "https://github.com/open-spaced-repetition/fsrs4anki/wiki/The-Algorithm/e2c81d7795cc6ac418c79fc3ede494c36a8651a2"
+            },
+            {
+              "url": "https://deepwiki.com/open-spaced-repetition/fsrs4anki/5-technical-documentation"
+            }
+          ],
+          "raw_response_sha256": "6203ff273d91ceb2d905e772de11a1286ae3159311bb207b02f3af1d53a1e768",
+          "tool_receipt": {
+            "source_file": "0002.json",
+            "source_sha256": "073b8536f64875128eb101e94bef0fc2459c4dc56831b7d3db24f93fe31b1317"
+          },
+          "scope": "Actual provider-returned search results. No independent page fetch/full-source reading or bibliography endorsement claimed."
+        },
+        {
+          "query": "flashcard app import Anki deck CSV JSON format offline localStorage export",
+          "provider": "Exa authenticated search",
+          "request_url": "https://api.exa.ai/search",
+          "result_urls": [
+            {
+              "url": "https://github.com/Apicad/flashdesk"
+            },
+            {
+              "url": "https://github.com/kazepoy/flashcard"
+            },
+            {
+              "url": "https://flashcards.gg/guides/import-anki-deck"
+            },
+            {
+              "url": "https://community.obsidian.md/plugins/flashcard"
+            },
+            {
+              "url": "https://fulinlabs.com/projects/flashcard/specification/"
+            }
+          ],
+          "raw_response_sha256": "726221a2245f7178fcd1b68e21b31f641fa316c2b356225e6cb0c749753028dd",
+          "tool_receipt": {
+            "source_file": "0004.json",
+            "source_sha256": "d9cac6665e2d4e06b9a3833300f5cbae2e4d8bceecce88a1cbadc64c285ce16d"
+          },
+          "scope": "Actual provider-returned search results. No independent page fetch/full-source reading or bibliography endorsement claimed."
+        },
+        {
+          "query": "FSRS-lite simplified implementation initial stability w0 w1 w2 w3 difficulty update formula",
+          "provider": "Exa authenticated search",
+          "request_url": "https://api.exa.ai/search",
+          "result_urls": [
+            {
+              "url": "https://github.com/open-spaced-repetition/fsrs-simplified-optimization/blob/main/one-step-BP.ipynb"
+            },
+            {
+              "url": "https://borretti.me/article/implementing-fsrs-in-100-lines"
+            },
+            {
+              "url": "https://github.com/open-spaced-repetition/fsrs-optimizer/blob/main/src/fsrs_optimizer/fsrs_optimizer.py"
+            },
+            {
+              "url": "https://github.com/open-spaced-repetition/ts-fsrs/blob/7479e74cf555d7dccb31c5693c431ab7d639ad55/packages/fsrs/src/algorithm.ts"
+            },
+            {
+              "url": "https://github.com/open-spaced-repetition/awesome-fsrs/wiki/The-Algorithm"
+            }
+          ],
+          "raw_response_sha256": "455f12ca58a5609c0ec3d30b98964f52d408c6e661468ec8933a77f971647b45",
+          "tool_receipt": {
+            "source_file": "0005.json",
+            "source_sha256": "2e4d421a8ba32a327327db79ade22cd2a890b135fdab99d55293e4ed5d9ced4e"
+          },
+          "scope": "Actual provider-returned search results. No independent page fetch/full-source reading or bibliography endorsement claimed."
+        }
+      ],
+      "artifact": null,
+      "browser": null,
+      "derived_file_write_clock": null,
+      "energy_scope": "No fresh matched GPU energy measurement for this extension; never inherit original structured J/tok for these clients."
+    }
+  },
+  "coverage_statement": {
+    "original_grid_cells": 44,
+    "original_grid_request_observations": 291,
+    "new_v4_workload_attempts": 2,
+    "n_per_client": 1,
+    "separate_4k_omp_budget_baseline_workloads": 1,
+    "scope": "Separate original grid, two new client workloads and one prior budget baseline. Do not invent46canonicalcells or add workload counts to old request counts; model call tables are separate."
+  },
+  "four_k_budget_baseline": {
+    "receipt": {
+      "source_file": "omp-4k-baseline.json",
+      "source_sha256": "682c5771671fa16725905af186f3b8d2b2b67d6ae6feddd49caa5d8df00954bf"
+    },
+    "summary": {
+      "schema": "client-workload-budget-baseline/v1",
+      "fixture": false,
+      "status": "measured_cap_limited",
+      "app_completed": false,
+      "phase": "omp",
+      "protocol_id": "omp-real-workload-35k-v2",
+      "run_status": {
+        "source_file": "status.json",
+        "source_sha256": "0b77b914ca5442b9058d662710ac17030f93d8f077355931de3cdf809bdd9e8e"
+      },
+      "contract": {
+        "source_file": "contract.json",
+        "source_sha256": "bf31d902defab603ee8e978d8f1fd7d59dd675f6ff711fd96e8a496f5ac8ddec"
+      },
+      "runtime_before": {
+        "source_file": "runtime-before.json",
+        "source_sha256": "f406035f2b03de351ce6cd0db1cf05b018ce2a99276b2694d4161a13f04a63d4"
+      },
+      "runtime_after": {
+        "source_file": "runtime-after.json",
+        "source_sha256": "30e3e4da523d4e915e4a6f8859fef8923dd5809b5ad4cdba62ff35fd34685e2f"
+      },
+      "terminal_response": {
+        "source_file": "002-response.json",
+        "source_sha256": "d620ce688a30c6776f24a54429dd5e6e110804eb435fc1b01954d7e9bb09c6b7"
+      },
+      "task_loop_wall_seconds": 895.8298925000709,
+      "model_calls": 2,
+      "total_completion_tokens": 4128,
+      "terminal_usage": {
+        "prompt_tokens": 35692,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_time": 486.21,
+        "prompt_tokens_per_sec": 73.41,
+        "completion_tokens": 4096,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "completion_time": 254.28,
+        "completion_tokens_per_sec": 16.11,
+        "total_tokens": 39788,
+        "total_time": 740.5
+      },
+      "terminal_visible_text_characters": 0,
+      "terminal_native_calls": 0,
+      "conclusion": "At the declared4096responsecap the server counted4096completiontokens with finish_reason=length while returning no visibletext or nativecalls; noHTML artifact wasdelivered. This does not establish generalinability or explain unexposed generatedtokens.",
+      "next_protocol": "Versioned8192-response/24576-total/12-call/3600-second budget extension; original observations remain retained."
+    },
+    "scope": "One separate measured 4096-response-token OMP workload, not a final v4 client outcome or a causal controlled A/B.",
+    "internal_buffer_diagnostic": {
+      "receipt": {
+        "source_file": "omp-4k-buffer-diagnostic-review.json",
+        "source_sha256": "8a2015494a10def6630984e72d6621a9e314cdd8041f3c3f61d4abd95d482b25"
+      },
+      "scope": "Diagnostic internal server text shows attempted native file write truncated before completion; captured client response emitted no call or visible text. No file was created or tested from this internal text."
+    }
+  },
+  "exclusions": [
+    {
+      "classification": "harness_invalidation_not_model_outcome",
+      "receipt": {
+        "source_file": "invalidated.json",
+        "source_sha256": "620be49223d325a0a7f5a5431da060fc411d81d6a57ee3720740f55918311dce"
+      },
+      "reason": "Adapter rejected benign readonly pwd && ls -la; no model capability verdict is admitted from this attempt. Preserved raw responses and actual failed tool result; clean versioned adapter run required."
+    },
+    {
+      "classification": "operator_interruption_not_model_outcome",
+      "receipt": {
+        "source_file": "operator-stop.json",
+        "source_sha256": "226322a3da7613d96c12a15f2b092fd212c19bb0a40f2669f55a23b06c21f735"
+      },
+      "reason": "Do not switch DGX Sparks: user clarified live work. Stop benchmark and restore retained DeepSeek immediately."
+    }
+  ],
+  "golden_hook_source": {
+    "source_file": "hook-pattern-methodology-v3.md",
+    "source_sha256": "ab65d3e8f004ffe091f6789caf90af6906d1adb5366dbe368599f19697338d1c"
+  },
+  "source_access_scope": "Actual research provider-returned search results and saved browser/benchmark evidence. No full source-page fetch/read is claimed.",
+  "publication": "Manual social posting/operator hook election; helper performs neither.",
+  "prior_52_claim_bindings": {
+    "verified_count": 52,
+    "packet_sha256": "2125afa1f3adefbcf7effa857946a9f19ebcf9a5d08d5dec6d0f29d82895cb07"
+  }
+}

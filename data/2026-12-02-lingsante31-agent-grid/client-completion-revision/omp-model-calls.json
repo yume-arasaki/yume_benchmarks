@@ -1,0 +1,417 @@
+{
+  "phase": "omp",
+  "completed_model_calls": 7,
+  "attempted_model_calls": 8,
+  "calls": [
+    {
+      "call": 1,
+      "request": {
+        "source_file": "001-request.json",
+        "source_sha256": "75ccdf2bfe40676c108796e07f0fdf9fa02730a35fe1fc6aa8e61ed4c10e2cad"
+      },
+      "response": {
+        "source_file": "001-response.json",
+        "source_sha256": "9397d7b1028d29d20231ede871b1b5893461b33e35cc5a02e046db7a35e4e4ab"
+      },
+      "wire": {
+        "source_file": "95af8cb9d3a1403497aa4cd53dc8a1b2.json",
+        "source_sha256": "7a78ad6ebc40298c39aa83265a99a16618b8772b535a70b28f8b9e1b1e8d291b"
+      },
+      "prompt_tokens": 35484,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 33,
+      "requested_max_tokens": 8192,
+      "finish_reason": "tool_calls",
+      "native_calls": 1,
+      "visible_content_characters": 75,
+      "server_reported": {
+        "prompt_time": 152.78,
+        "prompt_tokens_per_sec": 232.26,
+        "completion_time": 2.06,
+        "completion_tokens_per_sec": 16.0,
+        "total_time": 154.85
+      },
+      "server_reported_scope": "Provider usage fields, not independently timed prefill/generation clocks.",
+      "independent_wire": {
+        "wall_seconds": 154.97773050004616,
+        "ttft_seconds": 153.04367537493818,
+        "decode_window_seconds": null,
+        "decode_eligible": false,
+        "decode_tok_s": null,
+        "clock": "last_content_minus_first_content; independent wire recomputation"
+      },
+      "decode_metric_exclusion": {
+        "response": {
+          "source_file": "001-response.json",
+          "source_sha256": "9397d7b1028d29d20231ede871b1b5893461b33e35cc5a02e046db7a35e4e4ab"
+        },
+        "wire": {
+          "source_file": "95af8cb9d3a1403497aa4cd53dc8a1b2.json",
+          "source_sha256": "7a78ad6ebc40298c39aa83265a99a16618b8772b535a70b28f8b9e1b1e8d291b"
+        },
+        "producer_field": "timing.decode_tok_s / raw independent wire derivation",
+        "observed_content_window_seconds": 1.9290738750714809,
+        "visible_content_utf8_bytes": 75,
+        "reported_completion_tokens": 33,
+        "reason": "Native tool arguments are not proven token-aligned to this observed content window; buffered handoff timing is not admitted as generation decode.",
+        "scope": "Raw derived ratio retained only in the original hashed source. It is excluded here and must never be published as actual generation decode."
+      },
+      "independent_scope": "Raw streamed wire recomputation. A buffered native call may have zero decode window; no substitute server tok/s is admitted as a wire rate."
+    },
+    {
+      "call": 2,
+      "request": {
+        "source_file": "002-request.json",
+        "source_sha256": "30eb815b05581877978639a6becd578eac9c9f393464db4add34d1d50db547fb"
+      },
+      "response": {
+        "source_file": "002-response.json",
+        "source_sha256": "33336ce4bd7e558bb08a988284dc85e5bf93286089d1983afd1d7e15a0de5a40"
+      },
+      "wire": {
+        "source_file": "6e271b4e914348a88f7e6099a023a5e0.json",
+        "source_sha256": "34bad374d5aed6f7626676e36251b2118c240f7339baeafed5903e57238a4c8f"
+      },
+      "prompt_tokens": 35689,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 5411,
+      "requested_max_tokens": 8192,
+      "finish_reason": "tool_calls",
+      "native_calls": 1,
+      "visible_content_characters": 0,
+      "server_reported": {
+        "prompt_time": 665.77,
+        "prompt_tokens_per_sec": 53.61,
+        "completion_time": 335.95,
+        "completion_tokens_per_sec": 16.11,
+        "total_time": 1001.73
+      },
+      "server_reported_scope": "Provider usage fields, not independently timed prefill/generation clocks.",
+      "independent_wire": {
+        "wall_seconds": 1001.8551363339648,
+        "ttft_seconds": 1001.8524462089408,
+        "decode_window_seconds": null,
+        "decode_eligible": false,
+        "decode_tok_s": null,
+        "clock": "last_content_minus_first_content; independent wire recomputation"
+      },
+      "decode_metric_exclusion": {
+        "response": {
+          "source_file": "002-response.json",
+          "source_sha256": "33336ce4bd7e558bb08a988284dc85e5bf93286089d1983afd1d7e15a0de5a40"
+        },
+        "wire": {
+          "source_file": "6e271b4e914348a88f7e6099a023a5e0.json",
+          "source_sha256": "34bad374d5aed6f7626676e36251b2118c240f7339baeafed5903e57238a4c8f"
+        },
+        "producer_field": "timing.decode_tok_s / raw independent wire derivation",
+        "observed_content_window_seconds": 0.0,
+        "visible_content_utf8_bytes": 0,
+        "reported_completion_tokens": 5411,
+        "reason": "Native tool arguments are not proven token-aligned to this observed content window; buffered handoff timing is not admitted as generation decode.",
+        "scope": "Raw derived ratio retained only in the original hashed source. It is excluded here and must never be published as actual generation decode."
+      },
+      "independent_scope": "Raw streamed wire recomputation. A buffered native call may have zero decode window; no substitute server tok/s is admitted as a wire rate."
+    },
+    {
+      "call": 3,
+      "request": {
+        "source_file": "003-request.json",
+        "source_sha256": "6adb321d5a4407ac3eab0f4b1df83b281ebae379ab1e293d2228e31d42f71cef"
+      },
+      "response": {
+        "source_file": "003-response.json",
+        "source_sha256": "62327887a99eb1540128aeb1dbe91ae04e52e274c570f747f8a13b9c626dc1d1"
+      },
+      "wire": {
+        "source_file": "4654867deffa443590750233b815d740.json",
+        "source_sha256": "aa5a435ca9d2e21251ad793eb25dde000cb150b5d087655c38751f07f06e7df0"
+      },
+      "prompt_tokens": 46853,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 29,
+      "requested_max_tokens": 8192,
+      "finish_reason": "tool_calls",
+      "native_calls": 1,
+      "visible_content_characters": 0,
+      "server_reported": {
+        "prompt_time": 214.1,
+        "prompt_tokens_per_sec": 218.84,
+        "completion_time": 1.83,
+        "completion_tokens_per_sec": 15.85,
+        "total_time": 215.93
+      },
+      "server_reported_scope": "Provider usage fields, not independently timed prefill/generation clocks.",
+      "independent_wire": {
+        "wall_seconds": 216.0626673749648,
+        "ttft_seconds": 216.0577435840387,
+        "decode_window_seconds": null,
+        "decode_eligible": false,
+        "decode_tok_s": null,
+        "clock": "last_content_minus_first_content; independent wire recomputation"
+      },
+      "decode_metric_exclusion": {
+        "response": {
+          "source_file": "003-response.json",
+          "source_sha256": "62327887a99eb1540128aeb1dbe91ae04e52e274c570f747f8a13b9c626dc1d1"
+        },
+        "wire": {
+          "source_file": "4654867deffa443590750233b815d740.json",
+          "source_sha256": "aa5a435ca9d2e21251ad793eb25dde000cb150b5d087655c38751f07f06e7df0"
+        },
+        "producer_field": "timing.decode_tok_s / raw independent wire derivation",
+        "observed_content_window_seconds": 0.0,
+        "visible_content_utf8_bytes": 0,
+        "reported_completion_tokens": 29,
+        "reason": "Native tool arguments are not proven token-aligned to this observed content window; buffered handoff timing is not admitted as generation decode.",
+        "scope": "Raw derived ratio retained only in the original hashed source. It is excluded here and must never be published as actual generation decode."
+      },
+      "independent_scope": "Raw streamed wire recomputation. A buffered native call may have zero decode window; no substitute server tok/s is admitted as a wire rate."
+    },
+    {
+      "call": 4,
+      "request": {
+        "source_file": "004-request.json",
+        "source_sha256": "20b1ba7fb2480c008d78eb4ce858d94a33d29771554fc95faa2743f6b4b050b7"
+      },
+      "response": {
+        "source_file": "004-response.json",
+        "source_sha256": "d103b81403978e47202155deb88d0a7ff505121f3bab01f5085c0995bf039c19"
+      },
+      "wire": {
+        "source_file": "f9c4c4afcf624b8ca3301b5df1ea6e12.json",
+        "source_sha256": "f978acb2fcaa7d3d3f0edf9a72942b3580ade3e87614abcbfa3eb22b0bb7f00a"
+      },
+      "prompt_tokens": 47018,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 15,
+      "requested_max_tokens": 8192,
+      "finish_reason": "tool_calls",
+      "native_calls": 1,
+      "visible_content_characters": 0,
+      "server_reported": {
+        "prompt_time": 214.32,
+        "prompt_tokens_per_sec": 219.38,
+        "completion_time": 0.95,
+        "completion_tokens_per_sec": 15.8,
+        "total_time": 215.27
+      },
+      "server_reported_scope": "Provider usage fields, not independently timed prefill/generation clocks.",
+      "independent_wire": {
+        "wall_seconds": 215.46999512496404,
+        "ttft_seconds": 215.38587162503973,
+        "decode_window_seconds": null,
+        "decode_eligible": false,
+        "decode_tok_s": null,
+        "clock": "last_content_minus_first_content; independent wire recomputation"
+      },
+      "decode_metric_exclusion": {
+        "response": {
+          "source_file": "004-response.json",
+          "source_sha256": "d103b81403978e47202155deb88d0a7ff505121f3bab01f5085c0995bf039c19"
+        },
+        "wire": {
+          "source_file": "f9c4c4afcf624b8ca3301b5df1ea6e12.json",
+          "source_sha256": "f978acb2fcaa7d3d3f0edf9a72942b3580ade3e87614abcbfa3eb22b0bb7f00a"
+        },
+        "producer_field": "timing.decode_tok_s / raw independent wire derivation",
+        "observed_content_window_seconds": 0.0,
+        "visible_content_utf8_bytes": 0,
+        "reported_completion_tokens": 15,
+        "reason": "Native tool arguments are not proven token-aligned to this observed content window; buffered handoff timing is not admitted as generation decode.",
+        "scope": "Raw derived ratio retained only in the original hashed source. It is excluded here and must never be published as actual generation decode."
+      },
+      "independent_scope": "Raw streamed wire recomputation. A buffered native call may have zero decode window; no substitute server tok/s is admitted as a wire rate."
+    },
+    {
+      "call": 5,
+      "request": {
+        "source_file": "005-request.json",
+        "source_sha256": "cd64aecdfb913b7b346c3edcc85381d09d8864f420d86cf0170a575de5ecaada"
+      },
+      "response": {
+        "source_file": "005-response.json",
+        "source_sha256": "4d486b696228c71dd3dce09e515599a9dc844b2f4380a822f7abc3c835e9215c"
+      },
+      "wire": {
+        "source_file": "452589ec6f1c400fb785b153235a5d6f.json",
+        "source_sha256": "07354fb8266e30bf20ddd5c8df9252b5f215dc207eccb92c5c50647942254fc5"
+      },
+      "prompt_tokens": 47189,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 17,
+      "requested_max_tokens": 8192,
+      "finish_reason": "tool_calls",
+      "native_calls": 1,
+      "visible_content_characters": 0,
+      "server_reported": {
+        "prompt_time": 215.56,
+        "prompt_tokens_per_sec": 218.91,
+        "completion_time": 1.07,
+        "completion_tokens_per_sec": 15.83,
+        "total_time": 216.64
+      },
+      "server_reported_scope": "Provider usage fields, not independently timed prefill/generation clocks.",
+      "independent_wire": {
+        "wall_seconds": 216.82415558281355,
+        "ttft_seconds": 216.8173852909822,
+        "decode_window_seconds": null,
+        "decode_eligible": false,
+        "decode_tok_s": null,
+        "clock": "last_content_minus_first_content; independent wire recomputation"
+      },
+      "decode_metric_exclusion": {
+        "response": {
+          "source_file": "005-response.json",
+          "source_sha256": "4d486b696228c71dd3dce09e515599a9dc844b2f4380a822f7abc3c835e9215c"
+        },
+        "wire": {
+          "source_file": "452589ec6f1c400fb785b153235a5d6f.json",
+          "source_sha256": "07354fb8266e30bf20ddd5c8df9252b5f215dc207eccb92c5c50647942254fc5"
+        },
+        "producer_field": "timing.decode_tok_s / raw independent wire derivation",
+        "observed_content_window_seconds": 0.0,
+        "visible_content_utf8_bytes": 0,
+        "reported_completion_tokens": 17,
+        "reason": "Native tool arguments are not proven token-aligned to this observed content window; buffered handoff timing is not admitted as generation decode.",
+        "scope": "Raw derived ratio retained only in the original hashed source. It is excluded here and must never be published as actual generation decode."
+      },
+      "independent_scope": "Raw streamed wire recomputation. A buffered native call may have zero decode window; no substitute server tok/s is admitted as a wire rate."
+    },
+    {
+      "call": 6,
+      "request": {
+        "source_file": "006-request.json",
+        "source_sha256": "bec7449a951f1b4516da7cd84f394a9d9ed868c89273665b37c35892c08a3b4d"
+      },
+      "response": {
+        "source_file": "006-response.json",
+        "source_sha256": "7864708c7103438c4866b2f363215bda5785dd3802b69cd0cfab2d5c00e41019"
+      },
+      "wire": {
+        "source_file": "a508d48031e342d29f5ba753caf42717.json",
+        "source_sha256": "b9f07327c977d3ceba490500f52464142f2d320382576e44214a8687a627f3a6"
+      },
+      "prompt_tokens": 47348,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 15,
+      "requested_max_tokens": 8192,
+      "finish_reason": "tool_calls",
+      "native_calls": 1,
+      "visible_content_characters": 0,
+      "server_reported": {
+        "prompt_time": 216.2,
+        "prompt_tokens_per_sec": 219.0,
+        "completion_time": 0.95,
+        "completion_tokens_per_sec": 15.73,
+        "total_time": 217.16
+      },
+      "server_reported_scope": "Provider usage fields, not independently timed prefill/generation clocks.",
+      "independent_wire": {
+        "wall_seconds": 217.35133429104462,
+        "ttft_seconds": 217.35103958309628,
+        "decode_window_seconds": null,
+        "decode_eligible": false,
+        "decode_tok_s": null,
+        "clock": "last_content_minus_first_content; independent wire recomputation"
+      },
+      "decode_metric_exclusion": {
+        "response": {
+          "source_file": "006-response.json",
+          "source_sha256": "7864708c7103438c4866b2f363215bda5785dd3802b69cd0cfab2d5c00e41019"
+        },
+        "wire": {
+          "source_file": "a508d48031e342d29f5ba753caf42717.json",
+          "source_sha256": "b9f07327c977d3ceba490500f52464142f2d320382576e44214a8687a627f3a6"
+        },
+        "producer_field": "timing.decode_tok_s / raw independent wire derivation",
+        "observed_content_window_seconds": 0.0,
+        "visible_content_utf8_bytes": 0,
+        "reported_completion_tokens": 15,
+        "reason": "Native tool arguments are not proven token-aligned to this observed content window; buffered handoff timing is not admitted as generation decode.",
+        "scope": "Raw derived ratio retained only in the original hashed source. It is excluded here and must never be published as actual generation decode."
+      },
+      "independent_scope": "Raw streamed wire recomputation. A buffered native call may have zero decode window; no substitute server tok/s is admitted as a wire rate."
+    },
+    {
+      "call": 7,
+      "request": {
+        "source_file": "007-request.json",
+        "source_sha256": "975f3c7c8f13c69e971e0e00f309d6d9ab939a87b7bbe32a1bda9d69358d21e0"
+      },
+      "response": {
+        "source_file": "007-response.json",
+        "source_sha256": "ec56105551ede5df30d279d557b2af9d4dedd9323dc04f1b0f9bdd5f40d34bb8"
+      },
+      "wire": {
+        "source_file": "8cfaffd66db84023919649628f7fc3d2.json",
+        "source_sha256": "9a7cf00222562712e3395813bce613a03f38c1615a2cb2d1b250e49f4781bcfb"
+      },
+      "prompt_tokens": 58646,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 5317,
+      "requested_max_tokens": 8192,
+      "finish_reason": "tool_calls",
+      "native_calls": 1,
+      "visible_content_characters": 575,
+      "server_reported": {
+        "prompt_time": 1158.5,
+        "prompt_tokens_per_sec": 50.62,
+        "completion_time": 337.79,
+        "completion_tokens_per_sec": 15.74,
+        "total_time": 1496.3
+      },
+      "server_reported_scope": "Provider usage fields, not independently timed prefill/generation clocks.",
+      "independent_wire": {
+        "wall_seconds": 1496.5048063329887,
+        "ttft_seconds": 278.59263599989936,
+        "decode_window_seconds": null,
+        "decode_eligible": false,
+        "decode_tok_s": null,
+        "clock": "last_content_minus_first_content; independent wire recomputation"
+      },
+      "decode_metric_exclusion": {
+        "response": {
+          "source_file": "007-response.json",
+          "source_sha256": "ec56105551ede5df30d279d557b2af9d4dedd9323dc04f1b0f9bdd5f40d34bb8"
+        },
+        "wire": {
+          "source_file": "8cfaffd66db84023919649628f7fc3d2.json",
+          "source_sha256": "9a7cf00222562712e3395813bce613a03f38c1615a2cb2d1b250e49f4781bcfb"
+        },
+        "producer_field": "timing.decode_tok_s / raw independent wire derivation",
+        "observed_content_window_seconds": 1217.91077416623,
+        "visible_content_utf8_bytes": 577,
+        "reported_completion_tokens": 5317,
+        "reason": "Native tool arguments are not proven token-aligned to this observed content window; buffered handoff timing is not admitted as generation decode.",
+        "scope": "Raw derived ratio retained only in the original hashed source. It is excluded here and must never be published as actual generation decode."
+      },
+      "independent_scope": "Raw streamed wire recomputation. A buffered native call may have zero decode window; no substitute server tok/s is admitted as a wire rate."
+    }
+  ],
+  "interrupted_call": {
+    "request": {
+      "source_file": "008-request.json",
+      "source_sha256": "dd17648c54648c22ad5a250795b515e789e608ae52739e7bb473998c695c313b"
+    },
+    "wire": {
+      "source_file": "e9ee0ea1ba20405faf7844bd3555027a.json",
+      "source_sha256": "b463153fa4ac0e6016c7af67976de4846a6f7a88055479f3d1bb2157f36f245e"
+    },
+    "partial_response": {
+      "source_file": "e9ee0ea1ba20405faf7844bd3555027a.bin",
+      "source_sha256": "f6704aaf81bfc3b6419077c5f6107315964a9c46bbdc54d388cb1925cf9df3ea"
+    },
+    "elapsed_seconds": 80.90697383298539,
+    "exception_type": "CellDeadline",
+    "exception_type_provenance": "Frozen runner status.error.type; WireCapture consumer_error records the message only",
+    "consumer_error": "Absolute cell work deadline exceeded",
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "ttft_seconds": null,
+    "decode_tok_s": null,
+    "response_status": "censored_in_flight"
+  },
+  "total_completion_tokens": null,
+  "known_completed_prefix_completion_tokens": 10837
+}

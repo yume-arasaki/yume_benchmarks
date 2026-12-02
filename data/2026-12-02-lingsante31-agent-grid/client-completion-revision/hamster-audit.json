@@ -1,0 +1,73 @@
+{
+  "draft_sha256": "f0738bacc82201ce0d739a162523f7ab39d58cd0c526c47ab32a6c5a3920b761",
+  "actual_review": {
+    "reviewer": "Hamster",
+    "review_kind": "hamster_audit",
+    "status": "complete",
+    "verdict": "pass",
+    "draft_sha256": "f0738bacc82201ce0d739a162523f7ab39d58cd0c526c47ab32a6c5a3920b761",
+    "findings": [
+      {
+        "reason": "PASS, the three v1 failures are now sourced. 'real Exa search' is backed by four provider receipts naming Exa authenticated search with per-query raw and receipt hashes. 'The 1,800-second setting covers socket inactivity, and no separate whole-call wall cap applied' is backed by the runner excerpt where 1800 is passed as the timeout argument through WireCapture to urllib.urlopen, with a separate 3600 s whole-loop deadline. The unsupported 'native file call never delivered' sentence is gone; the draft now says only 'No HTML was saved', which the evidence supports."
+      },
+      {
+        "reason": "PASS, OMP censoring is precise. Seven of eight model calls completed, the deadline stopped the eighth mid-flight, and the draft leaves that call's tokens and speed unknown rather than inferring them. Whole run 3,603.8 s including probes against a 3,600 s limit, and 'the exact tool-loop wall is unknown' matches a null reported_task_loop_wall_seconds while whole_run_wall_seconds is 3603.83. The hook's 'hit 60 minutes' is therefore accurate, and the earlier 'inside the hour' claim was correctly removed because the derived write clock is only model-span, not artifact-ready elapsed time."
+      },
+      {
+        "reason": "PASS, the startup blocker is framed as one cause. The evidence shows start screen present, overlay transition true, frames advancing, no runtime errors, no external network, and initial_hover_block_visible false, with an explicit note that six failed required-check flags are not six independent failures. The draft's sentence about the single startup blocker stopping drop, collision, scoring, game-over and restart, and explicitly not amounting to six bugs, matches the evidence's own wording."
+      },
+      {
+        "reason": "PASS, tool accounting is exact on both sides. OMP: 5 completed actions, 2 policy rejections, and the two rejected commands are indeed inspection attempts (a piped ls/cat/head/wc chain and a bare wc -c) outside the declared surface. Hermes: 5 tool actions, 0 rejections, 0 execution errors. The constrained tool scope is stated in the draft and matches the evidence string, so a reader cannot mistake this for the full OMP or Hermes client."
+      },
+      {
+        "reason": "PASS, Hermes numbers verify. Four real searches across three model calls, 8,374 completion tokens, third call exactly 8,192 with cap_limited status, no artifact saved, tool loop 2,970.6 s which is 49.5 minutes, whole run 2,972.0 s. The draft correctly withholds any app behaviour verdict because no HTML existed to test."
+      },
+      {
+        "reason": "PASS, setup and attribution are right and scoped. Model, pack id and revision, engine and server revisions, TP1 on one GB10, Q4 KV, batch 1, thinking off, 262,144 configured context all match. 'Cruz's forks of ExllamaV3 and TabbyAPI, with local serving integration' matches the attribution scope: Cruz supplied pack and forks, the serving integration and shaped-client harness are ours, and no Cruz-authored client is implied."
+      },
+      {
+        "reason": "PASS, budgets and n=1 are disclosed without inflation. 'Two shaped client workloads, one run each' plus the closing 'single bounded runs' prevents any generalisation. 8,192 per response, 24,576 total, 12 calls, 3,600 s loop, first prompts 35,484 and 36,134 all match. No decode rate is quoted anywhere, so no server-versus-wire clock confusion is possible in this draft."
+      },
+      {
+        "reason": "PASS, the old grid is quarantined and its figures are exact: 44 cells, 291 observations, 12 needles across four retrieval requests, 255/255 wire completions, 0/255 all-check passes, 31/255 semantic-subcheck passes, structured 400-token and code 600-token caps noted as output limits. None of its decode numbers are carried into the client section."
+      },
+      {
+        "reason": "PASS, no causality or capability inflation. The closing paragraph limits the claim to what arrived inside these budgets and explicitly denies general model inability and any quantization cause. There is no 46-cell claim and no 'first ever' language."
+      },
+      {
+        "reason": "OBSERVATION, minor ambiguity worth one word. 'The 4k OMP baseline is separate as well' can read as a 4k-context run; the evidence describes a separate two-call baseline at 4,128 completion tokens under a 35k protocol. 'The separate two-call baseline (4,128 completion tokens)' removes the ambiguity without adding a claim."
+      },
+      {
+        "reason": "OBSERVATION, forward pointer. 'See the report for calls and query anchors' points at a destination the evidence defines as an authorized destination whose package and readback are later release gates. That is acceptable at this stage only if publication is gated on the report actually containing the call tables and anchors; if the post ships before that, the pointer is empty."
+      },
+      {
+        "reason": "OBSERVATION, completeness of the budget story. The draft says the final call's token count is unknown but does not state that the OMP run's total completion tokens are therefore null, with 10,837 tokens known from the completed prefix. One clause would let a reader see how much of the 24,576 budget was actually used."
+      },
+      {
+        "reason": "PASS, voice and hooks. Sentence case, no em dashes, no invented firsthand experience, no hype; the hedges are concrete rather than vague. All three hooks are supported by the evidence, and the third, 'no delivered working apps within the declared budgets', is the most defensible of the three."
+      }
+    ],
+    "consultation": {
+      "request": {
+        "source_file": "request.txt",
+        "source_sha256": "f864ba035c922d7e2ee8339355ea9ea02d4ec959bb617137fb3186d754cc4d77"
+      },
+      "response": {
+        "source_file": "hamster-response.json",
+        "source_sha256": "e04b3c6d23b9dc74661334f0c0ea76ee05a76545514e1e9dad10326b1ea86832"
+      },
+      "events": {
+        "source_file": "events.jsonl",
+        "source_sha256": "f1db0d57ff9cbf280e4284d2133d9707f31617d372be764b24671848d042beda"
+      },
+      "session_receipt": {
+        "source_file": "collection-receipt.json",
+        "source_sha256": "714b4498c07eba41cfddfdf028330cfa823d11278fd10d839e98ad7fab064494"
+      },
+      "input_request": {
+        "source_file": "audit-request.json",
+        "source_sha256": "61caa5374b4f8e17267edeed33d6f032d5043503e12b6e9daf158059e27746da"
+      }
+    }
+  }
+}

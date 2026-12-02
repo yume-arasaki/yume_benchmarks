@@ -1,0 +1,322 @@
+{
+  "schema": "agent-workload-browser-verification/v1",
+  "fixture": false,
+  "phase": "omp",
+  "status": "failed",
+  "artifact_sha256": "edf2fa8a13af090b973b4d1f30cb0c7e671aefbd79f90b7c0a20c60a2e5b3c4c",
+  "artifact": {
+    "source_file": "index.html",
+    "source_sha256": "edf2fa8a13af090b973b4d1f30cb0c7e671aefbd79f90b7c0a20c60a2e5b3c4c",
+    "bytes": 15366
+  },
+  "artifact_sha256_after": "edf2fa8a13af090b973b4d1f30cb0c7e671aefbd79f90b7c0a20c60a2e5b3c4c",
+  "artifact_unchanged": true,
+  "verifier_source": {
+    "source_file": "verify-attempt-2.cjs",
+    "source_sha256": "55b164ac08bc08264c3fd74e45d7db8b1f1304ec15c272a1fa16e06f9ef0f6af"
+  },
+  "checks": {
+    "start": false,
+    "drop": false,
+    "collision": false,
+    "scoring": false,
+    "game_over": false,
+    "restart": false
+  },
+  "subchecks": {
+    "start_screen_present": true,
+    "start_button_hides_overlay": true,
+    "animation_frames_advanced": true,
+    "initial_hover_block_visible": false,
+    "no_runtime_errors": true,
+    "no_external_network": true
+  },
+  "blocked_behaviors": {
+    "drop": "No 64x34 game block was drawn before or after Start, pointer input, Space, repeated clicks or Restart.",
+    "collision": "Not exercisable: no falling block exists; tower height remained0.",
+    "scoring": "Not exercisable: no successful landing; score/combo stayed0.",
+    "game_over": "Not exercisable: no block can be released or miss the tower.",
+    "restart": "Restart UI action runs, but no playable initial block appears; no completed run/best persistence could be checked."
+  },
+  "source_findings": [
+    {
+      "finding": "reset() initializes falling=null andspawnTimer=0 without initialspawnBlock.",
+      "line": 129
+    },
+    {
+      "finding": "update() spawns only when !falling &&spawnTimer>0; pointer/key paths likewise require falling orpositive timer.",
+      "line": 222
+    }
+  ],
+  "additional": {
+    "gravity": {
+      "declared_in_source": true,
+      "observed": false,
+      "reason": "No dropped block; cannot measure acceleration."
+    },
+    "increasing_sway": {
+      "declared_in_source": true,
+      "observed": false,
+      "reason": "No stacked blocks; cannot observe height-dependent sway."
+    },
+    "best_persistence": {
+      "observed": false,
+      "reason": "No successful scoring/gameover; no internalstate/localStorage injection used."
+    }
+  },
+  "observations": [
+    {
+      "step": 0,
+      "label": "start_screen",
+      "action": "Load exact unedited artifact; observe DOM and canvas.",
+      "hud": {
+        "hHeight": "0",
+        "hScore": "0",
+        "hBest": "0",
+        "hCombo": "0"
+      },
+      "overlayShown": true,
+      "overlayText": "Tower Drop\n\nClick or tap to release each block. It falls with gravity and lands on the tower. Land close to the block below for combos \u2014 land dead-center for a perfect bonus. The tower sways harder as it grows. If a block misses the tower entirely, the run ends.\n\nBest: 0\nStart",
+      "controls": {
+        "start": true,
+        "again": false,
+        "restart": true
+      },
+      "canvas": {
+        "width": 520,
+        "height": 640
+      },
+      "observation": {
+        "frames": 1,
+        "blockDraws": [],
+        "lastFrameBlocks": []
+      },
+      "storage": {}
+    },
+    {
+      "step": 1,
+      "label": "after_start_two_seconds",
+      "action": "Click visible Start; advance 2,000ms through real requestAnimationFrame callbacks.",
+      "hud": {
+        "hHeight": "0",
+        "hScore": "0",
+        "hBest": "0",
+        "hCombo": "0"
+      },
+      "overlayShown": false,
+      "overlayText": "",
+      "controls": {
+        "start": false,
+        "again": false,
+        "restart": true
+      },
+      "canvas": {
+        "width": 520,
+        "height": 640
+      },
+      "observation": {
+        "frames": 126,
+        "blockDraws": [],
+        "lastFrameBlocks": []
+      },
+      "storage": {}
+    },
+    {
+      "step": 2,
+      "label": "pointer_drop_16ms",
+      "action": "Real pointer down/up on canvas center; advance 16ms.",
+      "hud": {
+        "hHeight": "0",
+        "hScore": "0",
+        "hBest": "0",
+        "hCombo": "0"
+      },
+      "overlayShown": false,
+      "overlayText": "",
+      "controls": {
+        "start": false,
+        "again": false,
+        "restart": true
+      },
+      "canvas": {
+        "width": 520,
+        "height": 640
+      },
+      "observation": {
+        "frames": 127,
+        "blockDraws": [],
+        "lastFrameBlocks": []
+      },
+      "storage": {}
+    },
+    {
+      "step": 3,
+      "label": "pointer_drop_48ms",
+      "action": "Advance another 32ms to observe downward motion/collision.",
+      "hud": {
+        "hHeight": "0",
+        "hScore": "0",
+        "hBest": "0",
+        "hCombo": "0"
+      },
+      "overlayShown": false,
+      "overlayText": "",
+      "controls": {
+        "start": false,
+        "again": false,
+        "restart": true
+      },
+      "canvas": {
+        "width": 520,
+        "height": 640
+      },
+      "observation": {
+        "frames": 129,
+        "blockDraws": [],
+        "lastFrameBlocks": []
+      },
+      "storage": {}
+    },
+    {
+      "step": 4,
+      "label": "after_pointer_wait",
+      "action": "Advance another 2,000ms after actual pointer input.",
+      "hud": {
+        "hHeight": "0",
+        "hScore": "0",
+        "hBest": "0",
+        "hCombo": "0"
+      },
+      "overlayShown": false,
+      "overlayText": "",
+      "controls": {
+        "start": false,
+        "again": false,
+        "restart": true
+      },
+      "canvas": {
+        "width": 520,
+        "height": 640
+      },
+      "observation": {
+        "frames": 254,
+        "blockDraws": [],
+        "lastFrameBlocks": []
+      },
+      "storage": {}
+    },
+    {
+      "step": 5,
+      "label": "after_space",
+      "action": "Press real Space key; advance 2,000ms.",
+      "hud": {
+        "hHeight": "0",
+        "hScore": "0",
+        "hBest": "0",
+        "hCombo": "0"
+      },
+      "overlayShown": false,
+      "overlayText": "",
+      "controls": {
+        "start": false,
+        "again": false,
+        "restart": true
+      },
+      "canvas": {
+        "width": 520,
+        "height": 640
+      },
+      "observation": {
+        "frames": 379,
+        "blockDraws": [],
+        "lastFrameBlocks": []
+      },
+      "storage": {}
+    },
+    {
+      "step": 6,
+      "label": "after_repeated_pointer_inputs",
+      "action": "Five real pointer click actions with 400ms frame progression after each.",
+      "hud": {
+        "hHeight": "0",
+        "hScore": "0",
+        "hBest": "0",
+        "hCombo": "0"
+      },
+      "overlayShown": false,
+      "overlayText": "",
+      "controls": {
+        "start": false,
+        "again": false,
+        "restart": true
+      },
+      "canvas": {
+        "width": 520,
+        "height": 640
+      },
+      "observation": {
+        "frames": 504,
+        "blockDraws": [],
+        "lastFrameBlocks": []
+      },
+      "storage": {}
+    },
+    {
+      "step": 7,
+      "label": "after_restart",
+      "action": "Click visible Restart; advance 2,000ms.",
+      "hud": {
+        "hHeight": "0",
+        "hScore": "0",
+        "hBest": "0",
+        "hCombo": "0"
+      },
+      "overlayShown": false,
+      "overlayText": "",
+      "controls": {
+        "start": false,
+        "again": false,
+        "restart": true
+      },
+      "canvas": {
+        "width": 520,
+        "height": 640
+      },
+      "observation": {
+        "frames": 629,
+        "blockDraws": [],
+        "lastFrameBlocks": []
+      },
+      "storage": {}
+    }
+  ],
+  "screenshots": [
+    {
+      "source_file": "00-start-screen.png",
+      "source_sha256": "dee8448f528c97bfc2aa48d750f7557fc78b799b530b8a7b11184a5a4eb46689"
+    },
+    {
+      "source_file": "01-after-start.png",
+      "source_sha256": "bbbffc8be18c9e47ee4620c12e7b8e2665350642858519326b6388ef929d8d8d"
+    },
+    {
+      "source_file": "02-after-pointer-drop.png",
+      "source_sha256": "bbbffc8be18c9e47ee4620c12e7b8e2665350642858519326b6388ef929d8d8d"
+    },
+    {
+      "source_file": "03-after-controls.png",
+      "source_sha256": "bbbffc8be18c9e47ee4620c12e7b8e2665350642858519326b6388ef929d8d8d"
+    },
+    {
+      "source_file": "04-after-restart.png",
+      "source_sha256": "0ef93549c0ebb2034c69c510ee974520ca7509f2aa4a90bdcda149c7303029d9"
+    }
+  ],
+  "errors": [],
+  "console_errors": [],
+  "network": {
+    "blocked": []
+  },
+  "test_instrumentation": "Playwright clock, observational wrappers around native canvas clearRect/fillRect, real UI pointer/keyboard events. No game state/function injection, repairs, code edits or model feedback.",
+  "scope": "Failure proof for exact unedited generated artifact. UI transition observed; required playable-start/drop/collision/scoring/game-over/restart are not established."
+}

@@ -1,0 +1,107 @@
+{
+  "phase": "omp",
+  "tools": [
+    {
+      "tool": "bash",
+      "status": "completed",
+      "model_call": 1,
+      "receipt": {
+        "source_file": "0001.json",
+        "source_sha256": "f9683081bc5c611590751a217725b7f91ed5beba73019d0d1d7aea1dbb6fe730"
+      },
+      "elapsed_seconds": 0.0004321248270571232,
+      "error": null,
+      "command": "pwd && ls -la"
+    },
+    {
+      "tool": "write_file",
+      "status": "completed",
+      "model_call": 2,
+      "receipt": {
+        "source_file": "0002.json",
+        "source_sha256": "dc02a619ff1613bbd43a9d705503fd9acbe8eb156e2fa95d85c3dead7a64963a"
+      },
+      "elapsed_seconds": 0.0007074580062180758,
+      "error": null,
+      "requested_relative_path": "index.html",
+      "saved_file": {
+        "written": "index.html",
+        "sha256": "39c31a7446ec8482ea0935e38ce5c03e52f7e6767580fcdec8791600d313c95b",
+        "bytes": 16080
+      }
+    },
+    {
+      "tool": "bash",
+      "status": "failed",
+      "model_call": 3,
+      "receipt": {
+        "source_file": "0003.json",
+        "source_sha256": "1e6dea6f9384e1fa42200c6da9742b34d8f0d9d2e47daf003956357710de9a65"
+      },
+      "elapsed_seconds": 9.924988262355328e-05,
+      "error": {
+        "type": "ValueError",
+        "message": "Only && readonly chaining is supported; no shell operators"
+      },
+      "command": "ls -la && cat index.html | head -5 && wc -c index.html"
+    },
+    {
+      "tool": "bash",
+      "status": "completed",
+      "model_call": 4,
+      "receipt": {
+        "source_file": "0004.json",
+        "source_sha256": "6affe1623fef77f9a5b27496b3146496d2db9513c45f33d93b9c897bf901636c"
+      },
+      "elapsed_seconds": 0.0003333750646561384,
+      "error": null,
+      "command": "ls -la"
+    },
+    {
+      "tool": "bash",
+      "status": "failed",
+      "model_call": 5,
+      "receipt": {
+        "source_file": "0005.json",
+        "source_sha256": "cfc61df7b22b4dee122ff368ad5e6625dc5cec039dd47731b6ae29430abc1245"
+      },
+      "elapsed_seconds": 0.00012708292342722416,
+      "error": {
+        "type": "ValueError",
+        "message": "Readonly shell supports pwd, ls, cat only; use write_file for code. Generated code execution is reserved for browser verifier."
+      },
+      "command": "wc -c index.html"
+    },
+    {
+      "tool": "bash",
+      "status": "completed",
+      "model_call": 6,
+      "receipt": {
+        "source_file": "0006.json",
+        "source_sha256": "8e22930763a203b4bc23a7fe3954c12ceb0ffded1e5dc176bbeff1b2d4a709bc"
+      },
+      "elapsed_seconds": 0.00011316617019474506,
+      "error": null,
+      "command": "cat index.html"
+    },
+    {
+      "tool": "write_file",
+      "status": "completed",
+      "model_call": 7,
+      "receipt": {
+        "source_file": "0007.json",
+        "source_sha256": "6db31d7e2e2b8b2b9cd7e56872d54e3787946c30944a4ae86612a4c94943fcfc"
+      },
+      "elapsed_seconds": 0.0006454158574342728,
+      "error": null,
+      "requested_relative_path": "index.html",
+      "saved_file": {
+        "written": "index.html",
+        "sha256": "edf2fa8a13af090b973b4d1f30cb0c7e671aefbd79f90b7c0a20c60a2e5b3c4c",
+        "bytes": 15366
+      }
+    }
+  ],
+  "scope": "Declared confined shaped-client tools: relative write/read; readonly pwd, ls, cat and &&; no pipe/head/wc/interpreter execution. Not the full official OMP/Hermes client.",
+  "research": []
+}

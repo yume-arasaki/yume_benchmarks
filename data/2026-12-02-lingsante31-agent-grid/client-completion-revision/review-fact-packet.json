@@ -1,0 +1,427 @@
+{
+  "full_verified_evidence_sha256": "71a32787a5a5c9d6a557022e19a836130c4f4800aa1526f14860b8e8671f9553",
+  "setup": {
+    "target": {
+      "model": "LingSante-3.1-Flash-REXL3-SAGE-1.51bpw",
+      "pack": "vcruz305/LingSante-3.1-Flash-REXL3-SAGE-1.51bpw",
+      "pack_sha": "4b18ced32ba3de0194acb0f26b82b96f82f34030",
+      "engine": "exllamav3-native",
+      "engine_sha": "c702887ba7be368e1714339dd755a7c3c9b263d5",
+      "server_sha": "a2898191eed710b55066d699ce829a976b4b3272",
+      "recipe_sha": "7a827bd1e18ed7988b02b11f2339443a74a81991a337dc9cfb846d27b335da37",
+      "max_model_len": 262144,
+      "max_num_seqs": 1,
+      "strain_id": "lingsante31-sage151/exllamav3-tp1/local-integration/7a827bd"
+    },
+    "recipe_author": "Local integration of Cruz engine/server forks; no dedicated Cruz LingSante launch recipe located",
+    "engine_repo": "https://github.com/vcruz305/exllamav3",
+    "server_repo": "https://github.com/vcruz305/tabbyAPI",
+    "configured_model_fields": {
+      "backend": "exllamav3",
+      "max_seq_len": 262144,
+      "cache_size": 262144,
+      "cache_mode": "Q4",
+      "max_batch_size": 1,
+      "chunk_size": 256,
+      "template_vars_force": {
+        "enable_thinking": false,
+        "thinking_option": "off"
+      }
+    },
+    "draft_mode": "disabled"
+  },
+  "original_grid": {
+    "cells": 44,
+    "request_observations": 291,
+    "counts_scope": "Originalgridonly,twonewv4workloadsandone4kbaselinecountedseparately",
+    "retrieval": [
+      [
+        8088,
+        3
+      ],
+      [
+        32214,
+        3
+      ],
+      [
+        128519,
+        3
+      ],
+      [
+        256919,
+        3
+      ]
+    ],
+    "decode_after_fill": [
+      [
+        8086,
+        16.57326384419349
+      ],
+      [
+        32185,
+        16.221003184696613
+      ],
+      [
+        128473,
+        14.795301940807889
+      ],
+      [
+        256961,
+        13.223031072661836
+      ]
+    ],
+    "all_four_decode_outputs_failed_semantic_review": true,
+    "concurrency": {
+      "wire_ok": 255,
+      "all_checks_ok": 0,
+      "semantic_only_ok": 31
+    },
+    "c1_aggregate_tok_s": 16.659233659520943,
+    "c128_aggregate_tok_s": 16.3718877353149,
+    "c128_barrier_wall_s": 4691.654952709097,
+    "structured_cap400_stopped127of200": true,
+    "code_cap600_emitted20of50_prefix120checks": true,
+    "json_parser_passes": 3,
+    "tools_parser_passes": 3
+  },
+  "clients": {
+    "omp": {
+      "outcome": "measured_deadline",
+      "n_workloads": 1,
+      "limits": {
+        "wall_seconds": 3600,
+        "max_steps": 12,
+        "total_completion_tokens": 24576,
+        "max_tokens_per_request": 8192
+      },
+      "app_completed": false,
+      "first_call_prompt_tokens": 35484,
+      "completed_model_calls": 7,
+      "attempted_model_calls": 8,
+      "known_completed_prefix_completion_tokens": 10837,
+      "total_completion_tokens": null,
+      "reported_task_loop_wall_seconds": null,
+      "whole_run_wall_seconds": 3603.8327870001085,
+      "configured_whole_loop_deadline_seconds": 3600,
+      "tool_completed_count": 5,
+      "tool_policy_rejected_count": 2,
+      "tool_execution_error_count": 0,
+      "tool_scope": "Declared confined shaped-client tools: relative write/read; readonly pwd, ls, cat and &&; no pipe/head/wc/interpreter execution. Not the full official OMP/Hermes client.",
+      "censoring_scope": "Configured bounded test reached its absolute wall limit with an unfinished final model call. Verified censored execution coverage; not normal completion, model stop or general model inability. Last usage and content-window timing remain unknown.",
+      "raw_producer_measurements_admitted": false,
+      "raw_producer_status": "budget_exhausted",
+      "derived_file_write_clock": {
+        "emitting_model_call": 2,
+        "file_emitting_model_call_wire_wall_seconds": 1001.8551363339648,
+        "serial_model_wire_wall_through_write_call_seconds": 1156.832866834011,
+        "formula": "sum(independent_wire.wall_seconds for complete serial model calls 1..emitting_model_call)",
+        "scope": "Derived sum of serial model request spans through the first successful HTML write. Excludes tool work, orchestration gaps, runtime probes and later calls. Not exact artifact-ready elapsed time, whole-task wall or time to a working app."
+      },
+      "artifact_saved": true,
+      "browser": {
+        "status": "failed",
+        "subchecks": {
+          "start_screen_present": true,
+          "start_button_hides_overlay": true,
+          "animation_frames_advanced": true,
+          "initial_hover_block_visible": false,
+          "no_runtime_errors": true,
+          "no_external_network": true
+        },
+        "specific_blocker": "No initial playable block was observed. Start overlay transitioned; downstream drop/collision/scoring/game-over/restart tests were blocked. Six false required-check flags are not six independent failures."
+      },
+      "call_table_columns": [
+        "call",
+        "prompt",
+        "cached",
+        "completion",
+        "server_prefill_s",
+        "server_generation_s",
+        "server_generation_tok_s",
+        "independent_wire_wall_s",
+        "independent_TTFT_s",
+        "independent_decode_tok_s"
+      ],
+      "calls": [
+        [
+          1,
+          35484,
+          0,
+          33,
+          152.78,
+          2.06,
+          16.0,
+          154.97773050004616,
+          153.04367537493818,
+          null
+        ],
+        [
+          2,
+          35689,
+          0,
+          5411,
+          665.77,
+          335.95,
+          16.11,
+          1001.8551363339648,
+          1001.8524462089408,
+          null
+        ],
+        [
+          3,
+          46853,
+          0,
+          29,
+          214.1,
+          1.83,
+          15.85,
+          216.0626673749648,
+          216.0577435840387,
+          null
+        ],
+        [
+          4,
+          47018,
+          0,
+          15,
+          214.32,
+          0.95,
+          15.8,
+          215.46999512496404,
+          215.38587162503973,
+          null
+        ],
+        [
+          5,
+          47189,
+          0,
+          17,
+          215.56,
+          1.07,
+          15.83,
+          216.82415558281355,
+          216.8173852909822,
+          null
+        ],
+        [
+          6,
+          47348,
+          0,
+          15,
+          216.2,
+          0.95,
+          15.73,
+          217.35133429104462,
+          217.35103958309628,
+          null
+        ],
+        [
+          7,
+          58646,
+          0,
+          5317,
+          1158.5,
+          337.79,
+          15.74,
+          1496.5048063329887,
+          278.59263599989936,
+          null
+        ]
+      ],
+      "policy_rejected_commands": [
+        "ls -la && cat index.html | head -5 && wc -c index.html",
+        "wc -c index.html"
+      ],
+      "research_queries_and_URLs": [],
+      "interrupted_last_call_usage_TTFT_decode": "UNKNOWN;notnormalcompletion"
+    },
+    "hermes": {
+      "outcome": "measured_cap_limited",
+      "n_workloads": 1,
+      "limits": {
+        "wall_seconds": 3600,
+        "max_steps": 12,
+        "total_completion_tokens": 24576,
+        "max_tokens_per_request": 8192
+      },
+      "app_completed": false,
+      "first_call_prompt_tokens": 36134,
+      "completed_model_calls": 3,
+      "attempted_model_calls": 3,
+      "known_completed_prefix_completion_tokens": 8374,
+      "total_completion_tokens": 8374,
+      "reported_task_loop_wall_seconds": 2970.5709330418613,
+      "whole_run_wall_seconds": 2972.000761416042,
+      "configured_whole_loop_deadline_seconds": 3600,
+      "tool_completed_count": 5,
+      "tool_policy_rejected_count": 0,
+      "tool_execution_error_count": 0,
+      "tool_scope": "Declared confined shaped-client tools: relative write/read; readonly pwd, ls, cat and &&; no pipe/head/wc/interpreter execution. Not the full official OMP/Hermes client.",
+      "censoring_scope": null,
+      "raw_producer_measurements_admitted": true,
+      "raw_producer_status": "cap_limited",
+      "derived_file_write_clock": null,
+      "artifact_saved": false,
+      "browser": null,
+      "call_table_columns": [
+        "call",
+        "prompt",
+        "cached",
+        "completion",
+        "server_prefill_s",
+        "server_generation_s",
+        "server_generation_tok_s",
+        "independent_wire_wall_s",
+        "independent_TTFT_s",
+        "independent_decode_tok_s"
+      ],
+      "calls": [
+        [
+          1,
+          36134,
+          0,
+          85,
+          155.75,
+          5.31,
+          16.02,
+          161.18345949985087,
+          155.97993708285503,
+          null
+        ],
+        [
+          2,
+          54066,
+          0,
+          97,
+          259.79,
+          6.18,
+          15.71,
+          266.3823795421049,
+          260.31548395799473,
+          null
+        ],
+        [
+          3,
+          74089,
+          0,
+          8192,
+          2007.3,
+          528.22,
+          15.51,
+          2535.7671024159063,
+          379.5785847080406,
+          null
+        ]
+      ],
+      "policy_rejected_commands": [],
+      "research_queries_and_URLs": [
+        {
+          "query": "FSRS spaced repetition algorithm vs SM-2 forgetting curve review scheduling",
+          "URLs": [
+            "https://docs.ankiweb.net/faqs/what-spaced-repetition-algorithm",
+            "https://github.com/open-spaced-repetition/fsrs4anki/wiki/The-Algorithm/259410b810c39a3bd46f5a2f96e89a4110246813",
+            "https://memori.study/learn/fsrs-vs-sm2",
+            "https://koiswarm.com/blog/sm2-versus-fsrs",
+            "https://www.taalhammer.com/how-fsrs-works/"
+          ]
+        },
+        {
+          "query": "FSRS4anki FSRS-lite parameters stability retrievability rating schedule",
+          "URLs": [
+            "https://github.com/open-spaced-repetition/fsrs4anki/wiki/How-does-the-scheduler-work%3F",
+            "https://github.com/open-spaced-repetition/fsrs4anki/",
+            "https://github.com/open-spaced-repetition/fsrs4anki/blob/main/docs/tutorial.md",
+            "https://github.com/open-spaced-repetition/fsrs4anki/wiki/The-Algorithm/e2c81d7795cc6ac418c79fc3ede494c36a8651a2",
+            "https://deepwiki.com/open-spaced-repetition/fsrs4anki/5-technical-documentation"
+          ]
+        },
+        {
+          "query": "flashcard app import Anki deck CSV JSON format offline localStorage export",
+          "URLs": [
+            "https://github.com/Apicad/flashdesk",
+            "https://github.com/kazepoy/flashcard",
+            "https://flashcards.gg/guides/import-anki-deck",
+            "https://community.obsidian.md/plugins/flashcard",
+            "https://fulinlabs.com/projects/flashcard/specification/"
+          ]
+        },
+        {
+          "query": "FSRS-lite simplified implementation initial stability w0 w1 w2 w3 difficulty update formula",
+          "URLs": [
+            "https://github.com/open-spaced-repetition/fsrs-simplified-optimization/blob/main/one-step-BP.ipynb",
+            "https://borretti.me/article/implementing-fsrs-in-100-lines",
+            "https://github.com/open-spaced-repetition/fsrs-optimizer/blob/main/src/fsrs_optimizer/fsrs_optimizer.py",
+            "https://github.com/open-spaced-repetition/ts-fsrs/blob/7479e74cf555d7dccb31c5693c431ab7d639ad55/packages/fsrs/src/algorithm.ts",
+            "https://github.com/open-spaced-repetition/awesome-fsrs/wiki/The-Algorithm"
+          ]
+        }
+      ]
+    }
+  },
+  "baseline": {
+    "protocol_id": "omp-real-workload-35k-v2",
+    "status": "measured_cap_limited",
+    "app_completed": false,
+    "model_calls": 2,
+    "total_completion_tokens": 4128,
+    "task_loop_wall_seconds": 895.8298925000709
+  },
+  "actual_hardware_inventory": {
+    "value": "NVIDIA GB10",
+    "source_sha256": "78f33c3b8f967020711a033618294bf0e2c209e17256fe7da552bc7aedc5ef77",
+    "source_file": "derived-facts.json",
+    "field": "facts.gpu_inventory.value",
+    "scope": "Observed hardware identity from original campaign inventory; no capacity estimate.",
+    "topology_source": "lingsante31-sage151/exllamav3-tp1/local-integration/7a827bd"
+  },
+  "actual_v4_search_provider_proof": [
+    {
+      "provider": "Exa authenticated search",
+      "query": "FSRS spaced repetition algorithm vs SM-2 forgetting curve review scheduling",
+      "raw_provider_sha256": "ebf8a4eb4245b1587e6e709dad59c4018cac722b15b9f1c9b69b48a61028774f",
+      "receipt_sha256": "716d6135edf68e76aad717de737a379bf0052c8897bd1d110c21ca50b68e4305",
+      "receipt_file": "0001.json"
+    },
+    {
+      "provider": "Exa authenticated search",
+      "query": "FSRS4anki FSRS-lite parameters stability retrievability rating schedule",
+      "raw_provider_sha256": "6203ff273d91ceb2d905e772de11a1286ae3159311bb207b02f3af1d53a1e768",
+      "receipt_sha256": "073b8536f64875128eb101e94bef0fc2459c4dc56831b7d3db24f93fe31b1317",
+      "receipt_file": "0002.json"
+    },
+    {
+      "provider": "Exa authenticated search",
+      "query": "flashcard app import Anki deck CSV JSON format offline localStorage export",
+      "raw_provider_sha256": "726221a2245f7178fcd1b68e21b31f641fa316c2b356225e6cb0c749753028dd",
+      "receipt_sha256": "d9cac6665e2d4e06b9a3833300f5cbae2e4d8bceecce88a1cbadc64c285ce16d",
+      "receipt_file": "0004.json"
+    },
+    {
+      "provider": "Exa authenticated search",
+      "query": "FSRS-lite simplified implementation initial stability w0 w1 w2 w3 difficulty update formula",
+      "raw_provider_sha256": "455f12ca58a5609c0ec3d30b98964f52d408c6e661468ec8933a77f971647b45",
+      "receipt_sha256": "2e4d421a8ba32a327327db79ade22cd2a890b135fdab99d55293e4ed5d9ced4e",
+      "receipt_file": "0005.json"
+    }
+  ],
+  "actual_v4_timeout_source_proof": {
+    "source_file": "benchmark_agent_workload_v4.py",
+    "source_sha256": "d920c4029f43110048426ea1905a5617c56c1bacc55ef2a0290c52cc43f762f0",
+    "excerpts": [
+      {
+        "line": 229,
+        "text": "with self.capture(req,timeout=timeout) as response:"
+      },
+      {
+        "line": 280,
+        "text": "reply=model(copy.deepcopy(body),min(remaining,1800));save(directory/f'{n+1:03d}-response.json',reply)"
+      }
+    ],
+    "whole_loop_absolute_deadline_seconds": 3600,
+    "socket_inactivity_timeout_max_seconds": 1800,
+    "classification": "1800 passes as the timeout argument through WireCapture to urllib.urlopen; applies to blocking socket activity, not a separate whole-model-call absolute timer. Whole loop has its independent configured3600sdeadline.",
+    "observed_hermes_call3_wire_wall_seconds": 2535.7671024159063
+  },
+  "attribution_scope": "Cruz supplied the named LingSante weight pack and engine/server forks; serving integration and shaped-client harness are ours. No Cruz-authored OMP/Hermes client claimed.",
+  "report_pointer_scope": "Report URL is the operator-authorized destination, not an independently fetched artifact claim during pre-publication draft audit. Package assembly/upload/readback are later release gates."
+}

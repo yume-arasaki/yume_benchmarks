@@ -1,0 +1,114 @@
+{
+  "schema": "benchmark-corrected-single-scene-video/v1",
+  "fixture": false,
+  "status": "verified",
+  "at": "2026-12-02T17:52:43.762722+00:00",
+  "video": {
+    "source_file": "lingsante-client-correction.mp4",
+    "source_sha256": "8ac5b6ad2ec115a862b18cc6c18b123a42287201b27ecbf0e137c05f5adab930"
+  },
+  "composition": {
+    "source_file": "index.html",
+    "source_sha256": "257581eb18a81ca3bda1c33b409bf6a0d60a2300ee0eed04253ee3091bc24d1c"
+  },
+  "facts": {
+    "source_file": "facts.json",
+    "source_sha256": "6d613e2963e56e774d3c672e88abb592f3db502eaa95752893622f9f5d024e91"
+  },
+  "source_map": {
+    "source_file": "video-source-map.json",
+    "source_sha256": "1a74d810494ce9e060537cd2b34826181b3f4542d3b6e89dbb8b64ed18cde9af"
+  },
+  "measurement": {
+    "source_file": "measurement.json",
+    "source_sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49"
+  },
+  "format": {
+    "scenes": 1,
+    "cuts": 0,
+    "seconds": 18,
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "client_results": {
+    "omp": {
+      "status": {
+        "source_file": "status.json",
+        "source_sha256": "4c528971aa9302ae259a3c676d8e91c0dde78f50fb96c6a512cb96023f70ab23"
+      },
+      "outcome": "measured_deadline",
+      "app_completed": false,
+      "bounded_outcome": {
+        "source_file": "bounded-outcome.json",
+        "source_sha256": "3d4999b73ddcb41034bcd9a522ba06844e10282668afd71a0987d22623a58c9c"
+      },
+      "browser_verification": {
+        "source_file": "browser-verification.json",
+        "source_sha256": "53ba57fcb5cb452a0045090d30231782dbb7b50dc90885ebec896cbbe5b3a2ed"
+      }
+    },
+    "hermes": {
+      "status": {
+        "source_file": "status.json",
+        "source_sha256": "40ae93ed8521c1c1ac120d49a79990717c4b0fb3884fa157478b06f657c39f18"
+      },
+      "outcome": "cap_limited",
+      "app_completed": false
+    }
+  },
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "30/1",
+        "nb_frames": "540"
+      }
+    ],
+    "format": {
+      "duration": "18.000000",
+      "size": "1432258"
+    }
+  },
+  "check": {
+    "source_file": "00857eab-4316-4eb9-9d92-19a706683f41.json",
+    "source_sha256": "6419ed3ae46aa9033c4be245ba7bc0356228e5879b93672dc786ef20c2d5b98d"
+  },
+  "render_stdout": {
+    "source_file": "final-render.stdout.log",
+    "source_sha256": "bd14d50e7100481fe988f07fae993187c4f859a2c08573a29bab6e355ed05d9f"
+  },
+  "render_stderr": {
+    "source_file": "final-render.stderr.log",
+    "source_sha256": "0a312b9abdf0c11f5262416b9e33e016629ed7c4a578d0478760d941c9fc40fd"
+  },
+  "seek_verification": {
+    "source_file": "receipt.json",
+    "source_sha256": "23ca3a928eebb0b45b81ffb4c21b24042815fe36545fb7faeed7507010dea0c6"
+  },
+  "actual_encoded_frames": [
+    {
+      "source_file": "render-frame-3.png",
+      "source_sha256": "54e6d62dd88fb1f06e541d24159a22b52601633a29f1536d05286147b42c7f0a"
+    },
+    {
+      "source_file": "render-frame-9.png",
+      "source_sha256": "91636b6f5bfd8ab7a2e82431521d7435c7a9390cd44aecdca92520f21090eb94"
+    },
+    {
+      "source_file": "render-frame-16.png",
+      "source_sha256": "3c2a5a75cefad477fefa7e7f7a4109db2ecfaa3d45c34e49d45e97074013abdf"
+    }
+  ],
+  "root_visual_review": "Viewed actual encoded frames at 3, 9 and 16 seconds. One persistent beige console, unchanged historical grid scope, explicit OMP deadline/no-first-block and Hermes cap/no-app, separate run/task clocks. No cuts. Final hold shows 3.89 J/tok only for original sampled GPU window.",
+  "craft_warnings": [
+    "Small instrument metadata type",
+    "Intentional silent instrument board",
+    "Intentional persistent reading hold"
+  ],
+  "social_posted": false
+}

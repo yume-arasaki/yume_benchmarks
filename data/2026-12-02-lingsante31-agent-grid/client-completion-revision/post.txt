@@ -1,0 +1,19 @@
+Cruz's LingSante pack in our OMP-shaped run saved a game file, but its first playable block never appeared; the bounded run hit 60 minutes.
+
+Model + setup
+LingSante-3.1-Flash-REXL3-SAGE-1.51bpw, pack vcruz305/LingSante-3.1-Flash-REXL3-SAGE-1.51bpw, served through Cruz's forks of ExllamaV3 and TabbyAPI, with local serving integration on one GB10 at TP1. Q4 KV cache, batch 1, thinking off, configured context 262,144. The local recipe is pinned in the reply.
+
+What ran
+Two shaped client workloads, one run each. They use a declared relative write/read surface, read-only pwd, ls and cat, plus && chaining and real Exa search. The shell surface stops there: no pipes, head, wc or interpreter execution. Each is a concrete client trace; the full official OMP and Hermes builds were outside this test. Both had 8,192 tokens per response, 24,576 total, 12 calls and a 3,600-second whole-loop budget. The 1,800-second setting covers socket inactivity, and no separate whole-call wall cap applied. First prompts were 35,484 tokens for OMP and 36,134 for Hermes.
+
+OMP: saved file, no opening block
+OMP completed seven of eight model calls. The configured deadline stopped the last call before it finished, so that call's token count and speed remain unknown. The whole run lasted 3,603.8 seconds, including probes, against a 3,600-second configured limit; the exact tool-loop wall is unknown. HTML was saved and the start overlay responded. No initial playable block appeared. That single startup blocker stopped downstream drop, collision, scoring, game-over and restart tests. It did not amount to six independent bugs. Five tool actions completed. Two commands were rejected by the declared tool policy; both came from file-inspection attempts outside that surface.
+
+Hermes: four searches, no HTML
+Hermes made four real searches across three model calls, using 8,374 completion tokens. Its third call hit the 8,192-token length cap. No HTML was saved. The actual tool loop ran 2,970.6 seconds, or 49.5 minutes. It completed five tool actions. See the report for calls and query anchors.
+
+Old grid, separate context
+The original grid remains separate: 44 cells, 291 observations, 12 targets across four retrieval requests. Short structured and code caps limited output. Concurrency recorded 255/255 wire completions, 0/255 all-check passes and 31/255 semantic-subcheck passes. The 4k OMP baseline is separate as well.
+
+What the two runs show
+These are single bounded runs in a confined tool environment. They establish what arrived within these budgets; they do not establish general model inability or a cause attributable to quantization. Hermes has no app behavior verdict because no HTML was delivered.

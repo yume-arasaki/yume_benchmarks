@@ -1,0 +1,53 @@
+{
+  "draft_sha256": "f0738bacc82201ce0d739a162523f7ab39d58cd0c526c47ab32a6c5a3920b761",
+  "actual_review": {
+    "draft_sha256": "f0738bacc82201ce0d739a162523f7ab39d58cd0c526c47ab32a6c5a3920b761",
+    "status": "complete",
+    "verdict": "pass",
+    "review_kind": "technical_dd",
+    "reviewer": "Grok CLI / DeepSeek V4.1 Flash",
+    "findings": [
+      {
+        "reason": "OMP opening claim is source-verified: artifact_saved is true, initial_hover_block_visible is false, and whole_run_wall_seconds is 3603.8328 against a 3600-second configured deadline."
+      },
+      {
+        "reason": "Setup and attribution check passes: pack, engine, and server revisions match; the draft identifies Cruz's pack and forks while stating local serving integration, one GB10, TP1, Q4 KV cache, batch 1, thinking off, and configured context 262,144."
+      },
+      {
+        "reason": "Workload-limit statement matches the supplied facts: two shaped n=1 client traces, confined shell surface, 8,192 max per response, 24,576 total, 12 calls, 3,600-second whole-loop budget, 1,800-second socket-inactivity timeout with no separate whole-call cap, and first prompts 35,484/36,134."
+      },
+      {
+        "reason": "OMP censoring account is accurate: seven completed model calls out of eight attempted, the final call unfinished at the configured deadline, total completion tokens and final-call timing/speed unknown, whole run 3,603.8 seconds including probes, and exact tool-loop wall unknown."
+      },
+      {
+        "reason": "OMP browser limitation is correctly scoped: the start overlay transitioned, no initial playable block was observed, downstream drop/collision/scoring/game-over/restart tests were blocked, and the draft explicitly treats this as one startup blocker rather than six independent bugs."
+      },
+      {
+        "reason": "OMP tool counts and policy rejections match: five completed tool actions, two policy-rejected file-inspection commands involving pipe/head/wc, and no tool execution errors."
+      },
+      {
+        "reason": "Hermes claims match the supplied evidence: four provider-returned Exa searches, three model calls, 8,374 completion tokens, third call at the 8,192-token cap, no HTML saved, 2,970.6-second tool loop (49.5 minutes), and five completed tool actions."
+      },
+      {
+        "reason": "Old-grid claims remain separate and source-verified: 44 cells, 291 observations, 12 targets across four retrieval requests, cap-limited structured/code outputs, and concurrency counts 255 wire completions, 0 all-check passes, and 31 semantic-subcheck passes."
+      },
+      {
+        "reason": "Interpretive limits are stated: the runs are single bounded shaped-client tests, support only what arrived within those budgets, and do not establish general model inability or a cause attributable to quantization; Hermes has no app-behavior verdict because no HTML was delivered."
+      }
+    ],
+    "consultation": {
+      "request": {
+        "source_file": "request.txt",
+        "source_sha256": "31a07c6f569d8d3d2b6e508e6d7e44b44b9bff1abe928b1eba564f02801f74e9"
+      },
+      "response": {
+        "source_file": "response.json",
+        "source_sha256": "4e3905791a841bca4d173c246f654ea8a62de63598dedf6e44582d607c6cc94d"
+      },
+      "receipt": {
+        "source_file": "receipt.json",
+        "source_sha256": "2662a526b9f18262a08c11f43256453dfc45ce67ed34e2a21c4d0bbb9e3c9ffa"
+      }
+    }
+  }
+}

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tower Drop — Stack &amp; Sway</title>
+<style>
+  :root{
+    --bg:#0b1020; --panel:#1a2340; --accent:#ffd166; --danger:#ff5c5c;
+    --good:#7ee787; --text:#e8ecf8; --muted:#8a93b0;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%;}
+  body{
+    background:radial-gradient(circle at 50% 20%, #16204a 0%, #0b1020 70%);
+    color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    display:flex; align-items:center; justify-content:center; min-height:100vh; overflow:hidden;
+    touch-action:none; user-select:none; -webkit-user-select:none;
+  }
+  #wrap{width:min(96vw,520px);}
+  canvas{
+    display:block; width:100%; height:min(78vh,640px); border-radius:14px;
+    border:2px solid #2a3558; box-shadow:0 10px 40px rgba(0,0,0,.5);
+    cursor:pointer; background:#0e1428;
+  }
+  /* HUD */
+  #hud{
+    margin-top:10px; display:flex; gap:8px; align-items:center; justify-content:space-between;
+    background:var(--panel); border-radius:12px; padding:10px 14px; border:1px solid #2a3558;
+  }
+  .stat{display:flex; flex-direction:column; align-items:center; gap:2px; min-width:70px;}
+  .stat .label{font-size:11px; color:var(--muted); letter-spacing:.5px; text-transform:uppercase;}
+  .stat .value{font-size:22px; font-weight:700; color:var(--accent); font-variant-numeric:tabular-nums;}
+  .stat.best .value{color:var(--good);}
+  .stat.combo .value{color:#ff9f43;}
+  #btnRestart{
+    background:#2f3a5c; border:1px solid #4a5a8a; border-radius:10px; color:var(--text);
+    font-size:14px; font-weight:600; padding:8px 14px; cursor:pointer;
+  }
+  #btnRestart:hover{background:#3d4a72;}
+  /* Overlay screens */
+  #overlay{
+    position:absolute; inset:0; display:none; align-items:center; justify-content:center;
+    pointer-events:none; text-align:center; padding:20px;
+  }
+  #overlay.show{display:flex;}
+  .card{
+    background:rgba(10,16,32,.92); border:1px solid #3a4a7a; border-radius:16px; padding:26px 30px;
+    box-shadow:0 12px 40px rgba(0,0,0,.6); max-width:420px; pointer-events:auto;
+  }
+  .card h1{font-size:26px; margin-bottom:8px;}
+  .card h2{font-size:20px; margin-bottom:6px;}
+  .card p{font-size:14px; color:var(--muted); line-height:1.5; margin-bottom:12px;}
+  .card .big{font-size:34px; font-weight:800; color:var(--accent); margin-bottom:10px;}
+  .card button{
+    background:#ffd166; color:#1a1a2e; border:none; border-radius:10px; font-size:16px;
+    font-weight:700; padding:12px 22px; cursor:pointer; margin-top:6px;
+  }
+  .card button:hover{background:#ffe9a8;}
+  .card button.ghost{background:#2f3a5c; color:var(--text); border:1px solid #4a5a8a;}
+  /* small footer hint */
+  #hint{margin-top:8px; font-size:12px; color:var(--muted); text-align:center;}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game"></canvas>
+  <div id="hud">
+    <div class="stat"><span class="label">Height</span><span class="value" id="hHeight">0</span></div>
+    <div class="stat"><span class="label">Score</span><span class="value" id="hScore">0</span></div>
+    <div class="stat best"><span class="label">Best</span><span class="value" id="hBest">0</span></div>
+    <div class="stat combo"><span class="label">Combo</span><span class="value" id="hCombo">0</span></div>
+    <button id="btnRestart">Restart</button>
+  </div>
+  <div id="overlay"></div>
+  <div id="hint">Click / tap (or press Space) to drop the block. It sways more as the tower grows. Miss = game over.</div>
+</div>
+
+<script>
+(() => {
+"use strict";
+
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+const overlay = document.getElementById("overlay");
+const hudHeight = document.getElementById("hHeight");
+const hudScore  = document.getElementById("hScore");
+const hudBest   = document.getElementById("hBest");
+const hudCombo  = document.getElementById("hCombo");
+const btnRestart = document.getElementById("btnRestart");
+
+// ---- sizing ----
+const W = 520, H = 640;
+canvas.width = W; canvas.height = H;
+const BLOCK_W = 64, BLOCK_H = 34;
+const GROUND_Y = H - 40;          // top surface of the ground platform
+const GRAVITY = 1400;             // px/s^2
+const DROP_SPEED = 900;           // px/s initial fall speed
+const MAX_COMBO = 12;
+const SWAY_STEP = 1.6;            // extra sway amplitude per stacked block
+const SWAY_FREQ = 2.2;            // sway angular speed factor
+const PERFECT_WINDOW = 12;        // px tolerance for a "perfect" landing
+const BEST_KEY = "towerDropBest";
+
+let best = parseInt(localStorage.getItem(BEST_KEY) || "0", 10) || 0;
+
+// ---- game state ----
+let state = "start";              // start | playing | over
+let blocks = [];                  // {x,y,w,h,color}
+let falling = null;               // current falling block {x,y,vy,dropped}
+let spawnTimer = 0;
+let score = 0, combo = 0, heightCount = 0;
+let swayPhase = 0, swayAmp = 0;
+let shake = 0;                    // screen shake magnitude
+let particles = [];
+let flash = 0;                    // red flash on miss
+let lastTime = 0;
+let mouseX = null;                // pointer x for aiming hint
+let overReason = "";
+let overScore = 0, overHeight = 0, overCombo = 0;
+
+const palette = ["#ffd166","#7ee787","#ff9f43","#8ab7ff","#ff6b9d","#c9b8ff","#5fd0c5","#f4a3ff"];
+const blockColor = i => palette[i % palette.length];
+
+// ---- helpers ----
+function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+function rand(a,b){ return a + Math.random()*(b-a); }
+function reset(){
+  blocks = []; falling = null; spawnTimer = 0;
+  score = 0; combo = 0; heightCount = 0;
+  swayPhase = 0; swayAmp = 0; shake = 0; particles = []; flash = 0;
+  mouseX = null; overReason = ""; state = "playing";
+  overlay.classList.remove("show"); overlay.innerHTML = "";
+  updateHUD();
+}
+function updateHUD(){
+  hudHeight.textContent = heightCount;
+  hudScore.textContent  = score;
+  hudBest.textContent   = Math.max(best, score);
+  hudCombo.textContent  = combo;
+}
+function saveBest(){
+  if (score > best){ best = score; localStorage.setItem(BEST_KEY, String(best)); }
+}
+
+// ---- start screen ----
+function showStart(){
+  state = "start";
+  overlay.classList.add("show");
+  overlay.innerHTML = `
+    <div class="card">
+      <h1>Tower Drop</h1>
+      <p>Click or tap to release each block. It falls with gravity and lands on the tower.
+      Land close to the block below for combos — land dead-center for a <b>perfect</b> bonus.
+      The tower sways harder as it grows. If a block misses the tower entirely, the run ends.</p>
+      <div class="big">Best: ${best}</div>
+      <button id="btnStart">Start</button>
+    </div>`;
+  const btn = document.getElementById("btnStart");
+  btn.addEventListener("click", () => { reset(); });
+}
+
+// ---- game over screen ----
+function showOver(){
+  saveBest();
+  state = "over";
+  overlay.classList.add("show");
+  overlay.innerHTML = `
+    <div class="card">
+      <h2>Game Over</h2>
+      <p>${overReason}</p>
+      <div class="big">Score: ${overScore}</div>
+      <div class="stat"><span class="label">Height</span><span class="value">${overHeight}</span></div>
+      <div class="stat"><span class="label">Combo</span><span class="value">${overCombo}</span></div>
+      <div class="stat"><span class="label">Best</span><span class="value">${Math.max(best, overScore)}</span></div>
+      <button id="btnAgain">Restart</button>
+      <button id="btnMenu" class="ghost">Menu</button>
+    </div>`;
+  const again = document.getElementById("btnAgain");
+  const menu  = document.getElementById("btnMenu");
+  again.addEventListener("click", () => reset());
+  menu.addEventListener("click", () => showStart());
+}
+
+// ---- spawn next block ----
+function spawnBlock(){
+  const topY = blocks.length ? blocks[blocks.length-1].y : GROUND_Y;
+  const spawnY = topY - BLOCK_H - 40;   // hover above tower
+  const swayOffset = swayAmp * Math.sin(swayPhase);
+  const baseX = blocks.length ? blocks[blocks.length-1].x : W/2 - BLOCK_W/2;
+  const targetX = clamp(baseX + swayOffset, 0, W - BLOCK_W);
+  falling = {
+    x: targetX, y: spawnY, vy: 0, dropped: false,
+    color: blockColor(heightCount)
+  };
+  spawnTimer = 0;
+}
+
+// ---- drop ----
+function drop(){
+  if (state !== "playing" || !falling || falling.dropped) return;
+  falling.vy = DROP_SPEED;
+  falling.dropped = true;
+}
+
+// ---- physics update ----
+function update(dt){
+  swayPhase += SWAY_FREQ * dt * (1 + heightCount * 0.05);
+  swayAmp = SWAY_STEP * heightCount;
+  shake = Math.max(0, shake - dt * 30);
+  flash = Math.max(0, flash - dt * 4);
+
+  // particles drift
+  for (const p of particles){
+    p.y += p.vy * dt; p.x += p.vx * dt; p.life -= dt;
+    if (p.life <= 0) p.dead = true;
+  }
+  particles = particles.filter(p => !p.dead);
+
+  if (state === "playing"){
+    // spawn timer: after landing, wait a beat then spawn next
+    if (!falling && spawnTimer > 0){
+      spawnTimer -= dt;
+      if (spawnTimer <= 0) spawnBlock();
+    }
+    if (falling && !falling.dropped){
+      // hovering block gently sways in place (visual sway preview)
+      const swayOffset = swayAmp * Math.sin(swayPhase);
+      const baseX = blocks.length ? blocks[blocks.length-1].x : W/2 - BLOCK_W/2;
+      const targetX = clamp(baseX + swayOffset, 0, W - BLOCK_W);
+      falling.x = targetX;
+    }
+    if (falling && falling.dropped){
+      // gravity accelerates
+      falling.vy += GRAVITY * dt;
+      falling.y += falling.vy * dt;
+
+      // collision check against tower top / ground
+      const targetTopY = blocks.length ? blocks[blocks.length-1].y : GROUND_Y;
+      const targetX = blocks.length ? blocks[blocks.length-1].x : W/2 - BLOCK_W/2;
+      const bottom = falling.y + BLOCK_H;
+      const dx = Math.abs(falling.x - targetX);
+      const overlapX = dx < BLOCK_W;
+
+      if (overlapX && bottom >= targetTopY){
+        // landed on tower (or ground platform when tower is empty)
+        const perfect = dx <= PERFECT_WINDOW;
+        const landedX = clamp(falling.x, 0, W - BLOCK_W);
+        const landedY = targetTopY - BLOCK_H;
+        blocks.push({ x: landedX, y: landedY, w: BLOCK_W, h: BLOCK_H, color: falling.color });
+        heightCount++;
+        // scoring
+        const base = 10;
+        const bonus = perfect ? 25 : Math.max(0, Math.round((BLOCK_W - dx) / BLOCK_W * 15));
+        const comboBonus = Math.min(combo, MAX_COMBO) * 5;
+        const gained = base + bonus + comboBonus;
+        score += gained;
+        combo = perfect ? combo + 1 : Math.max(0, combo - 1);
+        // effects
+        shake = Math.min(shake + (perfect ? 2 : 6), 24);
+        spawnParticles(landedX + BLOCK_W/2, landedY + BLOCK_H, perfect ? 18 : 8);
+        falling = null;
+        spawnTimer = 0.35;
+        updateHUD();
+      } else if (bottom >= GROUND_Y){
+        // missed the tower entirely -> game over
+        overReason = blocks.length
+          ? "A block missed the tower and hit the ground."
+          : "The first block missed the ground platform.";
+        overScore = score; overHeight = heightCount; overCombo = combo;
+        flash = 1; shake = 18;
+        spawnParticles(falling.x + BLOCK_W/2, GROUND_Y, 20);
+        falling = null;
+        showOver();
+      } else if (falling.y > H + 60){
+        // fell off screen -> miss
+        overReason = "A block fell off the screen.";
+        overScore = score; overHeight = heightCount; overCombo = combo;
+        flash = 1; shake = 18;
+        falling = null;
+        showOver();
+      }
+    }
+  }
+}
+
+function spawnParticles(cx, cy, n){
+  for (let i=0;i<n;i++){
+    particles.push({
+      x: cx + rand(-BLOCK_W/2, BLOCK_W/2), y: cy,
+      vx: rand(-60,60), vy: rand(-120,-40),
+      life: rand(0.4,1.2), color: rand(0,1) ? "#ffd166" : "#ffffff",
+      size: rand(2,5)
+    });
+  }
+}
+
+// ---- render ----
+function render(){
+  ctx.clearRect(0,0,W,H);
+  const sx = shake ? rand(-shake, shake) : 0;
+  const sy = shake ? rand(-shake, shake) : 0;
+  ctx.save();
+  ctx.translate(sx, sy);
+
+  // background
+  const grad = ctx.createLinearGradient(0,0,0,H);
+  grad.addColorStop(0, "#0e1428"); grad.addColorStop(1, "#1a2340");
+  ctx.fillStyle = grad; ctx.fillRect(0,0,W,H);
+
+  // stars
+  ctx.fillStyle = "#ffffff";
+  for (let i=0;i<40;i++){
+    const x = (i*37)%W, y = (i*53)%(H-120);
+    ctx.globalAlpha = 0.3 + (i%3)*0.2;
+    ctx.fillRect(x, y, 2, 2);
+  }
+  ctx.globalAlpha = 1;
+
+  // ground platform
+  ctx.fillStyle = "#3a4a7a";
+  ctx.fillRect(0, GROUND_Y, W, H - GROUND_Y);
+  ctx.fillStyle = "#5a6a9a";
+  ctx.fillRect(0, GROUND_Y, W, 6);
+  ctx.strokeStyle = "#8a93b0"; ctx.lineWidth = 2;
+  ctx.strokeRect(0, GROUND_Y, W, H - GROUND_Y);
+
+  // tower blocks
+  for (const b of blocks){
+    ctx.fillStyle = b.color;
+    ctx.fillRect(b.x, b.y, b.w, b.h);
+    ctx.strokeStyle = "#0b1020"; ctx.lineWidth = 2;
+    ctx.strokeRect(b.x, b.y, b.w, b.h);
+    // subtle top highlight
+    ctx.fillStyle = "#ffffff"; ctx.globalAlpha = 0.25;
+    ctx.fillRect(b.x, b.y, b.w, 3); ctx.globalAlpha = 1;
+  }
+
+  // falling block
+  if (falling){
+    ctx.fillStyle = falling.color;
+    ctx.fillRect(falling.x, falling.y, BLOCK_W, BLOCK_H);
+    ctx.strokeStyle = "#0b1020"; ctx.lineWidth = 2;
+    ctx.strokeRect(falling.x, falling.y, BLOCK_W, BLOCK_H);
+    // aim guide line
+    const targetTopY = blocks.length ? blocks[blocks.length-1].y : GROUND_Y;
+    const targetX = blocks.length ? blocks[blocks.length-1].x : W/2 - BLOCK_W/2;
+    ctx.strokeStyle = "#ffd166"; ctx.globalAlpha = 0.35; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(falling.x + BLOCK_W/2, falling.y); ctx.lineTo(targetX + BLOCK_W/2, targetTopY); ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+
+  // particles
+  for (const p of particles){
+    ctx.fillStyle = p.color; ctx.globalAlpha = clamp(p.life, 0, 1);
+    ctx.fillRect(p.x, p.y, p.size, p.size);
+  }
+  ctx.globalAlpha = 1;
+
+  // miss flash
+  if (flash > 0){
+    ctx.fillStyle = "#ff5c5c"; ctx.globalAlpha = flash * 0.35;
+    ctx.fillRect(0,0,W,H); ctx.globalAlpha = 1;
+  }
+
+  // HUD text on canvas (small)
+  ctx.fillStyle = "#e8ecf8"; ctx.font = "bold 14px system-ui";
+  ctx.textAlign = "left";
+  ctx.fillText(`Height ${heightCount}  Score ${score}  Combo ${combo}`, 12, 22);
+
+  ctx.restore();
+}
+
+// ---- pointer input ----
+function pointerX(e){
+  const rect = canvas.getBoundingClientRect();
+  const scale = canvas.width / rect.width;
+  const cx = (e.clientX - rect.left) * scale;
+  return cx;
+}
+canvas.addEventListener("pointerdown", e => {
+  mouseX = pointerX(e);
+  if (state === "playing"){
+    // if a block is hovering (not yet dropped), drop it now
+    if (falling && !falling.dropped){
+      drop();
+    } else if (!falling && spawnTimer > 0){
+      // skip the spawn wait and spawn immediately
+      spawnTimer = 0; spawnBlock(); drop();
+    }
+  }
+});
+canvas.addEventListener("pointermove", e => { mouseX = pointerX(e); });
+btnRestart.addEventListener("click", () => reset());
+
+// keyboard: space drops
+window.addEventListener("keydown", e => {
+  if (e.code === "Space" && state === "playing"){
+    if (falling && !falling.dropped) drop();
+    else if (!falling && spawnTimer > 0){ spawnTimer = 0; spawnBlock(); drop(); }
+  }
+});
+
+// ---- loop ----
+function loop(t){
+  const dt = Math.min((t - lastTime)/1000, 0.05);
+  lastTime = t;
+  update(dt);
+  render();
+  requestAnimationFrame(loop);
+}
+
+// ---- init ----
+showStart();
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
