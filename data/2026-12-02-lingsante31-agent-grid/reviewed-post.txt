@@ -1,0 +1,73 @@
+Cruz's 1.51bpw LingSante build recovered 3/3 needles at 256,919 prompt tokens, then failed every decode-after-fill answer check at that depth. If you are budgeting long context, read that split before you run it.
+
+Setup: what was pinned and how it ran
+Model: LingSante-3.1-Flash-REXL3-SAGE-1.51bpw
+Weight pack: vcruz305/LingSante-3.1-Flash-REXL3-SAGE-1.51bpw at revision 4b18ced32ba3de0194acb0f26b82b96f82f34030
+Engine fork: c702887ba7be368e1714339dd755a7c3c9b263d5
+TabbyAPI fork: a2898191eed710b55066d699ce829a976b4b3272
+Recipe: local integration of the Cruz engine and server forks. No dedicated Cruz LingSante launch recipe was located. Recipe manifest SHA-256: 7a827bd1e18ed7988b02b11f2339443a74a81991a337dc9cfb846d27b335da37.
+Credit: Cruz (vcruz305) for the engine fork, the TabbyAPI fork and the weight pack; the serving configuration was integrated locally.
+Configured context: 262144 tokens maximum. That is the configured ceiling, not a claim that every task succeeds at this length.
+Configured batch: 1. KV cache: Q4. Thinking: forced off for these requests.
+Hardware observed from inventory: NVIDIA GB10, aarch64. Memory capacity was not guessed and no host count is claimed.
+Grok preflight receipt reported backend model: deepseek-flash.
+
+JOB: short jobs under fixed output caps
+Each cell is an actual repeated short job. Pass means every check passed.
+structured: 0/3 passed, 3 failed, max_tokens 400. The response consumed the full 400-token budget with finish_reason=length; its last emitted integer was 127. This is a task-completeness failure, not a wire-corruption claim.
+prose: 0/3 passed, 3 failed, max_tokens 600.
+code: 0/3 passed, 3 failed, max_tokens 600. The emitted prefix is sound: all twenty complete functions match the requested conditional expression, and a bounded isolated Python subprocess passed 120 checks across default lower and upper boundaries, interior values and custom bounds. Generation stopped at the 600-token limit after clamp_19, leaving thirty of the fifty requested functions absent. No tests were run for missing functions, and valid prefix behavior does not establish full task completion.
+json: 3/3 passed, max_tokens 400. Format and parser checks only.
+maths: 0/3 passed, 3 failed, max_tokens 32. Expression: 'Compute 2^10 + 3^5. Output only the integer, no other text.' Expected 1267; observed 1345. One repeated expression, so this does not establish general arithmetic capability.
+tools: 3/3 passed, max_tokens 128. Parser checks only.
+
+DEPTH: retrieval at four actual prompt lengths
+Depth is labeled by actual prompt tokens, with the nominal setting kept alongside.
+8192 nominal: 8088 prompt tokens, 3/3 needles recovered.
+32768 nominal: 32214 prompt tokens, 3/3 needles recovered.
+131072 nominal: 128519 prompt tokens, 3/3 needles recovered.
+262144 nominal: 256919 prompt tokens, 3/3 needles recovered.
+Total: 12 recovered needles across four separate depth requests. The deepest request recovered all three of its targets. Context packs used unique-salt filler; this is not a controlled cold-versus-warm cache experiment.
+
+DEPTH: decode after fill, timing separate from correctness
+Rates are admitted content-window decode tokens per second. Every generated task output in these cells failed semantic checks.
+8192: 8086 prompt tokens, 16.573 tok/s.
+32768: 32185 prompt tokens, 16.221 tok/s.
+131072: 128473 prompt tokens, 14.795 tok/s.
+262144: 256961 prompt tokens, 13.223 tok/s.
+Decode timing and answer correctness are separate measurements here.
+
+DEPTH: task jobs at 32K and 128K
+code: 32218 prompt tokens, failed. 128563 prompt tokens, failed.
+prose: 32187 prompt tokens, failed. 128492 prompt tokens, failed.
+structured: 32182 prompt tokens, failed. 128528 prompt tokens, failed.
+tools: 32383 prompt tokens, passed. 128679 prompt tokens, passed. Tool cells check parsing only.
+
+CLIENT: concurrency ladder at batch size one
+Each rung launched its full stream count and every stream passed wire and protocol checks. Transport failures: 0 across 255 streams and eight rungs. Semantic results: 0 of 255 responses passed all review checks. Every stream requested max_tokens 600 and produced 600 completion tokens.
+C1: 1 stream, 16.659 aggregate tok/s, 36.711 barrier wall s, 0 passed / 1 failed.
+C2: 2 streams, 16.538 tok/s, 73.341 s, 0 passed / 2 failed.
+C4: 4 streams, 16.452 tok/s, 146.589 s, 0 passed / 4 failed.
+C8: 8 streams, 16.409 tok/s, 293.231 s, 0 passed / 8 failed.
+C16: 16 streams, 16.378 tok/s, 586.835 s, 0 passed / 16 failed.
+C32: 32 streams, 16.375 tok/s, 1173.487 s, 0 passed / 32 failed.
+C64: 64 streams, 16.381 tok/s, 2344.989 s, 0 passed / 64 failed.
+C128: 128 streams, 16.372 tok/s, 4691.655 s, 0 passed / 128 failed.
+Aggregate decode is successful completion tokens summed across streams divided by the content window. Barrier wall runs from launch until all workers finished and includes queued wait. With batch size one, higher client concurrency includes queued work. Neither figure is per-user speed, and a wire pass is not a semantic pass.
+
+CLIENT: shaped HTTP requests, OMP and HERMES
+OMP-shaped request: 34750 prompt tokens, full wire wall 276.589 s, first-turn verdict failed, 0 native tool calls emitted. No decode rate or decode duration is admitted because native tool output was absent; the observed wall stands.
+HERMES-shaped request: 36033 prompt tokens, full wire wall 161.279 s, first-turn verdict passed, 2 native tool calls emitted. Scope: two native search calls in the first response only; no search was executed and no app was built.
+Native tool parsing is not tool execution. These were shaped HTTP workloads, not client GUI or network experiments.
+
+SENSOR: energy envelope for structured R1
+structured R1: 3.8907 GPU sensor-window joules per completion token. This is the exact matching sensor window and includes sampler overhead; it is not wall energy.
+structured R1 GPU memory sensor: unavailable, so no peak memory estimate is offered. The NVIDIA GB10 is an observed hardware identity from inventory.
+
+COVERAGE: what this post counts
+Full composition: 44 cells, 291 request observations and 21 child measurement manifests. The 291 are request observations, not 291 independent benchmark cells.
+The 36 nonconcurrency cells and 20 child manifests are a verified subset only. Because this post reports all eight concurrency rungs, its coverage figures are 44 cells and 21 children.
+Quality requires all reviewed checks to pass, and wire success does not imply prose correctness. Fixed output caps remain real constraints on task completeness.
+
+VERDICT
+Long-context retrieval held at all four tested depths, up to 256919 actual prompt tokens, with three needles per request recovered. Short-job completeness did not hold: structured, prose and code failed their repeats, with the structured and code failures tied to fixed output caps, while JSON and tool parsing passed. Under client concurrency the wire stayed clean across 255 streams and zero responses passed all review checks, with aggregate throughput near 16.4 tokens per second because batch size one queues the work. Use this build where long-context retrieval and parser behavior carry the job, and treat generation finishing and semantic review as unfinished work.

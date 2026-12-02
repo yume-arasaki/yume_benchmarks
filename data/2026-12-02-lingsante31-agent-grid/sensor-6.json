@@ -1,0 +1,185 @@
+{
+  "schema": "agent-grid-gpu-rail/v1",
+  "fixture": false,
+  "complete": true,
+  "hosts": [
+    "spark-1"
+  ],
+  "query": "nvidia-smi --query-gpu=uuid,power.draw,memory.used --format=csv,noheader,nounits",
+  "units": {
+    "power": "W",
+    "memory": "MiB",
+    "monotonic_time": "s",
+    "energy": "J"
+  },
+  "interval_s": 1.0,
+  "started_at": 1151834.797083458,
+  "finished_at": 1151860.232353416,
+  "wire_ids": [
+    "f67a5644d80f4c9fa2d54489b799c8f2"
+  ],
+  "source_sha256": "4b7749cb554eabfec3ed267b9ad4530f502750eae03b4a7575c631ac0e0e122d",
+  "sampler_sha256": "0626c02b0bf2c7fe4c86cd2076c7089539119ccdb67c3db70ad116e8af0b9896",
+  "wire_receipts": {
+    "f67a5644d80f4c9fa2d54489b799c8f2": {
+      "path": "wire-1.json",
+      "sha256": "73278efe643573a7b277e41983723b7236667c04cb1773f194c32f90a8ad94b4"
+    }
+  },
+  "samples": {
+    "spark-1": [
+      {
+        "host": "spark-1",
+        "observed_at": "2026-12-01T21:50:53.156759+00:00",
+        "started_at": 1151834.797084875,
+        "finished_at": 1151835.421770875,
+        "returncode": 0,
+        "stdout": "GPU-16cc4ad4-59ef-f2e8-a67c-30b318827977, 12.23, [N/A]\n"
+      },
+      {
+        "host": "spark-1",
+        "observed_at": "2026-12-01T21:50:54.787573+00:00",
+        "started_at": 1151836.427893166,
+        "finished_at": 1151837.102793291,
+        "returncode": 0,
+        "stdout": "GPU-16cc4ad4-59ef-f2e8-a67c-30b318827977, 62.91, [N/A]\n"
+      },
+      {
+        "host": "spark-1",
+        "observed_at": "2026-12-01T21:50:56.471095+00:00",
+        "started_at": 1151838.1114025,
+        "finished_at": 1151838.56285175,
+        "returncode": 0,
+        "stdout": "GPU-16cc4ad4-59ef-f2e8-a67c-30b318827977, 63.26, [N/A]\n"
+      },
+      {
+        "host": "spark-1",
+        "observed_at": "2026-12-01T21:50:57.931154+00:00",
+        "started_at": 1151839.571334458,
+        "finished_at": 1151840.003112541,
+        "returncode": 0,
+        "stdout": "GPU-16cc4ad4-59ef-f2e8-a67c-30b318827977, 63.47, [N/A]\n"
+      },
+      {
+        "host": "spark-1",
+        "observed_at": "2026-12-01T21:50:59.367879+00:00",
+        "started_at": 1151841.008191666,
+        "finished_at": 1151841.376511083,
+        "returncode": 0,
+        "stdout": "GPU-16cc4ad4-59ef-f2e8-a67c-30b318827977, 63.52, [N/A]\n"
+      },
+      {
+        "host": "spark-1",
+        "observed_at": "2026-12-01T21:51:00.746322+00:00",
+        "started_at": 1151842.386634166,
+        "finished_at": 1151842.787806833,
+        "returncode": 0,
+        "stdout": "GPU-16cc4ad4-59ef-f2e8-a67c-30b318827977, 63.81, [N/A]\n"
+      },
+      {
+        "host": "spark-1",
+        "observed_at": "2026-12-01T21:51:02.157226+00:00",
+        "started_at": 1151843.797534958,
+        "finished_at": 1151844.232923125,
+        "returncode": 0,
+        "stdout": "GPU-16cc4ad4-59ef-f2e8-a67c-30b318827977, 64.11, [N/A]\n"
+      },
+      {
+        "host": "spark-1",
+        "observed_at": "2026-12-01T21:51:03.599452+00:00",
+        "started_at": 1151845.239751375,
+        "finished_at": 1151845.638375958,
+        "returncode": 0,
+        "stdout": "GPU-16cc4ad4-59ef-f2e8-a67c-30b318827977, 64.21, [N/A]\n"
+      },
+      {
+        "host": "spark-1",
+        "observed_at": "2026-12-01T21:51:04.999472+00:00",
+        "started_at": 1151846.639751541,
+        "finished_at": 1151847.050964708,
+        "returncode": 0,
+        "stdout": "GPU-16cc4ad4-59ef-f2e8-a67c-30b318827977, 64.18, [N/A]\n"
+      },
+      {
+        "host": "spark-1",
+        "observed_at": "2026-12-01T21:51:06.419384+00:00",
+        "started_at": 1151848.059683,
+        "finished_at": 1151848.45537125,
+        "returncode": 0,
+        "stdout": "GPU-16cc4ad4-59ef-f2e8-a67c-30b318827977, 64.52, [N/A]\n"
+      },
+      {
+        "host": "spark-1",
+        "observed_at": "2026-12-01T21:51:07.823866+00:00",
+        "started_at": 1151849.464160375,
+        "finished_at": 1151849.872138458,
+        "returncode": 0,
+        "stdout": "GPU-16cc4ad4-59ef-f2e8-a67c-30b318827977, 64.58, [N/A]\n"
+      },
+      {
+        "host": "spark-1",
+        "observed_at": "2026-12-01T21:51:09.234993+00:00",
+        "started_at": 1151850.875287416,
+        "finished_at": 1151851.269226916,
+        "returncode": 0,
+        "stdout": "GPU-16cc4ad4-59ef-f2e8-a67c-30b318827977, 64.61, [N/A]\n"
+      },
+      {
+        "host": "spark-1",
+        "observed_at": "2026-12-01T21:51:10.630211+00:00",
+        "started_at": 1151852.270504958,
+        "finished_at": 1151852.669566791,
+        "returncode": 0,
+        "stdout": "GPU-16cc4ad4-59ef-f2e8-a67c-30b318827977, 64.42, [N/A]\n"
+      },
+      {
+        "host": "spark-1",
+        "observed_at": "2026-12-01T21:51:12.040141+00:00",
+        "started_at": 1151853.680429875,
+        "finished_at": 1151854.123136416,
+        "returncode": 0,
+        "stdout": "GPU-16cc4ad4-59ef-f2e8-a67c-30b318827977, 64.89, [N/A]\n"
+      },
+      {
+        "host": "spark-1",
+        "observed_at": "2026-12-01T21:51:13.491145+00:00",
+        "started_at": 1151855.131429916,
+        "finished_at": 1151855.532088541,
+        "returncode": 0,
+        "stdout": "GPU-16cc4ad4-59ef-f2e8-a67c-30b318827977, 64.93, [N/A]\n"
+      },
+      {
+        "host": "spark-1",
+        "observed_at": "2026-12-01T21:51:14.900904+00:00",
+        "started_at": 1151856.541158875,
+        "finished_at": 1151856.941618791,
+        "returncode": 0,
+        "stdout": "GPU-16cc4ad4-59ef-f2e8-a67c-30b318827977, 65.08, [N/A]\n"
+      },
+      {
+        "host": "spark-1",
+        "observed_at": "2026-12-01T21:51:16.308328+00:00",
+        "started_at": 1151857.948621833,
+        "finished_at": 1151858.327269416,
+        "returncode": 0,
+        "stdout": "GPU-16cc4ad4-59ef-f2e8-a67c-30b318827977, 65.01, [N/A]\n"
+      },
+      {
+        "host": "spark-1",
+        "observed_at": "2026-12-01T21:51:17.695376+00:00",
+        "started_at": 1151859.335659583,
+        "finished_at": 1151859.73355575,
+        "returncode": 0,
+        "stdout": "GPU-16cc4ad4-59ef-f2e8-a67c-30b318827977, 65.15, [N/A]\n"
+      },
+      {
+        "host": "spark-1",
+        "observed_at": "2026-12-01T21:51:18.263503+00:00",
+        "started_at": 1151859.903798625,
+        "finished_at": 1151860.232340125,
+        "returncode": 0,
+        "stdout": "GPU-16cc4ad4-59ef-f2e8-a67c-30b318827977, 49.06, [N/A]\n"
+      }
+    ]
+  }
+}

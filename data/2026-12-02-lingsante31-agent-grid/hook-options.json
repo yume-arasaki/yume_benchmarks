@@ -1,0 +1,42 @@
+{
+  "schema": "benchmark-hook-options/v1",
+  "hooks": [
+    {
+      "text": "Cruz's 1.51bpw LingSante build recovered 3/3 needles at 256,919 prompt tokens, then failed every decode-after-fill answer check at that depth. If you are budgeting long context, read that split before you run it.",
+      "claim_ids": [
+        "model",
+        "retrieval_262144_context",
+        "retrieval_262144_hits",
+        "decode_262144_context",
+        "decode_262144_rate",
+        "cruz_credit"
+      ]
+    },
+    {
+      "text": "Cruz's LingSante pack passed JSON and tool parsing in our local integration. The structured response spent all 400 tokens and stopped at integer 127. If your job needs a complete artifact, check the output budget first.",
+      "claim_ids": [
+        "short_json_passed",
+        "short_tools_passed",
+        "short_structured_passed",
+        "short_structured_max_tokens",
+        "structured_cap_reason",
+        "cruz_credit"
+      ]
+    },
+    {
+      "text": "If you're adding client streams for speed: Cruz's LingSante pack, served with our local config, held 16.37 aggregate tok/s at C128. None of 128 prose responses passed all review checks.",
+      "claim_ids": [
+        "configured_batch",
+        "concurrency_c128_launched",
+        "concurrency_c128_aggregate_decode_tok_s",
+        "concurrency_c128_semantic_passed",
+        "concurrency_queueing_scope",
+        "cruz_credit"
+      ]
+    }
+  ],
+  "selected_hook": 0,
+  "golden_hook_reference_sha256": "ab65d3e8f004ffe091f6789caf90af6906d1adb5366dbe368599f19697338d1c",
+  "measurement_sha256": "9c85fc7ffc813b6edb3ab296bb47ff2abc1f65b712b960b1eb1efbd8720b8f49",
+  "validation": "mechanically linked; exact selected draft reviewed; alternatives not automatically reviewed or elected"
+}

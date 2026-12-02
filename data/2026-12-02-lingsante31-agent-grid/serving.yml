@@ -1,0 +1,32 @@
+# Local integration candidate, NOT an executed or published Cruz serving recipe.
+# Requires authenticated pinned weights, clean pinned forks, and storage gate.
+# Internal loopback endpoint; access from the station requires a verified SSH tunnel.
+network:
+  host: 127.0.0.1
+  port: 8013
+  disable_auth: true
+  allowed_origins: []
+  disable_fetch_requests: true
+model:
+  model_dir: /home/yum-spark-1/models
+  model_name: LingSante-3.1-Flash-REXL3-SAGE-1.51bpw
+  backend: exllamav3
+  max_seq_len: 262144
+  cache_size: 262144
+  cache_mode: Q4
+  recurrent_state_fp32: false
+  max_batch_size: 1
+  chunk_size: 256
+  output_chunking: true
+  tool_format: ling3
+  template_vars_force:
+    enable_thinking: false
+    thinking_option: "off"
+  use_dummy_models: false
+  inline_model_loading: false
+draft_model:
+  draft_mode: disabled
+
+memory:
+  sysmem_recurrent_cache: 0
+  sysmem_kv_cache: 0

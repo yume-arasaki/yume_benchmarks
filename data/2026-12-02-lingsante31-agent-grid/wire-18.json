@@ -1,0 +1,19 @@
+{
+  "id": "f5af49c130db41859460cfb42dfb5b35",
+  "url": "http://127.0.0.1:8013/v1/chat/completions",
+  "method": "POST",
+  "request_body": "{\"model\": \"LingSante-3.1-Flash-REXL3-SAGE-1.51bpw\", \"messages\": [{\"role\": \"user\", \"content\": \"Call get_weather for Tokyo. Do not answer in text. [8b606061]\"}], \"max_tokens\": 128, \"temperature\": 0.0, \"tools\": [{\"type\": \"function\", \"function\": {\"name\": \"get_weather\", \"description\": \"Get weather\", \"parameters\": {\"type\": \"object\", \"properties\": {\"city\": {\"type\": \"string\"}}, \"required\": [\"city\"]}}}], \"tool_choice\": \"auto\", \"chat_template_kwargs\": {\"enable_thinking\": false}}",
+  "chunks": [
+    {
+      "offset": 0,
+      "bytes": 1076,
+      "elapsed_seconds": 2.1748777499888092
+    }
+  ],
+  "http_status": 200,
+  "consumer_error": null,
+  "elapsed_seconds": 2.175476291915402,
+  "response_bytes": 1076,
+  "response_file": "wire-18.bin",
+  "response_sha256": "fc5e5679d803ef43d8e8e975eeb5b02f7a3478cb1078316d7f9a5ddce08ffbf1"
+}

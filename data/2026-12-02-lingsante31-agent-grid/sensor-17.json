@@ -1,0 +1,57 @@
+{
+  "schema": "agent-grid-gpu-rail/v1",
+  "fixture": false,
+  "complete": true,
+  "hosts": [
+    "spark-1"
+  ],
+  "query": "nvidia-smi --query-gpu=uuid,power.draw,memory.used --format=csv,noheader,nounits",
+  "units": {
+    "power": "W",
+    "memory": "MiB",
+    "monotonic_time": "s",
+    "energy": "J"
+  },
+  "interval_s": 1.0,
+  "started_at": 1152155.779404041,
+  "finished_at": 1152158.654451791,
+  "wire_ids": [
+    "f5af49c130db41859460cfb42dfb5b35"
+  ],
+  "source_sha256": "08f573c7cab05c32ac185766cb4a1f34becc7301308212cab7d3b0a6c737e747",
+  "sampler_sha256": "0626c02b0bf2c7fe4c86cd2076c7089539119ccdb67c3db70ad116e8af0b9896",
+  "wire_receipts": {
+    "f5af49c130db41859460cfb42dfb5b35": {
+      "path": "wire-18.json",
+      "sha256": "a98265186a42ef9925a6451b76f625478f53e5e114fc62ce645c28ddf645c056"
+    }
+  },
+  "samples": {
+    "spark-1": [
+      {
+        "host": "spark-1",
+        "observed_at": "2026-12-01T21:56:14.139426+00:00",
+        "started_at": 1152155.779405458,
+        "finished_at": 1152156.120569333,
+        "returncode": 0,
+        "stdout": "GPU-16cc4ad4-59ef-f2e8-a67c-30b318827977, 33.01, [N/A]\n"
+      },
+      {
+        "host": "spark-1",
+        "observed_at": "2026-12-01T21:56:15.489575+00:00",
+        "started_at": 1152157.129532625,
+        "finished_at": 1152157.599192916,
+        "returncode": 0,
+        "stdout": "GPU-16cc4ad4-59ef-f2e8-a67c-30b318827977, 70.14, [N/A]\n"
+      },
+      {
+        "host": "spark-1",
+        "observed_at": "2026-12-01T21:56:16.659531+00:00",
+        "started_at": 1152158.299499333,
+        "finished_at": 1152158.654331833,
+        "returncode": 0,
+        "stdout": "GPU-16cc4ad4-59ef-f2e8-a67c-30b318827977, 50.41, [N/A]\n"
+      }
+    ]
+  }
+}

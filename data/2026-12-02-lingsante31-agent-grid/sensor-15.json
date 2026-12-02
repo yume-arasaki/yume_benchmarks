@@ -1,0 +1,65 @@
+{
+  "schema": "agent-grid-gpu-rail/v1",
+  "fixture": false,
+  "complete": true,
+  "hosts": [
+    "spark-1"
+  ],
+  "query": "nvidia-smi --query-gpu=uuid,power.draw,memory.used --format=csv,noheader,nounits",
+  "units": {
+    "power": "W",
+    "memory": "MiB",
+    "monotonic_time": "s",
+    "energy": "J"
+  },
+  "interval_s": 1.0,
+  "started_at": 1152145.55361425,
+  "finished_at": 1152149.791600875,
+  "wire_ids": [
+    "aeb360bf3a8f4ec980b4e4262ce12bfc"
+  ],
+  "source_sha256": "d7c2f3fe44deccd0da1844cbdacdb1fe9e9e1d92080da117ae83d6e88a604acf",
+  "sampler_sha256": "0626c02b0bf2c7fe4c86cd2076c7089539119ccdb67c3db70ad116e8af0b9896",
+  "wire_receipts": {
+    "aeb360bf3a8f4ec980b4e4262ce12bfc": {
+      "path": "wire-12.json",
+      "sha256": "5bdedfedbbb4df124d367fbd7d40abbe55e4fe03e39a3efc9d63081bce1e01f2"
+    }
+  },
+  "samples": {
+    "spark-1": [
+      {
+        "host": "spark-1",
+        "observed_at": "2026-12-01T21:56:03.913629+00:00",
+        "started_at": 1152145.553616875,
+        "finished_at": 1152145.905324583,
+        "returncode": 0,
+        "stdout": "GPU-16cc4ad4-59ef-f2e8-a67c-30b318827977, 33.06, [N/A]\n"
+      },
+      {
+        "host": "spark-1",
+        "observed_at": "2026-12-01T21:56:05.274926+00:00",
+        "started_at": 1152146.914876291,
+        "finished_at": 1152147.308458416,
+        "returncode": 0,
+        "stdout": "GPU-16cc4ad4-59ef-f2e8-a67c-30b318827977, 71.94, [N/A]\n"
+      },
+      {
+        "host": "spark-1",
+        "observed_at": "2026-12-01T21:56:06.671461+00:00",
+        "started_at": 1152148.311435083,
+        "finished_at": 1152148.709413666,
+        "returncode": 0,
+        "stdout": "GPU-16cc4ad4-59ef-f2e8-a67c-30b318827977, 68.87, [N/A]\n"
+      },
+      {
+        "host": "spark-1",
+        "observed_at": "2026-12-01T21:56:07.742024+00:00",
+        "started_at": 1152149.382001375,
+        "finished_at": 1152149.791523791,
+        "returncode": 0,
+        "stdout": "GPU-16cc4ad4-59ef-f2e8-a67c-30b318827977, 51.10, [N/A]\n"
+      }
+    ]
+  }
+}
