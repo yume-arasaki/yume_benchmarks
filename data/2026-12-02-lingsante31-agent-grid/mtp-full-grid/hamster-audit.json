@@ -1,0 +1,21 @@
+{
+  "draft_sha256": "2cee1eb8337505d46707f043ffdf0b1ad6075d6d9350ef1444262d64fd8d2893",
+  "status": "complete",
+  "verdict": "pass",
+  "review_kind": "hamster_audit",
+  "reviewer": "Hamster",
+  "findings": [
+    {
+      "reason": "All quantitative claims verified against the supplied grid evidence: OMP-shaped 16.23->23.18 and Hermes-shaped 16.03->21.72 tok/s match client cells exactly; after-fill ladder 16.44->21.91 (8,086), 16.1->20.0 (32,185), 14.69->18.38 (128,473), 13.18->15.18 (256,961) all match; short JSON repeat range 16.57-16.7 off / 24.56-25.59 on is correctly summarized as 'roughly 16.6-16.7 to 24.6-25.6'; 44 cells / 291 MTP-on requests, 2,048 vs 64/65 completion tokens, and the pack/engine/server SHA pins in the sources reply all match the facts object."
+    },
+    {
+      "reason": "Comparison scope and limitations are faithfully carried: the draft states it is a sequential saved-baseline comparison, not a randomized causal experiment; single shaped turns rather than full official clients; Hermes response correctly described as a tool handoff, not an executed search; output-length divergence is the stated reason for not summing into one headline; engine-reported clock and no quality or end-to-end application claim are all present, matching the supplied scope, clock and setup fields."
+    },
+    {
+      "reason": "'The gain narrows at the far end' is supported: absolute TG gains decline monotonically with depth (5.47, 3.90, 3.69, 2.00 tok/s across the four rungs), though percentage gains are non-monotonic in the middle (about 24.2 percent at 32k versus 25.1 percent at 128k); the draft's phrasing does not overclaim monotonic percentage decline, so this is non-blocking."
+    },
+    {
+      "reason": "Hook 2's standalone phrasing 'got faster with MTP enabled' reads slightly causal without the sequential-baseline qualifier inline; the post body carries the qualifier immediately and matched request bodies (per-request request_sha256, same 44-cell grid) support the MTP attribution, so this does not rise to an unsupported causal claim. Non-blocking."
+    }
+  ]
+}

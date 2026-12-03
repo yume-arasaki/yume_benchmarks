@@ -1,0 +1,21 @@
+{
+  "draft_sha256": "2cee1eb8337505d46707f043ffdf0b1ad6075d6d9350ef1444262d64fd8d2893",
+  "status": "complete",
+  "verdict": "pass",
+  "review_kind": "technical_dd",
+  "reviewer": "Grok CLI / DeepSeek V4.1 Flash",
+  "findings": [
+    {
+      "reason": "All quoted measurements match the supplied facts: the near-35k OMP and Hermes turns, the short-JSON repeats, the four after-fill points, the 44-cell/291-request scope, and the 2,048 versus 64/65 output-token counts are consistent with the evidence."
+    },
+    {
+      "reason": "The comparison scope and limitations are correctly framed as a sequential saved MTP-off baseline versus subsequent MTP-on run, with explicit caveats that it is not randomized or interleaved, output lengths differ, and the rates are engine-reported generation speed rather than quality or end-to-end application performance."
+    },
+    {
+      "reason": "The hooks remain within the evidence: each cites supported tok/s values, the one-GB10 saved-baseline framing, and the narrowing long-context gain without introducing a global peak, official-client completion claim, or unsupported causal guarantee."
+    },
+    {
+      "reason": "Attribution and source-reply details align with the facts: Cruz's LingSante pack, the ExllamaV3/TabbyAPI forks, the pack/engine/server pins, and the one-GB10 TP1/Q4/batch-1/thinking-off configuration are all accurately represented."
+    }
+  ]
+}

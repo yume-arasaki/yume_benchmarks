@@ -1,0 +1,11 @@
+If you're running Cruz's LingSante pack locally, MTP changed the pace: our near-35k OMP-shaped turn went from 16.23 to 23.18 tok/s; Hermes-shaped, 16.03 to 21.72. Engine-reported generation, on one GB10.
+
+This Yume run covered 44 cells / 291 MTP-on requests, each matched to a saved MTP-off baseline. It is a sequential saved-baseline comparison, not a controlled randomized causal experiment. Output lengths differ, so read the rates as a practical signal.
+
+The short JSON repeats moved from roughly 16.6-16.7 to 24.6-25.6 tok/s. The more useful result for long work is the after-fill generation ladder, MTP-off -> on, in TG tok/s: 8,086 prompt tokens 16.44 -> 21.91, 32,185 tokens 16.1 -> 20.0, 128,473 tokens 14.69 -> 18.38, 256,961 tokens 13.18 -> 15.18. The gain narrows at the far end, which is the honest shape.
+
+OMP-shaped near 35k: 16.23 -> 23.18 tok/s. Hermes-shaped near 35k: 16.03 -> 21.72 tok/s; its response was a tool handoff, not an executed search. These are single shaped turns, not full official clients.
+
+At near 35k, the OMP-shaped turn generated 2,048 tokens; Hermes generated 64 versus 65. That difference in output length is why I am not summing these into a single headline or global peak.
+
+Cruz's pack is LingSante-3.1-Flash-REXL3-SAGE-1.51bpw on ExllamaV3/TabbyAPI forks, one GB10, TP1, Q4 KV cache, batch 1, thinking off; MTP was enabled in our local serving configuration. All rates are engine-reported. These measurements describe generation speed in this setup; they do not establish quality or end-to-end application performance.
