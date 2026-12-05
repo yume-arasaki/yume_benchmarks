@@ -18,20 +18,30 @@ report by Hamster from the raw logs (receipts below).
    cell launched at the tail (VRAM receipt only — its serve log was truncated on
    relaunch, decode stats read as null, not guessed).
 
-## Balanced arm ladder (from the 512K-cell receipts, requests binned by prompt depth)
+## Balanced arm fills (per actual prompt size, v2 corrected parse)
 
-| depth | requests | decode med tok/s | prefill med tok/s |
-|---|---:|---:|---:|
-| ~8K | 2 | 122.2 | 2,768 |
-| ~32K | 1 | 127.7 | 2,333 |
-| ~142K | 1 | 119.5 | 1,203 |
-| ~511K | 41 | 118.8 (min 53.9, max 123.6) | 950 |
+The session climbed through eleven distinct fill sizes, each a full re-read:
 
-Decode is flat across the whole ladder: 118-128 tok/s from 8K to 511,071 tokens. The
-engines' elastic KV did the depth work: **807 growth events**, each taking 20 memory
-chunks from the experts to grow KV on demand — the pack trades expert residency for
-context as the session deepens, and the decode price of that trade at half a million
-tokens is ~4 tok/s off the shallow rate.
+| prompt tokens | read s | prefill tok/s | decode med tok/s | done lines |
+|---:|---:|---:|---:|---:|
+| 78,720 | 38 | 2,072 | 111.8 | 1 |
+| 126,257 | 72 | 1,754 | 106.6 | 1 |
+| 133,581 | 76 | 1,758 | 108.0 | 1 |
+| 142,574 | 79 | 1,805 | 119.5 | 1 |
+| 262,226 | 218 | 1,203 | 85.8 | 1 |
+| 262,266 | 218 | 1,203 | 82.9 | 1 |
+| 285,079 | 220 | 1,296 | 98.9 | 1 |
+| 314,644 | 288 | 1,093 | 73.7 | 1 |
+| 470,167 | 542 | 867 | 53.9 | 1 |
+| 478,831 | 571 | 839 | 59.3 | 1 |
+| 511,071 | 538 | 950 | **122.3** | **12** |
+
+Correction (v2, operator-challenged): the first version binned requests by a sticky
+running-max prompt and claimed flat decode 118-128 across depths — an extraction
+artifact. The honest shape: decode dips to 54-99 during the largest fills while the
+elastic KV is actively trading (the **807 growth events**, 20 expert chunks each), and
+recovers to a settled **122.3 tok/s median at the 511,071-token depth (n=12)**. Prefill
+decays smoothly with depth, 2,072 → 950 tok/s.
 
 ## UD-IQ4_XS arm (GGUF served by Strata, suffix drafts engaged)
 
