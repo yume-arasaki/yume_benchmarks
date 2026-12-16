@@ -1,0 +1,340 @@
+{
+  "run_id": "2026-12-16_8007-dsv411214_sparkdash-structured-count-200_decode",
+  "when": "2026-12-15T20:11:22Z",
+  "strain_id": "dsv41-1214-flash-exl3/tensorfold-tp2/mia/f0e2a37",
+  "checkpoint": "dsv41-1214-flash-exl3",
+  "recipe_sha_at_bench": "f0e2a37",
+  "live_sha_match": true,
+  "protocol": {
+    "id": "sparkdash-structured-count-200",
+    "metric": "decode_aggregate",
+    "max_tokens": 400,
+    "ignore_eos": false
+  },
+  "lane": "structured",
+  "host": "spark-1",
+  "port": 8007,
+  "thinking": false,
+  "served_id": "DeepSeek-V4.1-Flash-1214",
+  "source": "scripts/yume_arasaki_night1_dsv411214.py",
+  "nodes": 2,
+  "headline": {
+    "C1_peak_decode": 142.3,
+    "C2_peak_decode": 237.2,
+    "C4_peak_decode": 289.8
+  },
+  "rows": [
+    {
+      "n": 1,
+      "decode": [
+        140.0370998989218,
+        142.27373376365347
+      ],
+      "wall": [
+        128.50929430065543,
+        131.8973032945446
+      ],
+      "peak": 142.27373376365347,
+      "n_ok": [
+        1,
+        1
+      ],
+      "total_completion_tokens": [
+        400,
+        400
+      ],
+      "energy": [
+        {
+          "rail": "gpu_nvidia_smi",
+          "nodes": 2,
+          "n_samples": 3,
+          "mean_pair_w": 63.61333333333334,
+          "joules": 336.15631309851074,
+          "interval_s": 1.0,
+          "mean_w": 31.807
+        },
+        {
+          "rail": "gpu_nvidia_smi",
+          "nodes": 2,
+          "n_samples": 3,
+          "mean_pair_w": 64.70666666666666,
+          "joules": 319.89707987440926,
+          "interval_s": 1.0,
+          "mean_w": 32.353
+        }
+      ],
+      "burst_flag": false,
+      "burst_flags": [
+        false,
+        false
+      ],
+      "decode_is_tiny_sample": false,
+      "repeat_spread": 1.0159717236814105,
+      "repeat_divergence_flag": false,
+      "garble": {
+        "streams": 2,
+        "garbled": 0,
+        "clean": 2,
+        "kinds": {},
+        "samples": []
+      }
+    },
+    {
+      "n": 2,
+      "decode": [
+        237.21318100383854,
+        217.90431458055625
+      ],
+      "wall": [
+        221.7279920647599,
+        205.54158525143458
+      ],
+      "peak": 237.21318100383854,
+      "n_ok": [
+        2,
+        2
+      ],
+      "total_completion_tokens": [
+        800,
+        800
+      ],
+      "energy": [
+        {
+          "rail": "gpu_nvidia_smi",
+          "nodes": 2,
+          "n_samples": 4,
+          "mean_pair_w": 64.0975,
+          "joules": 442.5999882725429,
+          "interval_s": 1.0,
+          "mean_w": 32.049
+        },
+        {
+          "rail": "gpu_nvidia_smi",
+          "nodes": 2,
+          "n_samples": 4,
+          "mean_pair_w": 67.36749999999999,
+          "joules": 448.21255635737793,
+          "interval_s": 1.0,
+          "mean_w": 33.684
+        }
+      ],
+      "burst_flag": false,
+      "burst_flags": [
+        false,
+        false
+      ],
+      "decode_is_tiny_sample": false,
+      "repeat_spread": 1.0886116755441484,
+      "repeat_divergence_flag": false,
+      "garble": {
+        "streams": 4,
+        "garbled": 0,
+        "clean": 4,
+        "kinds": {},
+        "samples": []
+      }
+    },
+    {
+      "n": 4,
+      "decode": [
+        279.8187992262245,
+        289.8438292046729
+      ],
+      "wall": [
+        268.9596692377811,
+        278.4646653124774
+      ],
+      "peak": 289.8438292046729,
+      "n_ok": [
+        4,
+        4
+      ],
+      "total_completion_tokens": [
+        1600,
+        1600
+      ],
+      "energy": [
+        {
+          "rail": "gpu_nvidia_smi",
+          "nodes": 2,
+          "n_samples": 5,
+          "mean_pair_w": 73.826,
+          "joules": 686.3739614408807,
+          "interval_s": 1.0,
+          "mean_w": 36.913
+        },
+        {
+          "rail": "gpu_nvidia_smi",
+          "nodes": 2,
+          "n_samples": 5,
+          "mean_pair_w": 74.038,
+          "joules": 692.7013563303271,
+          "interval_s": 1.0,
+          "mean_w": 37.019
+        }
+      ],
+      "burst_flag": false,
+      "burst_flags": [
+        false,
+        false
+      ],
+      "decode_is_tiny_sample": false,
+      "repeat_spread": 1.035826863692398,
+      "repeat_divergence_flag": false,
+      "garble": {
+        "streams": 8,
+        "garbled": 0,
+        "clean": 8,
+        "kinds": {},
+        "samples": []
+      }
+    }
+  ],
+  "energy": {
+    "rail": "gpu_nvidia_smi",
+    "nodes": 2,
+    "n_samples": 3,
+    "mean_pair_w": 64.70666666666666,
+    "joules": 319.89707987440926,
+    "interval_s": 1.0,
+    "mean_w": 32.353,
+    "joules_per_completion_tok": 0.7997426996860232,
+    "joules_per_prompt_tok": 8.645867023632682
+  },
+  "cost": {
+    "theoretical": {
+      "electricity_key": "us_residential",
+      "usd_per_kwh": 0.1834,
+      "api_id": "grok-4.6",
+      "api_output_usd_per_mtok": 6.0,
+      "duty": "theoretical",
+      "duty_factor": 1.0,
+      "aggregate_tok_s": 142.27373376365347,
+      "tokens_per_day_ceiling": 12292450.597179659,
+      "joules_per_completion_tok": 0.7997426996860232,
+      "usd_per_million_completion_tok_gpu_rail": 0.040742447534004626,
+      "usd_energy_per_day_gpu_rail": 0.5008245235199361,
+      "usd_energy_per_day_wall_estimate": 1.1018139517438597,
+      "usd_api_output_per_day": 73.75470358307795,
+      "usd_api_input_per_day_scaled": 2.274103360478237,
+      "api_vs_local_output_ratio": 147.26655768513308,
+      "rail": "gpu_nvidia_smi",
+      "note": "GPU-rail only; dual TP=2 already summed. Capex of the Sparks not included."
+    },
+    "agent": {
+      "electricity_key": "us_residential",
+      "usd_per_kwh": 0.1834,
+      "api_id": "grok-4.6",
+      "api_output_usd_per_mtok": 6.0,
+      "duty": "agent",
+      "duty_factor": 0.7,
+      "aggregate_tok_s": 142.27373376365347,
+      "tokens_per_day_ceiling": 8604715.41802576,
+      "joules_per_completion_tok": 0.7997426996860232,
+      "usd_per_million_completion_tok_gpu_rail": 0.040742447534004626,
+      "usd_energy_per_day_gpu_rail": 0.35057716646395526,
+      "usd_energy_per_day_wall_estimate": 0.7712697662207016,
+      "usd_api_output_per_day": 51.62829250815456,
+      "usd_api_input_per_day_scaled": 1.5918723523347655,
+      "api_vs_local_output_ratio": 147.26655768513305,
+      "rail": "gpu_nvidia_smi",
+      "note": "GPU-rail only; dual TP=2 already summed. Capex of the Sparks not included."
+    },
+    "deepseek-v4.1-flash": {
+      "theoretical": {
+        "electricity_key": "us_residential",
+        "usd_per_kwh": 0.1834,
+        "api_id": "deepseek-v4.1-flash",
+        "api_output_usd_per_mtok": 1.2,
+        "duty": "theoretical",
+        "duty_factor": 1.0,
+        "aggregate_tok_s": 142.27373376365347,
+        "tokens_per_day_ceiling": 12292450.597179659,
+        "joules_per_completion_tok": 0.7997426996860232,
+        "usd_per_million_completion_tok_gpu_rail": 0.040742447534004626,
+        "usd_energy_per_day_gpu_rail": 0.5008245235199361,
+        "usd_energy_per_day_wall_estimate": 1.1018139517438597,
+        "usd_api_output_per_day": 14.75094071661559,
+        "usd_api_input_per_day_scaled": 0.3411155040717355,
+        "api_vs_local_output_ratio": 29.45331153702661,
+        "rail": "gpu_nvidia_smi",
+        "note": "GPU-rail only; dual TP=2 already summed. Capex of the Sparks not included."
+      },
+      "agent": {
+        "electricity_key": "us_residential",
+        "usd_per_kwh": 0.1834,
+        "api_id": "deepseek-v4.1-flash",
+        "api_output_usd_per_mtok": 1.2,
+        "duty": "agent",
+        "duty_factor": 0.7,
+        "aggregate_tok_s": 142.27373376365347,
+        "tokens_per_day_ceiling": 8604715.41802576,
+        "joules_per_completion_tok": 0.7997426996860232,
+        "usd_per_million_completion_tok_gpu_rail": 0.040742447534004626,
+        "usd_energy_per_day_gpu_rail": 0.35057716646395526,
+        "usd_energy_per_day_wall_estimate": 0.7712697662207016,
+        "usd_api_output_per_day": 10.325658501630912,
+        "usd_api_input_per_day_scaled": 0.23878085285021483,
+        "api_vs_local_output_ratio": 29.45331153702661,
+        "rail": "gpu_nvidia_smi",
+        "note": "GPU-rail only; dual TP=2 already summed. Capex of the Sparks not included."
+      }
+    }
+  },
+  "note": "Yume_Arasaki night1 empty-KV raw HTTP. T=0 top_p=1. chat_template_kwargs.enable_thinking=false (verified). Dual GPU-rail rail=gpu_nvidia_smi nodes=2. Burst flag Rule 21.1 on every stream; repeat divergence >1.5x logged.",
+  "decode_is_tiny_sample": false,
+  "garble": {
+    "streams": 14,
+    "garbled": 0,
+    "clean": 14,
+    "kinds": {},
+    "samples": [],
+    "cells": {
+      "c1_r1": {
+        "streams": 1,
+        "garbled": 0,
+        "clean": 1,
+        "kinds": {},
+        "samples": []
+      },
+      "c1_r2": {
+        "streams": 1,
+        "garbled": 0,
+        "clean": 1,
+        "kinds": {},
+        "samples": []
+      },
+      "c2_r1": {
+        "streams": 2,
+        "garbled": 0,
+        "clean": 2,
+        "kinds": {},
+        "samples": []
+      },
+      "c2_r2": {
+        "streams": 2,
+        "garbled": 0,
+        "clean": 2,
+        "kinds": {},
+        "samples": []
+      },
+      "c4_r1": {
+        "streams": 4,
+        "garbled": 0,
+        "clean": 4,
+        "kinds": {},
+        "samples": []
+      },
+      "c4_r2": {
+        "streams": 4,
+        "garbled": 0,
+        "clean": 4,
+        "kinds": {},
+        "samples": []
+      }
+    }
+  },
+  "burst_flag": false,
+  "repeat_divergence": [],
+  "prompt_suffix": "unique salt"
+}

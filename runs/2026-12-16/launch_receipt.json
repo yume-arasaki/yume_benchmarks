@@ -1,0 +1,133 @@
+{
+  "when": "2026-12-15T21:05:02Z",
+  "strain_id": "dsv41-1214-flash-exl3/tensorfold-tp2/mia/f0e2a37",
+  "served_id": "DeepSeek-V4.1-Flash-1214",
+  "recipe_repo": "https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks",
+  "recipe_sha_at_bench": "f0e2a37",
+  "recipe_sha_full": "f0e2a372bf9687d762f57b947834fbf6ce3ebeba",
+  "recipe_tag": "v1214",
+  "recipe_checkout_on_host": "/home/yum-spark-1/src/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks",
+  "image": "tensorfold-dsv41:dsv41-mul1-tp2-c2340e605303",
+  "image_id": "sha256:b6b17431443e7c7f5da2c7e4ea847ea500708a11a5ee70a3178f587021eeb16f",
+  "image_labels": {
+    "tf.hash": "c2340e605303",
+    "tf.ref": "83b5b7f186570f74066f31454b43f499d54a8628",
+    "tf.repo": "https://github.com/ashhart/TensorFold.git"
+  },
+  "live_sha_match": true,
+  "live_sha_match_basis": "docker inspect container image == locally built image; image label tf.hash c2340e605303 matches config.sh image_hash for recipe checkout f0e2a372bf9687d762f57b947834fbf6ce3ebeba; git HEAD is v1214",
+  "nodes": 2,
+  "topology": "tensorfold-tp2",
+  "host": "spark-1",
+  "port": 8007,
+  "configured_context_tokens": 1048576,
+  "pool_tokens": 2097152,
+  "parallel": 4,
+  "max_tokens_default": 32768,
+  "health": {
+    "status": "ok",
+    "model": "DeepSeek-V4.1-Flash-1214",
+    "model_ids": [
+      "DeepSeek-V4.1-Flash-1214"
+    ],
+    "max_batch_size": 4,
+    "warming": false,
+    "memory": {
+      "active": 113907093008,
+      "cache": 0,
+      "peak": 113907799132
+    },
+    "live": {
+      "connections": 0,
+      "waiting": 0,
+      "decode_tokens_per_second": 0.0,
+      "prefill_tokens_per_second": 0.0
+    },
+    "version": "1.4.2",
+    "backend": "cuda"
+  },
+  "models_entry": {
+    "id": "DeepSeek-V4.1-Flash-1214",
+    "max_model_len": 1048576,
+    "context_length": 1048576,
+    "vision": true,
+    "thinking_switch": true,
+    "supported_efforts": [
+      "max",
+      "xhigh",
+      "high",
+      "medium",
+      "low",
+      "minimal",
+      "none"
+    ]
+  },
+  "thinking_off_knob": {
+    "chat_template_kwargs.enable_thinking": false,
+    "reasoning_effort": "none"
+  },
+  "thinking_off_verified": {
+    "enable_false_reasoning_tokens": 0,
+    "enable_false_reasoning_chars": 0,
+    "reasoning_effort_none_reasoning_tokens": 0,
+    "reasoning_effort_none_reasoning_chars": 0
+  },
+  "reasoning_delta_keys": {
+    "parser_reads": [
+      "delta.reasoning",
+      "delta.reasoning_content"
+    ],
+    "engine_emits_live": [
+      "delta.reasoning_content"
+    ],
+    "thinking_on_delta_keys_seen": {
+      "reasoning": 0,
+      "reasoning_content": 11,
+      "content": 1,
+      "tool_calls": 0
+    },
+    "thinking_on_reasoning_chars": 102
+  },
+  "echo": {
+    "ok": true,
+    "expected": "echo-d66e2a31-ok",
+    "content": "echo-d66e2a31-ok",
+    "model_echo": "DeepSeek-V4.1-Flash-1214",
+    "usage": {
+      "prompt_tokens": 22,
+      "completion_tokens": 10,
+      "total_tokens": 32,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    }
+  },
+  "tool_calls": {
+    "present": true,
+    "names": [
+      "get_weather"
+    ],
+    "xml_in_content": false,
+    "finish_reason": "tool_calls"
+  },
+  "tokenize_endpoint": {
+    "ok": true,
+    "response": {
+      "count": 2,
+      "max_model_len": 1048576,
+      "tokens": [
+        33310,
+        2058
+      ]
+    }
+  },
+  "startup": {
+    "loaded_s": 564.5,
+    "server_answered_s": 569,
+    "mem_after_load_head_gib": 4.4,
+    "mem_after_load_worker_gib": 6.1
+  }
+}

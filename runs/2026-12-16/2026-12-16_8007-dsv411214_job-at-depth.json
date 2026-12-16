@@ -1,0 +1,624 @@
+{
+  "run_id": "2026-12-16_8007-dsv411214_job-at-depth",
+  "when": "2026-12-15T21:02:31Z",
+  "strain_id": "dsv41-1214-flash-exl3/tensorfold-tp2/mia/f0e2a37",
+  "checkpoint": "dsv41-1214-flash-exl3",
+  "recipe_sha_at_bench": "f0e2a37",
+  "live_sha_match": true,
+  "protocol": {
+    "id": "job-at-depth-v1",
+    "metric": "decode_aggregate"
+  },
+  "lane": "job-at-depth",
+  "host": "spark-1",
+  "port": 8007,
+  "thinking": false,
+  "served_id": "DeepSeek-V4.1-Flash-1214",
+  "source": "scripts/yume_arasaki_night23_dsv411214.py",
+  "nodes": 2,
+  "headline": {
+    "n_cells": 12
+  },
+  "rows": [
+    {
+      "lane": "structured",
+      "target": 32768,
+      "prompt_tokens": 32120,
+      "decode_tok_s": 135.7618104594538,
+      "wall_tok_s": 27.80947897509777,
+      "ttft_s": 11.43724816699978,
+      "prefill_tok_s": 2808.3678460940246,
+      "completion_tokens": 400,
+      "tool_calls_present": null,
+      "tool_names": null,
+      "xml_in_content": null,
+      "finish_reason": "stop",
+      "decode_span_s": 2.945921832928434,
+      "burst_flag": false,
+      "decode_is_tiny_sample": false,
+      "reasoning_chars": 0,
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 2,
+        "n_samples": 8,
+        "mean_pair_w": 124.6525,
+        "joules": 2107.41127379381,
+        "interval_s": 1.0,
+        "mean_w": 62.326
+      },
+      "garble": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 691,
+        "script": {}
+      }
+    },
+    {
+      "lane": "prose",
+      "target": 32768,
+      "prompt_tokens": 32197,
+      "decode_tok_s": 68.59467037523717,
+      "wall_tok_s": 16.384174414698496,
+      "ttft_s": 11.892765291966498,
+      "prefill_tok_s": 2707.276164085144,
+      "completion_tokens": 256,
+      "tool_calls_present": null,
+      "tool_names": null,
+      "xml_in_content": null,
+      "finish_reason": "length",
+      "decode_span_s": 3.731923957937397,
+      "burst_flag": false,
+      "decode_is_tiny_sample": false,
+      "reasoning_chars": 0,
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 2,
+        "n_samples": 9,
+        "mean_pair_w": 115.64666666666666,
+        "joules": 2270.4640095507793,
+        "interval_s": 1.0,
+        "mean_w": 57.823
+      },
+      "garble": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 1113,
+        "script": {}
+      }
+    },
+    {
+      "lane": "code",
+      "target": 32768,
+      "prompt_tokens": 32226,
+      "decode_tok_s": 127.35439282741534,
+      "wall_tok_s": 18.267082078596296,
+      "ttft_s": 12.004141084034927,
+      "prefill_tok_s": 2684.573579600744,
+      "completion_tokens": 256,
+      "tool_calls_present": null,
+      "tool_names": null,
+      "xml_in_content": null,
+      "finish_reason": "length",
+      "decode_span_s": 2.0099535830086097,
+      "burst_flag": false,
+      "decode_is_tiny_sample": false,
+      "reasoning_chars": 0,
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 2,
+        "n_samples": 8,
+        "mean_pair_w": 124.00750000000001,
+        "joules": 2535.4018480328664,
+        "interval_s": 1.0,
+        "mean_w": 62.004
+      },
+      "garble": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 653,
+        "script": {}
+      }
+    },
+    {
+      "lane": "tools",
+      "target": 32768,
+      "prompt_tokens": 32384,
+      "decode_tok_s": 202.86367138535746,
+      "wall_tok_s": 3.258093023789013,
+      "ttft_s": 11.777944957953878,
+      "prefill_tok_s": 2749.5458771124963,
+      "completion_tokens": 39,
+      "tool_calls_present": true,
+      "tool_names": [
+        "get_weather"
+      ],
+      "xml_in_content": false,
+      "finish_reason": "tool_calls",
+      "decode_span_s": 0.13434945908375084,
+      "burst_flag": true,
+      "decode_is_tiny_sample": true,
+      "reasoning_chars": 0,
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 2,
+        "n_samples": 7,
+        "mean_pair_w": 126.29714285714286,
+        "joules": 1822.041513070488,
+        "interval_s": 1.0,
+        "mean_w": 63.149
+      },
+      "garble": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 0,
+        "script": {}
+      }
+    },
+    {
+      "lane": "structured",
+      "target": 131072,
+      "prompt_tokens": 128486,
+      "decode_tok_s": 132.60407540864273,
+      "wall_tok_s": 7.499368535598381,
+      "ttft_s": 50.32132558396552,
+      "prefill_tok_s": 2553.311116290248,
+      "completion_tokens": 400,
+      "tool_calls_present": null,
+      "tool_names": null,
+      "xml_in_content": null,
+      "finish_reason": "stop",
+      "decode_span_s": 3.016380916000344,
+      "burst_flag": false,
+      "decode_is_tiny_sample": false,
+      "reasoning_chars": 0,
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 2,
+        "n_samples": 26,
+        "mean_pair_w": 146.30115384615385,
+        "joules": 8224.130959465163,
+        "interval_s": 1.0,
+        "mean_w": 73.151
+      },
+      "garble": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 691,
+        "script": {}
+      }
+    },
+    {
+      "lane": "prose",
+      "target": 131072,
+      "prompt_tokens": 128567,
+      "decode_tok_s": 66.5955107857537,
+      "wall_tok_s": 4.773622409631311,
+      "ttft_s": 49.783934207982384,
+      "prefill_tok_s": 2582.4997972817,
+      "completion_tokens": 256,
+      "tool_calls_present": null,
+      "tool_names": null,
+      "xml_in_content": null,
+      "finish_reason": "length",
+      "decode_span_s": 3.8439087079605088,
+      "burst_flag": false,
+      "decode_is_tiny_sample": false,
+      "reasoning_chars": 0,
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 2,
+        "n_samples": 25,
+        "mean_pair_w": 145.2008,
+        "joules": 8204.179900112798,
+        "interval_s": 1.0,
+        "mean_w": 72.6
+      },
+      "garble": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 1063,
+        "script": {}
+      }
+    },
+    {
+      "lane": "code",
+      "target": 131072,
+      "prompt_tokens": 128571,
+      "decode_tok_s": 114.38042280705793,
+      "wall_tok_s": 4.903196335993989,
+      "ttft_s": 49.97269487497397,
+      "prefill_tok_s": 2572.825026180199,
+      "completion_tokens": 256,
+      "tool_calls_present": null,
+      "tool_names": null,
+      "xml_in_content": null,
+      "finish_reason": "length",
+      "decode_span_s": 2.237838458037004,
+      "burst_flag": false,
+      "decode_is_tiny_sample": false,
+      "reasoning_chars": 0,
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 2,
+        "n_samples": 24,
+        "mean_pair_w": 147.40291666666667,
+        "joules": 8105.096373794505,
+        "interval_s": 1.0,
+        "mean_w": 73.701
+      },
+      "garble": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 653,
+        "script": {}
+      }
+    },
+    {
+      "lane": "tools",
+      "target": 131072,
+      "prompt_tokens": 128785,
+      "decode_tok_s": 197.60964192097535,
+      "wall_tok_s": 0.7665020571949973,
+      "ttft_s": 50.683130874997005,
+      "prefill_tok_s": 2540.9835141722115,
+      "completion_tokens": 39,
+      "tool_calls_present": true,
+      "tool_names": [
+        "get_weather"
+      ],
+      "xml_in_content": false,
+      "finish_reason": "tool_calls",
+      "decode_span_s": 0.15180074993986636,
+      "burst_flag": true,
+      "decode_is_tiny_sample": true,
+      "reasoning_chars": 0,
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 2,
+        "n_samples": 24,
+        "mean_pair_w": 146.10916666666665,
+        "joules": 7941.39919662635,
+        "interval_s": 1.0,
+        "mean_w": 73.055
+      },
+      "garble": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 0,
+        "script": {}
+      }
+    },
+    {
+      "lane": "structured",
+      "target": 262144,
+      "prompt_tokens": 256987,
+      "decode_tok_s": 125.58103468284672,
+      "wall_tok_s": 3.49419694982105,
+      "ttft_s": 111.2903220000444,
+      "prefill_tok_s": 2309.1585627715003,
+      "completion_tokens": 400,
+      "tool_calls_present": null,
+      "tool_names": null,
+      "xml_in_content": null,
+      "finish_reason": "stop",
+      "decode_span_s": 3.185001124977134,
+      "burst_flag": false,
+      "decode_is_tiny_sample": false,
+      "reasoning_chars": 0,
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 2,
+        "n_samples": 52,
+        "mean_pair_w": 151.0026923076923,
+        "joules": 17821.80114406424,
+        "interval_s": 1.0,
+        "mean_w": 75.501
+      },
+      "garble": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 691,
+        "script": {}
+      }
+    },
+    {
+      "lane": "prose",
+      "target": 262144,
+      "prompt_tokens": 256993,
+      "decode_tok_s": 65.49662377239144,
+      "wall_tok_s": 2.2111377346896273,
+      "ttft_s": 111.86890199990012,
+      "prefill_tok_s": 2297.269351944023,
+      "completion_tokens": 256,
+      "tool_calls_present": null,
+      "tool_names": null,
+      "xml_in_content": null,
+      "finish_reason": "length",
+      "decode_span_s": 3.9079587920568883,
+      "burst_flag": false,
+      "decode_is_tiny_sample": false,
+      "reasoning_chars": 0,
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 2,
+        "n_samples": 52,
+        "mean_pair_w": 150.28115384615384,
+        "joules": 17893.11326799796,
+        "interval_s": 1.0,
+        "mean_w": 75.141
+      },
+      "garble": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 1050,
+        "script": {}
+      }
+    },
+    {
+      "lane": "code",
+      "target": 262144,
+      "prompt_tokens": 256970,
+      "decode_tok_s": 118.79787915430776,
+      "wall_tok_s": 2.2609930919318275,
+      "ttft_s": 111.06966237502638,
+      "prefill_tok_s": 2313.5930595732034,
+      "completion_tokens": 256,
+      "tool_calls_present": null,
+      "tool_names": null,
+      "xml_in_content": null,
+      "finish_reason": "length",
+      "decode_span_s": 2.154731791932136,
+      "burst_flag": false,
+      "decode_is_tiny_sample": false,
+      "reasoning_chars": 0,
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 2,
+        "n_samples": 51,
+        "mean_pair_w": 153.0356862745098,
+        "joules": 17772.456772234622,
+        "interval_s": 1.0,
+        "mean_w": 76.518
+      },
+      "garble": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 653,
+        "script": {}
+      }
+    },
+    {
+      "lane": "tools",
+      "target": 262144,
+      "prompt_tokens": 257235,
+      "decode_tok_s": 192.25022106160506,
+      "wall_tok_s": 0.3484416525790791,
+      "ttft_s": 111.7240565828979,
+      "prefill_tok_s": 2302.413713461386,
+      "completion_tokens": 39,
+      "tool_calls_present": true,
+      "tool_names": [
+        "get_weather"
+      ],
+      "xml_in_content": false,
+      "finish_reason": "tool_calls",
+      "decode_span_s": 0.14995237509720027,
+      "burst_flag": true,
+      "decode_is_tiny_sample": true,
+      "reasoning_chars": 0,
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 2,
+        "n_samples": 52,
+        "mean_pair_w": 151.41634615384615,
+        "joules": 17574.41941985853,
+        "interval_s": 1.0,
+        "mean_w": 75.708
+      },
+      "garble": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 0,
+        "script": {}
+      }
+    }
+  ],
+  "energy": {
+    "rail": "gpu_nvidia_smi",
+    "nodes": 2,
+    "n_samples": 52,
+    "mean_pair_w": 151.41634615384615,
+    "joules": 17574.41941985853,
+    "interval_s": 1.0,
+    "mean_w": 75.708,
+    "joules_per_completion_tok": 450.6261389707315,
+    "joules_per_prompt_tok": 0.06832048290418695
+  },
+  "cost": {
+    "theoretical": {
+      "electricity_key": "us_residential",
+      "usd_per_kwh": 0.1834,
+      "api_id": "grok-4.6",
+      "api_output_usd_per_mtok": 6.0,
+      "duty": "theoretical",
+      "duty_factor": 1.0,
+      "aggregate_tok_s": 192.25022106160506,
+      "tokens_per_day_ceiling": 16610419.099722678,
+      "joules_per_completion_tok": 450.6261389707315,
+      "usd_per_million_completion_tok_gpu_rail": 22.956898302008934,
+      "usd_energy_per_day_gpu_rail": 381.3237020260803,
+      "usd_energy_per_day_wall_estimate": 838.9121444573767,
+      "usd_api_output_per_day": 99.66251459833606,
+      "usd_api_input_per_day_scaled": 219116.98241626477,
+      "api_vs_local_output_ratio": 0.26135934920593984,
+      "rail": "gpu_nvidia_smi",
+      "note": "GPU-rail only; dual TP=2 already summed. Capex of the Sparks not included."
+    },
+    "agent": {
+      "electricity_key": "us_residential",
+      "usd_per_kwh": 0.1834,
+      "api_id": "grok-4.6",
+      "api_output_usd_per_mtok": 6.0,
+      "duty": "agent",
+      "duty_factor": 0.7,
+      "aggregate_tok_s": 192.25022106160506,
+      "tokens_per_day_ceiling": 11627293.369805874,
+      "joules_per_completion_tok": 450.6261389707315,
+      "usd_per_million_completion_tok_gpu_rail": 22.956898302008934,
+      "usd_energy_per_day_gpu_rail": 266.92659141825624,
+      "usd_energy_per_day_wall_estimate": 587.2385011201637,
+      "usd_api_output_per_day": 69.76376021883524,
+      "usd_api_input_per_day_scaled": 153381.88769138535,
+      "api_vs_local_output_ratio": 0.2613593492059398,
+      "rail": "gpu_nvidia_smi",
+      "note": "GPU-rail only; dual TP=2 already summed. Capex of the Sparks not included."
+    },
+    "deepseek-v4.1-flash": {
+      "theoretical": {
+        "electricity_key": "us_residential",
+        "usd_per_kwh": 0.1834,
+        "api_id": "deepseek-v4.1-flash",
+        "api_output_usd_per_mtok": 1.2,
+        "duty": "theoretical",
+        "duty_factor": 1.0,
+        "aggregate_tok_s": 192.25022106160506,
+        "tokens_per_day_ceiling": 16610419.099722678,
+        "joules_per_completion_tok": 450.6261389707315,
+        "usd_per_million_completion_tok_gpu_rail": 22.956898302008934,
+        "usd_energy_per_day_gpu_rail": 381.3237020260803,
+        "usd_energy_per_day_wall_estimate": 838.9121444573767,
+        "usd_api_output_per_day": 19.93250291966721,
+        "usd_api_input_per_day_scaled": 32867.54736243971,
+        "api_vs_local_output_ratio": 0.05227186984118796,
+        "rail": "gpu_nvidia_smi",
+        "note": "GPU-rail only; dual TP=2 already summed. Capex of the Sparks not included."
+      },
+      "agent": {
+        "electricity_key": "us_residential",
+        "usd_per_kwh": 0.1834,
+        "api_id": "deepseek-v4.1-flash",
+        "api_output_usd_per_mtok": 1.2,
+        "duty": "agent",
+        "duty_factor": 0.7,
+        "aggregate_tok_s": 192.25022106160506,
+        "tokens_per_day_ceiling": 11627293.369805874,
+        "joules_per_completion_tok": 450.6261389707315,
+        "usd_per_million_completion_tok_gpu_rail": 22.956898302008934,
+        "usd_energy_per_day_gpu_rail": 266.92659141825624,
+        "usd_energy_per_day_wall_estimate": 587.2385011201637,
+        "usd_api_output_per_day": 13.952752043767049,
+        "usd_api_input_per_day_scaled": 23007.283153707802,
+        "api_vs_local_output_ratio": 0.05227186984118796,
+        "rail": "gpu_nvidia_smi",
+        "note": "GPU-rail only; dual TP=2 already summed. Capex of the Sparks not included."
+      }
+    }
+  },
+  "garble": {
+    "streams": 12,
+    "garbled": 0,
+    "clean": 12,
+    "kinds": {},
+    "samples": [],
+    "cells": {
+      "structured@32768": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 691,
+        "script": {}
+      },
+      "prose@32768": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 1113,
+        "script": {}
+      },
+      "code@32768": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 653,
+        "script": {}
+      },
+      "tools@32768": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 0,
+        "script": {}
+      },
+      "structured@131072": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 691,
+        "script": {}
+      },
+      "prose@131072": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 1063,
+        "script": {}
+      },
+      "code@131072": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 653,
+        "script": {}
+      },
+      "tools@131072": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 0,
+        "script": {}
+      },
+      "structured@262144": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 691,
+        "script": {}
+      },
+      "prose@262144": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 1050,
+        "script": {}
+      },
+      "code@262144": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 653,
+        "script": {}
+      },
+      "tools@262144": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 0,
+        "script": {}
+      }
+    }
+  },
+  "client": "raw-http",
+  "note": "Night2 job-with-KV-full at 32k/128k/256k. Streaming for all lanes; truth=usage.prompt_tokens; per-row dual GPU-rail energy. Do not chart vs empty-KV C1; tools row is a tiny completion."
+}

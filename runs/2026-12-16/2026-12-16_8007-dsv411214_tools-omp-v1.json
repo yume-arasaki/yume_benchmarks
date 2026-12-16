@@ -1,0 +1,179 @@
+{
+  "run_id": "2026-12-16_8007-dsv411214_tools-omp-v1",
+  "when": "2026-12-15T20:12:09Z",
+  "strain_id": "dsv41-1214-flash-exl3/tensorfold-tp2/mia/f0e2a37",
+  "checkpoint": "dsv41-1214-flash-exl3",
+  "recipe_sha_at_bench": "f0e2a37",
+  "live_sha_match": true,
+  "protocol": {
+    "id": "tools-omp-v1",
+    "metric": "tool_calls_present",
+    "max_tokens": 128
+  },
+  "lane": "tools",
+  "host": "spark-1",
+  "port": 8007,
+  "thinking": false,
+  "served_id": "DeepSeek-V4.1-Flash-1214",
+  "source": "scripts/yume_arasaki_night1_dsv411214.py",
+  "nodes": 2,
+  "headline": {
+    "tool_calls_present": 1,
+    "xml_in_content": false
+  },
+  "rows": [
+    {
+      "tool_calls_present": true,
+      "tool_names": [
+        "get_weather"
+      ],
+      "tool_calls": [
+        {
+          "id": "call_83d1b157329c0eb9848ba1ad",
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "arguments": "{\"city\":\"Tokyo\"}"
+          }
+        }
+      ],
+      "xml_in_content": false,
+      "content": "",
+      "finish_reason": "tool_calls",
+      "prompt_tokens": 281,
+      "completion_tokens": 39,
+      "wall_s": 1.039082458941266,
+      "ttft_s": 0.7916120419977233,
+      "decode_tok_s": 157.59459446377937,
+      "decode_span_s": 0.18227395799476653,
+      "burst_flag": true,
+      "reasoning_chars": 0,
+      "reasoning_delta_keys": [],
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 2,
+        "n_samples": 3,
+        "mean_pair_w": 36.29,
+        "joules": 124.46161516435038,
+        "interval_s": 1.0,
+        "mean_w": 18.145
+      },
+      "garble": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 0,
+        "script": {}
+      }
+    }
+  ],
+  "energy": {
+    "rail": "gpu_nvidia_smi",
+    "nodes": 2,
+    "n_samples": 3,
+    "mean_pair_w": 36.29,
+    "joules": 124.46161516435038,
+    "interval_s": 1.0,
+    "mean_w": 18.145,
+    "joules_per_completion_tok": 3.191323465752574,
+    "joules_per_prompt_tok": 0.4429238973820298
+  },
+  "cost": {
+    "theoretical": {
+      "electricity_key": "us_residential",
+      "usd_per_kwh": 0.1834,
+      "api_id": "grok-4.6",
+      "api_output_usd_per_mtok": 6.0,
+      "duty": "theoretical",
+      "duty_factor": 1.0,
+      "aggregate_tok_s": 157.59459446377937,
+      "tokens_per_day_ceiling": 13616172.961670538,
+      "joules_per_completion_tok": 3.191323465752574,
+      "usd_per_million_completion_tok_gpu_rail": 0.16258020100528392,
+      "usd_energy_per_day_gpu_rail": 2.213720137031108,
+      "usd_energy_per_day_wall_estimate": 4.870184301468439,
+      "usd_api_output_per_day": 81.69703777002323,
+      "usd_api_input_per_day_scaled": 196.21254370407289,
+      "api_vs_local_output_ratio": 36.904862725597184,
+      "rail": "gpu_nvidia_smi",
+      "note": "GPU-rail only; dual TP=2 already summed. Capex of the Sparks not included."
+    },
+    "agent": {
+      "electricity_key": "us_residential",
+      "usd_per_kwh": 0.1834,
+      "api_id": "grok-4.6",
+      "api_output_usd_per_mtok": 6.0,
+      "duty": "agent",
+      "duty_factor": 0.7,
+      "aggregate_tok_s": 157.59459446377937,
+      "tokens_per_day_ceiling": 9531321.073169377,
+      "joules_per_completion_tok": 3.191323465752574,
+      "usd_per_million_completion_tok_gpu_rail": 0.16258020100528392,
+      "usd_energy_per_day_gpu_rail": 1.5496040959217756,
+      "usd_energy_per_day_wall_estimate": 3.4091290110279067,
+      "usd_api_output_per_day": 57.18792643901626,
+      "usd_api_input_per_day_scaled": 137.348780592851,
+      "api_vs_local_output_ratio": 36.904862725597184,
+      "rail": "gpu_nvidia_smi",
+      "note": "GPU-rail only; dual TP=2 already summed. Capex of the Sparks not included."
+    },
+    "deepseek-v4.1-flash": {
+      "theoretical": {
+        "electricity_key": "us_residential",
+        "usd_per_kwh": 0.1834,
+        "api_id": "deepseek-v4.1-flash",
+        "api_output_usd_per_mtok": 1.2,
+        "duty": "theoretical",
+        "duty_factor": 1.0,
+        "aggregate_tok_s": 157.59459446377937,
+        "tokens_per_day_ceiling": 13616172.961670538,
+        "joules_per_completion_tok": 3.191323465752574,
+        "usd_per_million_completion_tok_gpu_rail": 0.16258020100528392,
+        "usd_energy_per_day_gpu_rail": 2.213720137031108,
+        "usd_energy_per_day_wall_estimate": 4.870184301468439,
+        "usd_api_output_per_day": 16.339407554004644,
+        "usd_api_input_per_day_scaled": 29.431881555610932,
+        "api_vs_local_output_ratio": 7.380972545119436,
+        "rail": "gpu_nvidia_smi",
+        "note": "GPU-rail only; dual TP=2 already summed. Capex of the Sparks not included."
+      },
+      "agent": {
+        "electricity_key": "us_residential",
+        "usd_per_kwh": 0.1834,
+        "api_id": "deepseek-v4.1-flash",
+        "api_output_usd_per_mtok": 1.2,
+        "duty": "agent",
+        "duty_factor": 0.7,
+        "aggregate_tok_s": 157.59459446377937,
+        "tokens_per_day_ceiling": 9531321.073169377,
+        "joules_per_completion_tok": 3.191323465752574,
+        "usd_per_million_completion_tok_gpu_rail": 0.16258020100528392,
+        "usd_energy_per_day_gpu_rail": 1.5496040959217756,
+        "usd_energy_per_day_wall_estimate": 3.4091290110279067,
+        "usd_api_output_per_day": 11.437585287803252,
+        "usd_api_input_per_day_scaled": 20.60231708892765,
+        "api_vs_local_output_ratio": 7.380972545119437,
+        "rail": "gpu_nvidia_smi",
+        "note": "GPU-rail only; dual TP=2 already summed. Capex of the Sparks not included."
+      }
+    }
+  },
+  "garble": {
+    "streams": 1,
+    "garbled": 0,
+    "clean": 1,
+    "kinds": {},
+    "samples": [],
+    "cells": {
+      "tools_c1": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 0,
+        "script": {}
+      }
+    }
+  },
+  "burst_flag": true,
+  "note": "XML-in-content without tool_calls is fail. Frozen tools-omp-v1: T=0 think off max_tokens=128 tool_choice=auto get_weather(Tokyo)."
+}

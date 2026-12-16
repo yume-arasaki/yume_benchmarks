@@ -1,0 +1,265 @@
+{
+  "run_id": "2026-12-16_8007-dsv411214_omp-workload-35k",
+  "when": "2026-12-15T21:04:24Z",
+  "strain_id": "dsv41-1214-flash-exl3/tensorfold-tp2/mia/f0e2a37",
+  "checkpoint": "dsv41-1214-flash-exl3",
+  "recipe_sha_at_bench": "f0e2a37",
+  "live_sha_match": true,
+  "protocol": {
+    "id": "omp-tower-35k-v1",
+    "metric": "decode_aggregate",
+    "max_tokens": 2048,
+    "ignore_eos": false,
+    "target_prompt_tokens": 35000
+  },
+  "lane": "omp",
+  "host": "spark-1",
+  "port": 8007,
+  "thinking": false,
+  "served_id": "DeepSeek-V4.1-Flash-1214",
+  "source": "scripts/yume_arasaki_night23_dsv411214.py",
+  "nodes": 2,
+  "headline": {
+    "decode_tok_s": 52.2,
+    "prompt_tokens": 35420,
+    "xml_in_content": false
+  },
+  "rows": [
+    {
+      "client": "omp",
+      "target_prompt_tokens": 35000,
+      "prompt_tokens": 35420,
+      "calibration": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "filler_target": 34885,
+            "prompt_tokens": 34291,
+            "method": "POST /v1/tokenize"
+          },
+          {
+            "attempt": 2,
+            "filler_target": 35594,
+            "prompt_tokens": 35059,
+            "method": "POST /v1/tokenize"
+          }
+        ],
+        "estimated_prompt_tokens": 35059,
+        "method": "POST /v1/tokenize"
+      },
+      "decode_tok_s": 52.24876515456396,
+      "decode_source": "non_stream_wall_companion",
+      "decode_tok_s_stream_all_delta": 147.15710864904665,
+      "decode_tok_s_companion_wall": 52.24876515456396,
+      "decode_disagreement_ratio": 1.816470556073848,
+      "decode_tok_s_content_window": 117.00571854479938,
+      "wall_tok_s": 1.4656750965033656,
+      "ttft_s": 26.27558154205326,
+      "prefill_tok_s": 1348.0196410995272,
+      "completion_tokens": 39,
+      "all_delta_span_s": 0.2650228749262169,
+      "decode_span_s": 0.2650228749262169,
+      "burst_flag": false,
+      "decode_is_tiny_sample": true,
+      "reasoning_chars": 0,
+      "reasoning_delta_keys": [],
+      "tool_calls_present": true,
+      "tool_names": [
+        "bash"
+      ],
+      "tool_payloads": [
+        {
+          "id": "call_f0569a0b274c53851200b6a5",
+          "name": "bash",
+          "arguments_chars": 20,
+          "arguments_valid_json": true
+        }
+      ],
+      "xml_in_content": false,
+      "finish_reason": "tool_calls",
+      "content_chars": 0,
+      "preview": "",
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 2,
+        "n_samples": 14,
+        "mean_pair_w": 138.88857142857142,
+        "joules": 4151.474110090133,
+        "interval_s": 1.0,
+        "mean_w": 69.444
+      },
+      "garble": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 0,
+        "script": {}
+      },
+      "wall_companion": {
+        "wall_s": 27.022010665968992,
+        "completion_tokens": 39,
+        "prompt_tokens": 35420,
+        "finish_reason": "tool_calls",
+        "tool_calls_present": true,
+        "tool_names": [
+          "bash"
+        ],
+        "tool_payloads": [
+          {
+            "id": "call_f0569a0b274c53851200b6a5",
+            "name": "bash",
+            "arguments_chars": 20,
+            "arguments_valid_json": true
+          }
+        ],
+        "ttft_assumed_stream_s": 26.27558154205326,
+        "wall_minus_ttft_s": 0.7464291239157319,
+        "wall_arithmetic_valid": true,
+        "companion_under_stream_ttft": false,
+        "decode_tok_s_wall_arithmetic": 52.24876515456396,
+        "wall_tok_s_whole": 1.443267878252889,
+        "disagreement_ratio": 1.816470556073848,
+        "energy": {
+          "rail": "gpu_nvidia_smi",
+          "nodes": 2,
+          "n_samples": 14,
+          "mean_pair_w": 138.45928571428573,
+          "joules": 4199.835730482403,
+          "interval_s": 1.0,
+          "mean_w": 69.23
+        },
+        "garble": {
+          "garble": false,
+          "kinds": [],
+          "kinds_named": [],
+          "chars": 0,
+          "script": {}
+        }
+      },
+      "prose_c1_decode_tok_s": 70.89047502796092,
+      "tower_vs_prose_ratio": 0.7370350549062591,
+      "rule_21_6_flag": false,
+      "mixture_band_expected": [
+        0.8,
+        1.4
+      ]
+    }
+  ],
+  "energy": {
+    "rail": "gpu_nvidia_smi",
+    "nodes": 2,
+    "n_samples": 14,
+    "mean_pair_w": 138.88857142857142,
+    "joules": 4151.474110090133,
+    "interval_s": 1.0,
+    "mean_w": 69.444,
+    "joules_per_completion_tok": 106.4480541048752,
+    "joules_per_prompt_tok": 0.11720706126736682
+  },
+  "cost": {
+    "theoretical": {
+      "electricity_key": "us_residential",
+      "usd_per_kwh": 0.1834,
+      "api_id": "grok-4.6",
+      "api_output_usd_per_mtok": 6.0,
+      "duty": "theoretical",
+      "duty_factor": 1.0,
+      "aggregate_tok_s": 52.24876515456396,
+      "tokens_per_day_ceiling": 4514293.309354327,
+      "joules_per_completion_tok": 106.4480541048752,
+      "usd_per_million_completion_tok_gpu_rail": 5.422936978565031,
+      "usd_energy_per_day_gpu_rail": 24.48072811938629,
+      "usd_energy_per_day_wall_estimate": 53.85760186264984,
+      "usd_api_output_per_day": 27.08575985612596,
+      "usd_api_input_per_day_scaled": 8199.808667555397,
+      "api_vs_local_output_ratio": 1.1064115300834025,
+      "rail": "gpu_nvidia_smi",
+      "note": "GPU-rail only; dual TP=2 already summed. Capex of the Sparks not included."
+    },
+    "agent": {
+      "electricity_key": "us_residential",
+      "usd_per_kwh": 0.1834,
+      "api_id": "grok-4.6",
+      "api_output_usd_per_mtok": 6.0,
+      "duty": "agent",
+      "duty_factor": 0.7,
+      "aggregate_tok_s": 52.24876515456396,
+      "tokens_per_day_ceiling": 3160005.3165480285,
+      "joules_per_completion_tok": 106.4480541048752,
+      "usd_per_million_completion_tok_gpu_rail": 5.422936978565031,
+      "usd_energy_per_day_gpu_rail": 17.136509683570402,
+      "usd_energy_per_day_wall_estimate": 37.700321303854885,
+      "usd_api_output_per_day": 18.960031899288172,
+      "usd_api_input_per_day_scaled": 5739.866067288777,
+      "api_vs_local_output_ratio": 1.1064115300834025,
+      "rail": "gpu_nvidia_smi",
+      "note": "GPU-rail only; dual TP=2 already summed. Capex of the Sparks not included."
+    },
+    "deepseek-v4.1-flash": {
+      "theoretical": {
+        "electricity_key": "us_residential",
+        "usd_per_kwh": 0.1834,
+        "api_id": "deepseek-v4.1-flash",
+        "api_output_usd_per_mtok": 1.2,
+        "duty": "theoretical",
+        "duty_factor": 1.0,
+        "aggregate_tok_s": 52.24876515456396,
+        "tokens_per_day_ceiling": 4514293.309354327,
+        "joules_per_completion_tok": 106.4480541048752,
+        "usd_per_million_completion_tok_gpu_rail": 5.422936978565031,
+        "usd_energy_per_day_gpu_rail": 24.48072811938629,
+        "usd_energy_per_day_wall_estimate": 53.85760186264984,
+        "usd_api_output_per_day": 5.417151971225191,
+        "usd_api_input_per_day_scaled": 1229.9713001333096,
+        "api_vs_local_output_ratio": 0.22128230601668047,
+        "rail": "gpu_nvidia_smi",
+        "note": "GPU-rail only; dual TP=2 already summed. Capex of the Sparks not included."
+      },
+      "agent": {
+        "electricity_key": "us_residential",
+        "usd_per_kwh": 0.1834,
+        "api_id": "deepseek-v4.1-flash",
+        "api_output_usd_per_mtok": 1.2,
+        "duty": "agent",
+        "duty_factor": 0.7,
+        "aggregate_tok_s": 52.24876515456396,
+        "tokens_per_day_ceiling": 3160005.3165480285,
+        "joules_per_completion_tok": 106.4480541048752,
+        "usd_per_million_completion_tok_gpu_rail": 5.422936978565031,
+        "usd_energy_per_day_gpu_rail": 17.136509683570402,
+        "usd_energy_per_day_wall_estimate": 37.700321303854885,
+        "usd_api_output_per_day": 3.792006379857634,
+        "usd_api_input_per_day_scaled": 860.9799100933166,
+        "api_vs_local_output_ratio": 0.22128230601668047,
+        "rail": "gpu_nvidia_smi",
+        "note": "GPU-rail only; dual TP=2 already summed. Capex of the Sparks not included."
+      }
+    }
+  },
+  "garble": {
+    "streams": 1,
+    "garbled": 0,
+    "clean": 1,
+    "kinds": {},
+    "samples": [],
+    "cells": {
+      "main": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 0,
+        "script": {}
+      },
+      "wall_companion": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 0,
+        "script": {}
+      }
+    }
+  },
+  "client": "omp",
+  "burst_flag": false,
+  "note": "Night3 omp one-turn workload token-calibrated to 34-36k (actual 35420). Not tools/prose/code split. Not the GUI. Streamed all-delta timing (Rule 21.3) + same-shape non-streaming wall companion (Rule 21.5); printed decode uses the wall companion when disagreement >10% or stream beats wall arithmetic. Rule 21.6 ratio vs prose C1 recorded."
+}
