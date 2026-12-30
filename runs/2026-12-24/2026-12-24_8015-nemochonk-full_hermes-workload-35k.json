@@ -1,0 +1,268 @@
+{
+  "run_id": "2026-12-24_8015-nemochonk-full_hermes-workload-35k",
+  "when": "2026-12-24T01:47:15Z",
+  "strain_id": "nemochonk-nano-95b-a7b/vllm-tp1/tonyd2wild/340d87d",
+  "checkpoint": "nemochonk-nano-95b-a7b",
+  "recipe_repo": "https://github.com/tonyd2wild/Mistral5-NemoChonk-Nano-DGX-Spark",
+  "recipe_sha_at_bench": "340d87d",
+  "live_sha_match": true,
+  "protocol": {
+    "id": "hermes-research-app-35k-v1",
+    "metric": "decode_aggregate",
+    "max_tokens": 2048,
+    "ignore_eos": false,
+    "target_prompt_tokens": 35000
+  },
+  "lane": "hermes",
+  "host": "spark-2",
+  "port": 8015,
+  "nodes": 1,
+  "served_id": "nemochonk-nano",
+  "thinking": true,
+  "reasoning_effort": "low",
+  "reasoning_mode": "reasoning-on-low (always on; cannot disable)",
+  "source": "scripts/yume_arasaki_night23_nemochonk_full.py",
+  "headline": {
+    "decode_tok_s": 51.29,
+    "prompt_tokens": 34892,
+    "xml_in_content": false
+  },
+  "rows": [
+    {
+      "client": "hermes",
+      "protocol_id": "hermes-research-app-35k-v1",
+      "target_prompt_tokens": 35000,
+      "prompt_tokens": 34892,
+      "raw_token_estimate": 34646,
+      "calibration": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "guess_total": 34650,
+            "filler_target": 33364,
+            "overhead_tokens": 1286,
+            "raw_token_count": 34022
+          },
+          {
+            "attempt": 2,
+            "guess_total": 35289,
+            "filler_target": 34003,
+            "overhead_tokens": 1286,
+            "raw_token_count": 34646
+          }
+        ],
+        "method": "MistralTokenizer via container helper (no /tokenize endpoint)",
+        "raw_target": 34650
+      },
+      "warm_cache": true,
+      "warmup": {
+        "status": "ok",
+        "prompt_tokens": 34892,
+        "usage": {
+          "prompt_tokens": 34892,
+          "total_tokens": 34893,
+          "completion_tokens": 1,
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "wall_s": 11.084209790977184,
+        "completion_tokens": 1
+      },
+      "cache_metrics_cached_tokens": {
+        "before": 26819584.0,
+        "after_warmup": 26819584.0,
+        "after_stream": 26853376.0,
+        "after_companion": 26887168.0
+      },
+      "decode_tok_s": 51.290486577634965,
+      "decode_source": "non_stream_wall_companion",
+      "decode_tok_s_stream_all_delta": 53.74810431471096,
+      "decode_tok_s_companion_wall": 51.290486577634965,
+      "decode_disagreement_ratio": 0.04791566430854699,
+      "decode_tok_s_content_window": 223.07449840147532,
+      "all_delta_span_s": 7.2188592499587685,
+      "wall_tok_s": 48.536904228080246,
+      "wall_s": 7.993917333020363,
+      "ttft_s": 0.7746089170104824,
+      "ttft_content_s": 6.2545880830148235,
+      "prefill_tok_s": 45044.66606795829,
+      "completion_tokens": 388,
+      "finish_reason": "tool_calls",
+      "decode_span_s": 7.2188592499587685,
+      "burst_flag": false,
+      "truncated": false,
+      "reasoning_contamination": false,
+      "decode_is_tiny_sample": false,
+      "reasoning_chars": 1420,
+      "reasoning_tokens": 285,
+      "reasoning_delta_keys": [
+        "reasoning"
+      ],
+      "tool_calls_present": true,
+      "tool_names": [
+        "web_search",
+        "web_search",
+        "terminal"
+      ],
+      "tool_payloads": [
+        {
+          "id": "S3akyRXRz",
+          "name": "web_search",
+          "arguments_chars": 104,
+          "arguments_valid_json": true
+        },
+        {
+          "id": "CmxfoeLxj",
+          "name": "web_search",
+          "arguments_chars": 72,
+          "arguments_valid_json": true
+        },
+        {
+          "id": "5pjEFsES9",
+          "name": "terminal",
+          "arguments_chars": 68,
+          "arguments_valid_json": true
+        }
+      ],
+      "xml_in_content": false,
+      "content_chars": 153,
+      "preview": "I\u2019ll check the current FSRS guidance, then build and test a self-contained offline HTML app with card management, reviews, import/export, and statistics.",
+      "status": "ok",
+      "error": null,
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 1,
+        "host": "spark-2",
+        "mean_w": 40.059,
+        "joules": 334.7785,
+        "n_samples": 10,
+        "interval_s": 0.5,
+        "raw_samples_count": 10,
+        "samples_with_power": 10,
+        "joules_per_completion_tok": 0.862831,
+        "joules_per_prompt_tok": 0.00959471,
+        "decode_dominant_j_per_tok": 0.862831,
+        "prompt_heavy_j_per_tok": 0.00959471
+      },
+      "energy_joules": 334.7785,
+      "n_samples": 10,
+      "joules_per_completion_tok": 0.862831,
+      "joules_per_prompt_tok": 0.00959471,
+      "garble": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 153,
+        "script": {}
+      },
+      "wall_companion": {
+        "wall_s": 6.838111541990656,
+        "completion_tokens": 311,
+        "prompt_tokens": 34892,
+        "finish_reason": "tool_calls",
+        "tool_calls_present": true,
+        "tool_names": [
+          "web_search",
+          "web_search",
+          "terminal"
+        ],
+        "tool_payloads": [
+          {
+            "id": "M2PFULAwx",
+            "name": "web_search",
+            "arguments_chars": 117,
+            "arguments_valid_json": true
+          },
+          {
+            "id": "PEotlWhk2",
+            "name": "web_search",
+            "arguments_chars": 71,
+            "arguments_valid_json": true
+          },
+          {
+            "id": "3PoaLZDy3",
+            "name": "terminal",
+            "arguments_chars": 68,
+            "arguments_valid_json": true
+          }
+        ],
+        "ttft_assumed_stream_s": 0.7746089170104824,
+        "wall_minus_ttft_s": 6.063502624980174,
+        "wall_arithmetic_valid": true,
+        "decode_tok_s_wall_arithmetic": 51.290486577634965,
+        "wall_tok_s_whole": 45.48039295502105,
+        "disagreement_ratio": 0.04791566430854699,
+        "energy": {
+          "rail": "gpu_nvidia_smi",
+          "nodes": 1,
+          "host": "spark-2",
+          "mean_w": 35.316,
+          "joules": 280.4836,
+          "n_samples": 8,
+          "interval_s": 0.5,
+          "raw_samples_count": 8,
+          "samples_with_power": 8,
+          "joules_per_completion_tok": 0.901877,
+          "joules_per_prompt_tok": 0.00803862,
+          "decode_dominant_j_per_tok": 0.901877,
+          "prompt_heavy_j_per_tok": 0.00803862
+        },
+        "garble": {
+          "garble": false,
+          "kinds": [],
+          "kinds_named": [],
+          "chars": 153,
+          "script": {}
+        }
+      },
+      "prose_c1_decode_tok_s": 48.10475,
+      "tower_vs_prose_ratio": 1.0662249897907163,
+      "rule_21_6_flag": false,
+      "mixture_band_expected": [
+        0.8,
+        1.4
+      ]
+    }
+  ],
+  "energy": {
+    "rail": "gpu_nvidia_smi",
+    "nodes": 1,
+    "host": "spark-2",
+    "mean_w": 40.059,
+    "joules": 334.7785,
+    "n_samples": 10,
+    "interval_s": 0.5,
+    "raw_samples_count": 10,
+    "samples_with_power": 10,
+    "joules_per_completion_tok": 0.862831,
+    "joules_per_prompt_tok": 0.00959471,
+    "decode_dominant_j_per_tok": 0.862831,
+    "prompt_heavy_j_per_tok": 0.00959471
+  },
+  "garble": {
+    "streams": 1,
+    "garbled": 0,
+    "clean": 1,
+    "kinds": {},
+    "cells": {
+      "main": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 153,
+        "script": {}
+      },
+      "wall_companion": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 153,
+        "script": {}
+      }
+    }
+  },
+  "client": "hermes",
+  "burst_flag": false,
+  "note": "REASONING-ON-LOW: Mistral tokenizer path rejects thinking-off and chat_template_kwargs; all requests use reasoning_effort=low. Timing is all-delta (reasoning + content + tool/call args) from first generated delta; reasoning tokens/reasoning text are captured separately from visible content. Frozen hermes-research-app-35k-v1 shaped single-turn workload, max_tokens=2048, tools always on, T=0 top_p=1, prompt token-calibrated to 34K-36K with warm-cache warmup on the exact prompt before the timed turn. All-delta timing + same-shape non-streaming wall companion (Rule 21.5); Rule 21.6 ratio vs prose C1 recorded."
+}

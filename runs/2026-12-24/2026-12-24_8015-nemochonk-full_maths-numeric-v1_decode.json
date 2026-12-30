@@ -1,0 +1,280 @@
+{
+  "run_id": "2026-12-24_8015-nemochonk-full_maths-numeric-v1_decode",
+  "when": "2026-12-24T00:26:44Z",
+  "strain_id": "nemochonk-nano-95b-a7b/vllm-tp1/tonyd2wild/340d87d",
+  "checkpoint": "nemochonk-nano-95b-a7b",
+  "recipe_repo": "https://github.com/tonyd2wild/Mistral5-NemoChonk-Nano-DGX-Spark",
+  "recipe_sha_at_bench": "340d87d",
+  "live_sha_match": true,
+  "protocol": {
+    "id": "maths-numeric-v1",
+    "metric": "decode_aggregate",
+    "max_tokens": 32,
+    "ignore_eos": false
+  },
+  "lane": "maths",
+  "host": "spark-2",
+  "port": 8015,
+  "nodes": 1,
+  "served_id": "nemochonk-nano",
+  "thinking": true,
+  "reasoning_effort": "low",
+  "reasoning_mode": "reasoning-on-low (always on; cannot disable)",
+  "source": "scripts/yume_arasaki_night1_nemochonk_full.py",
+  "headline": {
+    "C1_peak_decode": 71.96,
+    "exact_match": 1,
+    "truth": "1267",
+    "maths_content": "1267"
+  },
+  "rows": [
+    {
+      "n": 1,
+      "decode": [
+        70.3158,
+        71.9563
+      ],
+      "wall": [
+        38.851,
+        38.9819
+      ],
+      "wall_tok_s": [
+        38.851,
+        38.9819
+      ],
+      "peak": 71.9563,
+      "n_ok": [
+        1,
+        1
+      ],
+      "total_completion_tokens": [
+        31,
+        31
+      ],
+      "completion_tokens": [
+        31,
+        31
+      ],
+      "usage_prompt_tokens": [
+        49,
+        49
+      ],
+      "prompt_tokens": 49,
+      "usage": [
+        [
+          {
+            "prompt_tokens": 49,
+            "total_tokens": 80,
+            "completion_tokens": 31,
+            "completion_tokens_details": {
+              "reasoning_tokens": 26
+            }
+          }
+        ],
+        [
+          {
+            "prompt_tokens": 49,
+            "total_tokens": 80,
+            "completion_tokens": 31,
+            "completion_tokens_details": {
+              "reasoning_tokens": 26
+            }
+          }
+        ]
+      ],
+      "ttft_s": [
+        0.3567,
+        0.364
+      ],
+      "decode_aggregate_content_window": [
+        779.0878,
+        760.6864
+      ],
+      "content_empty": [
+        false,
+        false
+      ],
+      "visible_content_present": [
+        true,
+        true
+      ],
+      "empty_content_streams": [
+        0,
+        0
+      ],
+      "truncated": [
+        false,
+        false
+      ],
+      "reasoning_contamination": [
+        false,
+        false
+      ],
+      "reasoning_chars": [
+        66,
+        66
+      ],
+      "reasoning_tokens": [
+        26,
+        26
+      ],
+      "finish_reasons": [
+        [
+          "stop"
+        ],
+        [
+          "stop"
+        ]
+      ],
+      "content_chars": [
+        [
+          4
+        ],
+        [
+          4
+        ]
+      ],
+      "content_previews": [
+        [
+          "1267"
+        ],
+        [
+          "1267"
+        ]
+      ],
+      "decode_is_tiny_sample": true,
+      "burst_flag": false,
+      "burst_flags": [
+        false,
+        false
+      ],
+      "repeat_spread": 1.0233304605792723,
+      "repeat_divergence_flag": false,
+      "energy": [
+        {
+          "rail": "gpu_nvidia_smi",
+          "nodes": 1,
+          "host": "spark-2",
+          "mean_w": 25.74,
+          "joules": 32.094,
+          "n_samples": 3,
+          "interval_s": 0.5,
+          "raw_samples_count": 3,
+          "samples_with_power": 3,
+          "joules_per_completion_tok": 1.03529,
+          "joules_per_prompt_tok": 0.65497959,
+          "decode_dominant_j_per_tok": 1.03529,
+          "prompt_heavy_j_per_tok": 0.65497959
+        },
+        {
+          "rail": "gpu_nvidia_smi",
+          "nodes": 1,
+          "host": "spark-2",
+          "mean_w": 25.387,
+          "joules": 32.147,
+          "n_samples": 3,
+          "interval_s": 0.5,
+          "raw_samples_count": 3,
+          "samples_with_power": 3,
+          "joules_per_completion_tok": 1.037,
+          "joules_per_prompt_tok": 0.65606122,
+          "decode_dominant_j_per_tok": 1.037,
+          "prompt_heavy_j_per_tok": 0.65606122
+        }
+      ],
+      "energy_joules": 32.147,
+      "n_samples": 3,
+      "joules_per_completion_tok": 1.037,
+      "joules_per_prompt_tok": 0.65606122,
+      "garble": {
+        "streams": 2,
+        "garbled": 0,
+        "clean": 2,
+        "kinds": {},
+        "cells": {}
+      }
+    }
+  ],
+  "energy": {
+    "rail": "gpu_nvidia_smi",
+    "nodes": 1,
+    "host": "spark-2",
+    "mean_w": 25.387,
+    "joules": 32.147,
+    "n_samples": 3,
+    "interval_s": 0.5,
+    "raw_samples_count": 3,
+    "samples_with_power": 3,
+    "joules_per_completion_tok": 1.037,
+    "joules_per_prompt_tok": 0.65606122,
+    "decode_dominant_j_per_tok": 1.037,
+    "prompt_heavy_j_per_tok": 0.65606122
+  },
+  "n_samples": 3,
+  "note": "REASONING-ON-LOW: Mistral tokenizer path rejects thinking-off and chat_template_kwargs; all requests use reasoning_effort=low. Timing is all-delta (reasoning + content + tool/call args) from first generated delta; reasoning tokens/reasoning text are captured separately from visible content. Frozen maths-numeric-v1 C1 with 2 independent repeats; structured also C2/C4. T=0, top_p=1, unique salt; decode_aggregate is all-delta. Single-Spark GPU rail nvidia-smi on spark-2 (nodes=1), timestamped raw samples per repeat.",
+  "garble": {
+    "streams": 2,
+    "garbled": 0,
+    "clean": 2,
+    "kinds": {},
+    "cells": {
+      "c1_r1": {
+        "streams": 1,
+        "garbled": 0,
+        "clean": 1,
+        "kinds": {},
+        "samples": []
+      },
+      "c1_r2": {
+        "streams": 1,
+        "garbled": 0,
+        "clean": 1,
+        "kinds": {},
+        "samples": []
+      }
+    }
+  },
+  "burst_flag": false,
+  "repeat_divergence": [],
+  "truth": "1267",
+  "exact_match": 1,
+  "exact_match_repeats": [
+    1,
+    1
+  ],
+  "maths_runs": [
+    {
+      "content": "1267",
+      "maths_content": "1267",
+      "exact_match": 1,
+      "match": 1,
+      "completion_tokens": 31,
+      "reasoning_tokens": 26,
+      "reasoning_chars": 66,
+      "finish_reason": "stop",
+      "decode_tok_s": 70.3157716845484,
+      "decode_is_tiny_sample": true,
+      "burst_flag": false
+    },
+    {
+      "content": "1267",
+      "maths_content": "1267",
+      "exact_match": 1,
+      "match": 1,
+      "completion_tokens": 31,
+      "reasoning_tokens": 26,
+      "reasoning_chars": 66,
+      "finish_reason": "stop",
+      "decode_tok_s": 71.9563062762592,
+      "decode_is_tiny_sample": true,
+      "burst_flag": false
+    }
+  ],
+  "maths_content": "1267",
+  "maths_contents": [
+    "1267",
+    "1267"
+  ],
+  "decode_is_tiny_sample": true,
+  "tiny_sample_note": "maths-numeric-v1 is a tiny quality check, not a speed lane; reasoning consumes part of max_tokens=32"
+}

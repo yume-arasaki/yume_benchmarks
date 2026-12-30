@@ -1,0 +1,1476 @@
+{
+  "run_id": "2026-12-25_8015-nemochonk-reasoning-recovery-v1_ctx-decode-recovery",
+  "when": "2026-12-24T22:00:42Z",
+  "strain_id": "nemochonk-nano-95b-a7b/vllm-tp1/tonyd2wild/340d87d",
+  "checkpoint": "nemochonk-nano-95b-a7b",
+  "recipe_repo": "https://github.com/tonyd2wild/Mistral5-NemoChonk-Nano-DGX-Spark",
+  "recipe_sha_at_bench": "340d87d",
+  "live_sha_match": true,
+  "protocol": {
+    "id": "ctx-decode-reasoning-recovery-v1",
+    "metric": "visible_decode_tok_s",
+    "original_protocol_id": "ctx-decode-256-v1",
+    "recovery_version": "reasoning-recovery-v1",
+    "budget_policy": {
+      "initial_max_tokens": 4096,
+      "retry_max_tokens": 8192,
+      "max_retries": 1
+    },
+    "eos_policy": "natural EOS; ignore_eos=false, min_tokens absent"
+  },
+  "lane": "ctx-decode",
+  "host": "spark-2",
+  "port": 8015,
+  "nodes": 1,
+  "served_id": "nemochonk-nano",
+  "thinking": true,
+  "reasoning_effort": "low",
+  "reasoning_mode": "reasoning-on-low",
+  "source": "scripts/nemochonk_reasoning_recovery.py",
+  "recovery_prefix": "2026-12-25_8015-nemochonk-reasoning-recovery-v1_",
+  "headline": {
+    "@8k": 0.0,
+    "@32k": 0.0,
+    "@128k": 0.0,
+    "@256k": 0.0,
+    "@512k": 0.0,
+    "@900k": 0.0,
+    "@1m": 0.0,
+    "all_delta": {
+      "@8k": 57.49,
+      "@32k": 53.22,
+      "@128k": 62.77,
+      "@256k": 59.31,
+      "@512k": 50.92,
+      "@900k": 48.35,
+      "@1m": 54.97
+    }
+  },
+  "rows": [
+    {
+      "workload": "ctx-decode",
+      "depth_label": "@8k",
+      "depth_target": 8192,
+      "concurrency": 1,
+      "repeat": 1,
+      "original": {
+        "protocol_id": "ctx-decode-256-v1",
+        "source_isolate_sha256": "5e96c0a875a67ed398262e056d9f84821d299e38674fe396bf8059183ef48868",
+        "source_isolate": "2026-12-24_8015-nemochonk-full_ctx-decode-256.json",
+        "depth_target": 8192,
+        "concurrency": 1,
+        "repeat": 1,
+        "row_index": 0,
+        "original_max_tokens": 256,
+        "original_eos": "frozen max_tokens=256 ignore_eos=true min_tokens=256",
+        "original_empty_response": true
+      },
+      "prompt": {
+        "fresh_salt": "42a2286a",
+        "raw_token_estimate": 8190,
+        "calibration_attempts": [
+          {
+            "attempt": 1,
+            "guess_total": 8172,
+            "filler_target": 8141,
+            "overhead_tokens": 31,
+            "raw_token_count": 7998
+          },
+          {
+            "attempt": 2,
+            "guess_total": 8349,
+            "filler_target": 8318,
+            "overhead_tokens": 31,
+            "raw_token_count": 8190
+          }
+        ],
+        "prompt_sha256": "abc0a97278ac4052bc7a0412c0c7da1ddcd2c00377ef03cf19e96b58ec49f215",
+        "prompt_chars": 14908,
+        "method": "reconstructed equivalent: same template/filler family/target with a fresh salt; original full prompt text was not stored in the historical raw evidence",
+        "original_prompt_sha256": "d7eb18c8f83d3441c1b13d61dbf9953ab784e9a337500c0eb13d447da01ccfe3",
+        "original_raw_token_estimate": 8160
+      },
+      "prompt_tokens": 8205,
+      "max_tokens": 8192,
+      "remaining_context_tokens": 1040371,
+      "remaining_after_max_tokens": 1032179,
+      "status": "ok",
+      "error": null,
+      "model_echo": "nemochonk-nano",
+      "request": {
+        "max_tokens": 8192,
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "reasoning_effort": "low",
+        "stream": true,
+        "ignore_eos": false,
+        "min_tokens": null,
+        "eos_policy": "natural EOS; no min_tokens, no ignore_eos"
+      },
+      "completion_tokens": 8192,
+      "reasoning_tokens": 8191,
+      "visible_content_tokens": 0,
+      "visible_tokens_server_estimate": 1,
+      "reasoning_fraction": 0.9998779296875,
+      "visible_fraction": 0.0,
+      "reasoning_delta_count": 3533,
+      "reasoning_chars": 28491,
+      "reasoning_delta_keys": [
+        "reasoning"
+      ],
+      "content_delta_count": 0,
+      "time_to_first_generated_delta_s": 0.7428707499639131,
+      "time_to_first_visible_content_s": null,
+      "time_before_visible_s": null,
+      "reasoning_lead_s": null,
+      "last_generated_delta_s": 143.23152400000254,
+      "last_visible_content_s": null,
+      "all_delta_window_s": 142.49393829202745,
+      "all_delta_decode_tok_s": 57.490164832214084,
+      "visible_window_s": 0.0,
+      "visible_window_basis": "first_visible_to_last_visible",
+      "visible_decode_tok_s": 0.0,
+      "visible_decode_to_end_tok_s": 0.0,
+      "visible_decode_span_tok_s": null,
+      "visible_tokens_per_wall_s": 0.0,
+      "wall_s": 143.23680904199136,
+      "wall_tok_s_total_completion": 57.19200291315084,
+      "prefill_tok_s": 11044.989993748683,
+      "finish_reason": "length",
+      "truncated": true,
+      "empty_content": true,
+      "visible_content_length_chars": 0,
+      "burst_span_s": 142.48865325003862,
+      "burst_threshold_s": 40.96,
+      "burst_flag": false,
+      "xml_in_content": false,
+      "reasoning_contamination": false,
+      "correctness": {
+        "kind": "ctx",
+        "visible_tokens": 0,
+        "adequate_threshold_tokens": 32,
+        "visible_adequate": false,
+        "completion_ok": false,
+        "basis": "open-ended visible content >= 32 independently tokenized tokens"
+      },
+      "garble": {
+        "garble": true,
+        "kinds": [
+          {
+            "kind": "empty_content",
+            "detail": "finish=length",
+            "sample": ""
+          }
+        ],
+        "kinds_named": [
+          "empty_content"
+        ],
+        "chars": 0,
+        "script": {}
+      },
+      "attempt": 2,
+      "attempts": [
+        {
+          "attempt": 1,
+          "max_tokens": 4096,
+          "completion_tokens": 4096,
+          "reasoning_tokens": 4095,
+          "visible_content_tokens": 0,
+          "visible_decode_tok_s": 0.0,
+          "all_delta_decode_tok_s": 56.477271032724275,
+          "finish_reason": "length",
+          "empty_content": true,
+          "truncated": true,
+          "needs_retry": true,
+          "retry_reason": "exhausted_4096_visible_tokens_below_32",
+          "energy": {
+            "joules": 2872.5155,
+            "n_samples": 82,
+            "mean_w": 37.587
+          }
+        },
+        {
+          "attempt": 2,
+          "max_tokens": 8192,
+          "completion_tokens": 8192,
+          "reasoning_tokens": 8191,
+          "visible_content_tokens": 0,
+          "visible_decode_tok_s": 0.0,
+          "all_delta_decode_tok_s": 57.490164832214084,
+          "finish_reason": "length",
+          "empty_content": true,
+          "truncated": true,
+          "needs_retry": false,
+          "retry_reason": null,
+          "energy": {
+            "joules": 5348.342,
+            "n_samples": 152,
+            "mean_w": 37.158
+          }
+        }
+      ],
+      "retry_used": true,
+      "initial_max_tokens": 4096,
+      "final_max_tokens": 8192,
+      "needs_retry": false,
+      "retry_reason": null,
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 1,
+        "host": "spark-2",
+        "mean_w": 37.158,
+        "joules": 5348.342,
+        "n_samples": 152,
+        "interval_s": 0.5,
+        "raw_samples_count": 152,
+        "samples_with_power": 152,
+        "total_measured_gpu_rail_joules": 5348.342,
+        "joules_per_completion_tok": 0.652874,
+        "joules_per_visible_tok_whole_request": null,
+        "joules_per_visible_tok_label": "whole-request GPU-rail energy including reasoning and prompt processing; not wall power",
+        "energy_scope_note": "nvidia-smi GPU rail on spark-2 only; trapezoid over timestamped samples; not wall power"
+      },
+      "visible_content_preview": ""
+    },
+    {
+      "workload": "ctx-decode",
+      "depth_label": "@32k",
+      "depth_target": 32768,
+      "concurrency": 1,
+      "repeat": 1,
+      "original": {
+        "protocol_id": "ctx-decode-256-v1",
+        "source_isolate_sha256": "5e96c0a875a67ed398262e056d9f84821d299e38674fe396bf8059183ef48868",
+        "source_isolate": "2026-12-24_8015-nemochonk-full_ctx-decode-256.json",
+        "depth_target": 32768,
+        "concurrency": 1,
+        "repeat": 1,
+        "row_index": 1,
+        "original_max_tokens": 256,
+        "original_eos": "frozen max_tokens=256 ignore_eos=true min_tokens=256",
+        "original_empty_response": true
+      },
+      "prompt": {
+        "fresh_salt": "b2009025",
+        "raw_token_estimate": 32735,
+        "calibration_attempts": [
+          {
+            "attempt": 1,
+            "guess_total": 32748,
+            "filler_target": 32718,
+            "overhead_tokens": 30,
+            "raw_token_count": 32183
+          },
+          {
+            "attempt": 2,
+            "guess_total": 33322,
+            "filler_target": 33292,
+            "overhead_tokens": 30,
+            "raw_token_count": 32735
+          }
+        ],
+        "prompt_sha256": "86126c3fe669f67d2d760193260e1cc8a396dcb645fbc1b9639a236a163eb53f",
+        "prompt_chars": 61975,
+        "method": "reconstructed equivalent: same template/filler family/target with a fresh salt; original full prompt text was not stored in the historical raw evidence",
+        "original_prompt_sha256": "df8d919090ae11eeab328aef19a73b18afe677086fdb4cfae06ac082d252769e",
+        "original_raw_token_estimate": 32741
+      },
+      "prompt_tokens": 32750,
+      "max_tokens": 8192,
+      "remaining_context_tokens": 1015826,
+      "remaining_after_max_tokens": 1007634,
+      "status": "ok",
+      "error": null,
+      "model_echo": "nemochonk-nano",
+      "request": {
+        "max_tokens": 8192,
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "reasoning_effort": "low",
+        "stream": true,
+        "ignore_eos": false,
+        "min_tokens": null,
+        "eos_policy": "natural EOS; no min_tokens, no ignore_eos"
+      },
+      "completion_tokens": 8192,
+      "reasoning_tokens": 8191,
+      "visible_content_tokens": 0,
+      "visible_tokens_server_estimate": 1,
+      "reasoning_fraction": 0.9998779296875,
+      "visible_fraction": 0.0,
+      "reasoning_delta_count": 3779,
+      "reasoning_chars": 29052,
+      "reasoning_delta_keys": [
+        "reasoning"
+      ],
+      "content_delta_count": 0,
+      "time_to_first_generated_delta_s": 0.6464216249878518,
+      "time_to_first_visible_content_s": null,
+      "time_before_visible_s": null,
+      "reasoning_lead_s": null,
+      "last_generated_delta_s": 154.57621862500673,
+      "last_visible_content_s": null,
+      "all_delta_window_s": 153.9349369170377,
+      "all_delta_decode_tok_s": 53.21728883687417,
+      "visible_window_s": 0.0,
+      "visible_window_basis": "first_visible_to_last_visible",
+      "visible_decode_tok_s": 0.0,
+      "visible_decode_to_end_tok_s": 0.0,
+      "visible_decode_span_tok_s": null,
+      "visible_tokens_per_wall_s": 0.0,
+      "wall_s": 154.58135854202555,
+      "wall_tok_s_total_completion": 52.994747085062436,
+      "prefill_tok_s": 50663.52784935911,
+      "finish_reason": "length",
+      "truncated": true,
+      "empty_content": true,
+      "visible_content_length_chars": 0,
+      "burst_span_s": 153.92979700001888,
+      "burst_threshold_s": 40.96,
+      "burst_flag": false,
+      "xml_in_content": false,
+      "reasoning_contamination": false,
+      "correctness": {
+        "kind": "ctx",
+        "visible_tokens": 0,
+        "adequate_threshold_tokens": 32,
+        "visible_adequate": false,
+        "completion_ok": false,
+        "basis": "open-ended visible content >= 32 independently tokenized tokens"
+      },
+      "garble": {
+        "garble": true,
+        "kinds": [
+          {
+            "kind": "empty_content",
+            "detail": "finish=length",
+            "sample": ""
+          }
+        ],
+        "kinds_named": [
+          "empty_content"
+        ],
+        "chars": 0,
+        "script": {}
+      },
+      "attempt": 2,
+      "attempts": [
+        {
+          "attempt": 1,
+          "max_tokens": 4096,
+          "completion_tokens": 4096,
+          "reasoning_tokens": 4095,
+          "visible_content_tokens": 0,
+          "visible_decode_tok_s": 0.0,
+          "all_delta_decode_tok_s": 76.45643161577094,
+          "finish_reason": "length",
+          "empty_content": true,
+          "truncated": true,
+          "needs_retry": true,
+          "retry_reason": "exhausted_4096_visible_tokens_below_32",
+          "energy": {
+            "joules": 2767.5049,
+            "n_samples": 69,
+            "mean_w": 41.978
+          }
+        },
+        {
+          "attempt": 2,
+          "max_tokens": 8192,
+          "completion_tokens": 8192,
+          "reasoning_tokens": 8191,
+          "visible_content_tokens": 0,
+          "visible_decode_tok_s": 0.0,
+          "all_delta_decode_tok_s": 53.21728883687417,
+          "finish_reason": "length",
+          "empty_content": true,
+          "truncated": true,
+          "needs_retry": false,
+          "retry_reason": null,
+          "energy": {
+            "joules": 5799.4907,
+            "n_samples": 165,
+            "mean_w": 37.336
+          }
+        }
+      ],
+      "retry_used": true,
+      "initial_max_tokens": 4096,
+      "final_max_tokens": 8192,
+      "needs_retry": false,
+      "retry_reason": null,
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 1,
+        "host": "spark-2",
+        "mean_w": 37.336,
+        "joules": 5799.4907,
+        "n_samples": 165,
+        "interval_s": 0.5,
+        "raw_samples_count": 165,
+        "samples_with_power": 165,
+        "total_measured_gpu_rail_joules": 5799.4907,
+        "joules_per_completion_tok": 0.707946,
+        "joules_per_visible_tok_whole_request": null,
+        "joules_per_visible_tok_label": "whole-request GPU-rail energy including reasoning and prompt processing; not wall power",
+        "energy_scope_note": "nvidia-smi GPU rail on spark-2 only; trapezoid over timestamped samples; not wall power"
+      },
+      "visible_content_preview": ""
+    },
+    {
+      "workload": "ctx-decode",
+      "depth_label": "@128k",
+      "depth_target": 131072,
+      "concurrency": 1,
+      "repeat": 1,
+      "original": {
+        "protocol_id": "ctx-decode-256-v1",
+        "source_isolate_sha256": "5e96c0a875a67ed398262e056d9f84821d299e38674fe396bf8059183ef48868",
+        "source_isolate": "2026-12-24_8015-nemochonk-full_ctx-decode-256.json",
+        "depth_target": 131072,
+        "concurrency": 1,
+        "repeat": 1,
+        "row_index": 2,
+        "original_max_tokens": 256,
+        "original_eos": "frozen max_tokens=256 ignore_eos=true min_tokens=256",
+        "original_empty_response": true
+      },
+      "prompt": {
+        "fresh_salt": "7a7b027b",
+        "raw_token_estimate": 131057,
+        "calibration_attempts": [
+          {
+            "attempt": 1,
+            "guess_total": 131052,
+            "filler_target": 131020,
+            "overhead_tokens": 32,
+            "raw_token_count": 128411
+          },
+          {
+            "attempt": 2,
+            "guess_total": 133747,
+            "filler_target": 133715,
+            "overhead_tokens": 32,
+            "raw_token_count": 131057
+          }
+        ],
+        "prompt_sha256": "011bcf6cac46445b78481da24ebad6160f33582ad88705e0b4ce59da14ee0363",
+        "prompt_chars": 232756,
+        "method": "reconstructed equivalent: same template/filler family/target with a fresh salt; original full prompt text was not stored in the historical raw evidence",
+        "original_prompt_sha256": "603f02c2a6f8bfc886671443d06d5bfab7769a78953ab49183d91235c5308ed9",
+        "original_raw_token_estimate": 131037
+      },
+      "prompt_tokens": 131072,
+      "max_tokens": 8192,
+      "remaining_context_tokens": 917504,
+      "remaining_after_max_tokens": 909312,
+      "status": "ok",
+      "error": null,
+      "model_echo": "nemochonk-nano",
+      "request": {
+        "max_tokens": 8192,
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "reasoning_effort": "low",
+        "stream": true,
+        "ignore_eos": false,
+        "min_tokens": null,
+        "eos_policy": "natural EOS; no min_tokens, no ignore_eos"
+      },
+      "completion_tokens": 8192,
+      "reasoning_tokens": 8191,
+      "visible_content_tokens": 0,
+      "visible_tokens_server_estimate": 1,
+      "reasoning_fraction": 0.9998779296875,
+      "visible_fraction": 0.0,
+      "reasoning_delta_count": 3218,
+      "reasoning_chars": 17685,
+      "reasoning_delta_keys": [
+        "reasoning"
+      ],
+      "content_delta_count": 0,
+      "time_to_first_generated_delta_s": 0.5702519160113297,
+      "time_to_first_visible_content_s": null,
+      "time_before_visible_s": null,
+      "reasoning_lead_s": null,
+      "last_generated_delta_s": 131.07338166597765,
+      "last_visible_content_s": null,
+      "all_delta_window_s": 130.50882200000342,
+      "all_delta_decode_tok_s": 62.76970303202787,
+      "visible_window_s": 0.0,
+      "visible_window_basis": "first_visible_to_last_visible",
+      "visible_decode_tok_s": 0.0,
+      "visible_decode_to_end_tok_s": 0.0,
+      "visible_decode_span_tok_s": null,
+      "visible_tokens_per_wall_s": 0.0,
+      "wall_s": 131.07907391601475,
+      "wall_tok_s_total_completion": 62.49662707602584,
+      "prefill_tok_s": 229849.29347856127,
+      "finish_reason": "length",
+      "truncated": true,
+      "empty_content": true,
+      "visible_content_length_chars": 0,
+      "burst_span_s": 130.50312974996632,
+      "burst_threshold_s": 40.96,
+      "burst_flag": false,
+      "xml_in_content": false,
+      "reasoning_contamination": false,
+      "correctness": {
+        "kind": "ctx",
+        "visible_tokens": 0,
+        "adequate_threshold_tokens": 32,
+        "visible_adequate": false,
+        "completion_ok": false,
+        "basis": "open-ended visible content >= 32 independently tokenized tokens"
+      },
+      "garble": {
+        "garble": true,
+        "kinds": [
+          {
+            "kind": "empty_content",
+            "detail": "finish=length",
+            "sample": ""
+          }
+        ],
+        "kinds_named": [
+          "empty_content"
+        ],
+        "chars": 0,
+        "script": {}
+      },
+      "attempt": 2,
+      "attempts": [
+        {
+          "attempt": 1,
+          "max_tokens": 4096,
+          "completion_tokens": 4096,
+          "reasoning_tokens": 4095,
+          "visible_content_tokens": 0,
+          "visible_decode_tok_s": 0.0,
+          "all_delta_decode_tok_s": 50.79035698926414,
+          "finish_reason": "length",
+          "empty_content": true,
+          "truncated": true,
+          "needs_retry": true,
+          "retry_reason": "exhausted_4096_visible_tokens_below_32",
+          "energy": {
+            "joules": 6483.0505,
+            "n_samples": 131,
+            "mean_w": 49.689
+          }
+        },
+        {
+          "attempt": 2,
+          "max_tokens": 8192,
+          "completion_tokens": 8192,
+          "reasoning_tokens": 8191,
+          "visible_content_tokens": 0,
+          "visible_decode_tok_s": 0.0,
+          "all_delta_decode_tok_s": 62.76970303202787,
+          "finish_reason": "length",
+          "empty_content": true,
+          "truncated": true,
+          "needs_retry": false,
+          "retry_reason": null,
+          "energy": {
+            "joules": 4969.0853,
+            "n_samples": 140,
+            "mean_w": 37.685
+          }
+        }
+      ],
+      "retry_used": true,
+      "initial_max_tokens": 4096,
+      "final_max_tokens": 8192,
+      "needs_retry": false,
+      "retry_reason": null,
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 1,
+        "host": "spark-2",
+        "mean_w": 37.685,
+        "joules": 4969.0853,
+        "n_samples": 140,
+        "interval_s": 0.5,
+        "raw_samples_count": 140,
+        "samples_with_power": 140,
+        "total_measured_gpu_rail_joules": 4969.0853,
+        "joules_per_completion_tok": 0.606578,
+        "joules_per_visible_tok_whole_request": null,
+        "joules_per_visible_tok_label": "whole-request GPU-rail energy including reasoning and prompt processing; not wall power",
+        "energy_scope_note": "nvidia-smi GPU rail on spark-2 only; trapezoid over timestamped samples; not wall power"
+      },
+      "visible_content_preview": ""
+    },
+    {
+      "workload": "ctx-decode",
+      "depth_label": "@256k",
+      "depth_target": 262144,
+      "concurrency": 1,
+      "repeat": 1,
+      "original": {
+        "protocol_id": "ctx-decode-256-v1",
+        "source_isolate_sha256": "5e96c0a875a67ed398262e056d9f84821d299e38674fe396bf8059183ef48868",
+        "source_isolate": "2026-12-24_8015-nemochonk-full_ctx-decode-256.json",
+        "depth_target": 262144,
+        "concurrency": 1,
+        "repeat": 1,
+        "row_index": 3,
+        "original_max_tokens": 256,
+        "original_eos": "frozen max_tokens=256 ignore_eos=true min_tokens=256",
+        "original_empty_response": true
+      },
+      "prompt": {
+        "fresh_salt": "c020131d",
+        "raw_token_estimate": 262091,
+        "calibration_attempts": [
+          {
+            "attempt": 1,
+            "guess_total": 262124,
+            "filler_target": 262094,
+            "overhead_tokens": 30,
+            "raw_token_count": 257675
+          },
+          {
+            "attempt": 2,
+            "guess_total": 266649,
+            "filler_target": 266619,
+            "overhead_tokens": 30,
+            "raw_token_count": 262091
+          }
+        ],
+        "prompt_sha256": "a3281f169486b14f0d354bad0e8fc13aed909e37b42c3e0e7df45b9771575c85",
+        "prompt_chars": 495757,
+        "method": "reconstructed equivalent: same template/filler family/target with a fresh salt; original full prompt text was not stored in the historical raw evidence",
+        "original_prompt_sha256": "e73f97b37ce998ac1890925f581c4d7c5da71fd37ad9a54c4ade7a5889a500b5",
+        "original_raw_token_estimate": 262110
+      },
+      "prompt_tokens": 262106,
+      "max_tokens": 8192,
+      "remaining_context_tokens": 786470,
+      "remaining_after_max_tokens": 778278,
+      "status": "ok",
+      "error": null,
+      "model_echo": "nemochonk-nano",
+      "request": {
+        "max_tokens": 8192,
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "reasoning_effort": "low",
+        "stream": true,
+        "ignore_eos": false,
+        "min_tokens": null,
+        "eos_policy": "natural EOS; no min_tokens, no ignore_eos"
+      },
+      "completion_tokens": 8192,
+      "reasoning_tokens": 8191,
+      "visible_content_tokens": 0,
+      "visible_tokens_server_estimate": 1,
+      "reasoning_fraction": 0.9998779296875,
+      "visible_fraction": 0.0,
+      "reasoning_delta_count": 3190,
+      "reasoning_chars": 24366,
+      "reasoning_delta_keys": [
+        "reasoning"
+      ],
+      "content_delta_count": 0,
+      "time_to_first_generated_delta_s": 0.637176833988633,
+      "time_to_first_visible_content_s": null,
+      "time_before_visible_s": null,
+      "reasoning_lead_s": null,
+      "last_generated_delta_s": 138.74391274998197,
+      "last_visible_content_s": null,
+      "all_delta_window_s": 138.1147345000063,
+      "all_delta_decode_tok_s": 59.31300544910091,
+      "visible_window_s": 0.0,
+      "visible_window_basis": "first_visible_to_last_visible",
+      "visible_decode_tok_s": 0.0,
+      "visible_decode_to_end_tok_s": 0.0,
+      "visible_decode_span_tok_s": null,
+      "visible_tokens_per_wall_s": 0.0,
+      "wall_s": 138.75191133399494,
+      "wall_tok_s_total_completion": 59.04062813434497,
+      "prefill_tok_s": 411355.1937525021,
+      "finish_reason": "length",
+      "truncated": true,
+      "empty_content": true,
+      "visible_content_length_chars": 0,
+      "burst_span_s": 138.10673591599334,
+      "burst_threshold_s": 40.96,
+      "burst_flag": false,
+      "xml_in_content": false,
+      "reasoning_contamination": false,
+      "correctness": {
+        "kind": "ctx",
+        "visible_tokens": 0,
+        "adequate_threshold_tokens": 32,
+        "visible_adequate": false,
+        "completion_ok": false,
+        "basis": "open-ended visible content >= 32 independently tokenized tokens"
+      },
+      "garble": {
+        "garble": true,
+        "kinds": [
+          {
+            "kind": "empty_content",
+            "detail": "finish=length",
+            "sample": ""
+          }
+        ],
+        "kinds_named": [
+          "empty_content"
+        ],
+        "chars": 0,
+        "script": {}
+      },
+      "attempt": 2,
+      "attempts": [
+        {
+          "attempt": 1,
+          "max_tokens": 4096,
+          "completion_tokens": 4096,
+          "reasoning_tokens": 4095,
+          "visible_content_tokens": 0,
+          "visible_decode_tok_s": 0.0,
+          "all_delta_decode_tok_s": 54.661425062211954,
+          "finish_reason": "length",
+          "empty_content": true,
+          "truncated": true,
+          "needs_retry": true,
+          "retry_reason": "exhausted_4096_visible_tokens_below_32",
+          "energy": {
+            "joules": 10881.1734,
+            "n_samples": 182,
+            "mean_w": 57.962
+          }
+        },
+        {
+          "attempt": 2,
+          "max_tokens": 8192,
+          "completion_tokens": 8192,
+          "reasoning_tokens": 8191,
+          "visible_content_tokens": 0,
+          "visible_decode_tok_s": 0.0,
+          "all_delta_decode_tok_s": 59.31300544910091,
+          "finish_reason": "length",
+          "empty_content": true,
+          "truncated": true,
+          "needs_retry": false,
+          "retry_reason": null,
+          "energy": {
+            "joules": 5360.1259,
+            "n_samples": 148,
+            "mean_w": 38.41
+          }
+        }
+      ],
+      "retry_used": true,
+      "initial_max_tokens": 4096,
+      "final_max_tokens": 8192,
+      "needs_retry": false,
+      "retry_reason": null,
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 1,
+        "host": "spark-2",
+        "mean_w": 38.41,
+        "joules": 5360.1259,
+        "n_samples": 148,
+        "interval_s": 0.5,
+        "raw_samples_count": 148,
+        "samples_with_power": 148,
+        "total_measured_gpu_rail_joules": 5360.1259,
+        "joules_per_completion_tok": 0.654312,
+        "joules_per_visible_tok_whole_request": null,
+        "joules_per_visible_tok_label": "whole-request GPU-rail energy including reasoning and prompt processing; not wall power",
+        "energy_scope_note": "nvidia-smi GPU rail on spark-2 only; trapezoid over timestamped samples; not wall power"
+      },
+      "visible_content_preview": ""
+    },
+    {
+      "workload": "ctx-decode",
+      "depth_label": "@512k",
+      "depth_target": 524288,
+      "concurrency": 1,
+      "repeat": 1,
+      "original": {
+        "protocol_id": "ctx-decode-256-v1",
+        "source_isolate_sha256": "5e96c0a875a67ed398262e056d9f84821d299e38674fe396bf8059183ef48868",
+        "source_isolate": "2026-12-24_8015-nemochonk-full_ctx-decode-256.json",
+        "depth_target": 524288,
+        "concurrency": 1,
+        "repeat": 1,
+        "row_index": 4,
+        "original_max_tokens": 256,
+        "original_eos": "frozen max_tokens=256 ignore_eos=true min_tokens=256",
+        "original_empty_response": true
+      },
+      "prompt": {
+        "fresh_salt": "b510f52e",
+        "raw_token_estimate": 524268,
+        "calibration_attempts": [
+          {
+            "attempt": 1,
+            "guess_total": 524268,
+            "filler_target": 524237,
+            "overhead_tokens": 31,
+            "raw_token_count": 514586
+          },
+          {
+            "attempt": 2,
+            "guess_total": 534132,
+            "filler_target": 534101,
+            "overhead_tokens": 31,
+            "raw_token_count": 524268
+          }
+        ],
+        "prompt_sha256": "64419d87382b82af79de1c425f7dbef344de40f0d0bda73f69a79bf62d7516c8",
+        "prompt_chars": 970516,
+        "method": "reconstructed equivalent: same template/filler family/target with a fresh salt; original full prompt text was not stored in the historical raw evidence",
+        "original_prompt_sha256": "b9a537dc584dd1ea59d8d9f9836a6435ebfe789a0bb7000c9eaeeccea612f268",
+        "original_raw_token_estimate": 524267
+      },
+      "prompt_tokens": 524283,
+      "max_tokens": 8192,
+      "remaining_context_tokens": 524293,
+      "remaining_after_max_tokens": 516101,
+      "status": "ok",
+      "error": null,
+      "model_echo": "nemochonk-nano",
+      "request": {
+        "max_tokens": 8192,
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "reasoning_effort": "low",
+        "stream": true,
+        "ignore_eos": false,
+        "min_tokens": null,
+        "eos_policy": "natural EOS; no min_tokens, no ignore_eos"
+      },
+      "completion_tokens": 8192,
+      "reasoning_tokens": 8191,
+      "visible_content_tokens": 0,
+      "visible_tokens_server_estimate": 1,
+      "reasoning_fraction": 0.9998779296875,
+      "visible_fraction": 0.0,
+      "reasoning_delta_count": 3609,
+      "reasoning_chars": 27856,
+      "reasoning_delta_keys": [
+        "reasoning"
+      ],
+      "content_delta_count": 0,
+      "time_to_first_generated_delta_s": 1.1831590000074357,
+      "time_to_first_visible_content_s": null,
+      "time_before_visible_s": null,
+      "reasoning_lead_s": null,
+      "last_generated_delta_s": 162.04539087502053,
+      "last_visible_content_s": null,
+      "all_delta_window_s": 160.87410362501396,
+      "all_delta_decode_tok_s": 50.9218066513363,
+      "visible_window_s": 0.0,
+      "visible_window_basis": "first_visible_to_last_visible",
+      "visible_decode_tok_s": 0.0,
+      "visible_decode_to_end_tok_s": 0.0,
+      "visible_decode_span_tok_s": null,
+      "visible_tokens_per_wall_s": 0.0,
+      "wall_s": 162.0572626250214,
+      "wall_tok_s_total_completion": 50.55003316300104,
+      "prefill_tok_s": 443121.3387183845,
+      "finish_reason": "length",
+      "truncated": true,
+      "empty_content": true,
+      "visible_content_length_chars": 0,
+      "burst_span_s": 160.8622318750131,
+      "burst_threshold_s": 40.96,
+      "burst_flag": false,
+      "xml_in_content": false,
+      "reasoning_contamination": false,
+      "correctness": {
+        "kind": "ctx",
+        "visible_tokens": 0,
+        "adequate_threshold_tokens": 32,
+        "visible_adequate": false,
+        "completion_ok": false,
+        "basis": "open-ended visible content >= 32 independently tokenized tokens"
+      },
+      "garble": {
+        "garble": true,
+        "kinds": [
+          {
+            "kind": "empty_content",
+            "detail": "finish=length",
+            "sample": ""
+          }
+        ],
+        "kinds_named": [
+          "empty_content"
+        ],
+        "chars": 0,
+        "script": {}
+      },
+      "attempt": 2,
+      "attempts": [
+        {
+          "attempt": 1,
+          "max_tokens": 4096,
+          "completion_tokens": 4096,
+          "reasoning_tokens": 4095,
+          "visible_content_tokens": 0,
+          "visible_decode_tok_s": 0.0,
+          "all_delta_decode_tok_s": 50.131531499380024,
+          "finish_reason": "length",
+          "empty_content": true,
+          "truncated": true,
+          "needs_retry": true,
+          "retry_reason": "exhausted_4096_visible_tokens_below_32",
+          "energy": {
+            "joules": 23764.2274,
+            "n_samples": 333,
+            "mean_w": 64.889
+          }
+        },
+        {
+          "attempt": 2,
+          "max_tokens": 8192,
+          "completion_tokens": 8192,
+          "reasoning_tokens": 8191,
+          "visible_content_tokens": 0,
+          "visible_decode_tok_s": 0.0,
+          "all_delta_decode_tok_s": 50.9218066513363,
+          "finish_reason": "length",
+          "empty_content": true,
+          "truncated": true,
+          "needs_retry": false,
+          "retry_reason": null,
+          "energy": {
+            "joules": 6464.8233,
+            "n_samples": 170,
+            "mean_w": 39.524
+          }
+        }
+      ],
+      "retry_used": true,
+      "initial_max_tokens": 4096,
+      "final_max_tokens": 8192,
+      "needs_retry": false,
+      "retry_reason": null,
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 1,
+        "host": "spark-2",
+        "mean_w": 39.524,
+        "joules": 6464.8233,
+        "n_samples": 170,
+        "interval_s": 0.5,
+        "raw_samples_count": 170,
+        "samples_with_power": 170,
+        "total_measured_gpu_rail_joules": 6464.8233,
+        "joules_per_completion_tok": 0.789163,
+        "joules_per_visible_tok_whole_request": null,
+        "joules_per_visible_tok_label": "whole-request GPU-rail energy including reasoning and prompt processing; not wall power",
+        "energy_scope_note": "nvidia-smi GPU rail on spark-2 only; trapezoid over timestamped samples; not wall power"
+      },
+      "visible_content_preview": ""
+    },
+    {
+      "workload": "ctx-decode",
+      "depth_label": "@900k",
+      "depth_target": 900000,
+      "concurrency": 1,
+      "repeat": 1,
+      "original": {
+        "protocol_id": "ctx-decode-256-v1",
+        "source_isolate_sha256": "5e96c0a875a67ed398262e056d9f84821d299e38674fe396bf8059183ef48868",
+        "source_isolate": "2026-12-24_8015-nemochonk-full_ctx-decode-256.json",
+        "depth_target": 900000,
+        "concurrency": 1,
+        "repeat": 1,
+        "row_index": 5,
+        "original_max_tokens": 256,
+        "original_eos": "frozen max_tokens=256 ignore_eos=true min_tokens=256",
+        "original_empty_response": true
+      },
+      "prompt": {
+        "fresh_salt": "58a1222d",
+        "raw_token_estimate": 899982,
+        "calibration_attempts": [
+          {
+            "attempt": 1,
+            "guess_total": 899980,
+            "filler_target": 899949,
+            "overhead_tokens": 31,
+            "raw_token_count": 883134
+          },
+          {
+            "attempt": 2,
+            "guess_total": 917147,
+            "filler_target": 917116,
+            "overhead_tokens": 31,
+            "raw_token_count": 899982
+          }
+        ],
+        "prompt_sha256": "d9c5e239f4a48b4d136011299c839725663d273779c8a211b4f230d3f37711b4",
+        "prompt_chars": 1631281,
+        "method": "reconstructed equivalent: same template/filler family/target with a fresh salt; original full prompt text was not stored in the historical raw evidence",
+        "original_prompt_sha256": "ff7d93c5a14196651e11458a062f2a9ea3ce85d779c8ceeb089c233b7e58e115",
+        "original_raw_token_estimate": 899985
+      },
+      "prompt_tokens": 899997,
+      "max_tokens": 8192,
+      "remaining_context_tokens": 148579,
+      "remaining_after_max_tokens": 140387,
+      "status": "ok",
+      "error": null,
+      "model_echo": "nemochonk-nano",
+      "request": {
+        "max_tokens": 8192,
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "reasoning_effort": "low",
+        "stream": true,
+        "ignore_eos": false,
+        "min_tokens": null,
+        "eos_policy": "natural EOS; no min_tokens, no ignore_eos"
+      },
+      "completion_tokens": 8192,
+      "reasoning_tokens": 8191,
+      "visible_content_tokens": 0,
+      "visible_tokens_server_estimate": 1,
+      "reasoning_fraction": 0.9998779296875,
+      "visible_fraction": 0.0,
+      "reasoning_delta_count": 3546,
+      "reasoning_chars": 27854,
+      "reasoning_delta_keys": [
+        "reasoning"
+      ],
+      "content_delta_count": 0,
+      "time_to_first_generated_delta_s": 1.205196207971312,
+      "time_to_first_visible_content_s": null,
+      "time_before_visible_s": null,
+      "reasoning_lead_s": null,
+      "last_generated_delta_s": 170.62586491601542,
+      "last_visible_content_s": null,
+      "all_delta_window_s": 169.43955941702006,
+      "all_delta_decode_tok_s": 48.34762335422551,
+      "visible_window_s": 0.0,
+      "visible_window_basis": "first_visible_to_last_visible",
+      "visible_decode_tok_s": 0.0,
+      "visible_decode_to_end_tok_s": 0.0,
+      "visible_decode_span_tok_s": null,
+      "visible_tokens_per_wall_s": 0.0,
+      "wall_s": 170.64475562499138,
+      "wall_tok_s_total_completion": 48.00616327174288,
+      "prefill_tok_s": 746763.8829655388,
+      "finish_reason": "length",
+      "truncated": true,
+      "empty_content": true,
+      "visible_content_length_chars": 0,
+      "burst_span_s": 169.4206687080441,
+      "burst_threshold_s": 40.96,
+      "burst_flag": false,
+      "xml_in_content": false,
+      "reasoning_contamination": false,
+      "correctness": {
+        "kind": "ctx",
+        "visible_tokens": 0,
+        "adequate_threshold_tokens": 32,
+        "visible_adequate": false,
+        "completion_ok": false,
+        "basis": "open-ended visible content >= 32 independently tokenized tokens"
+      },
+      "garble": {
+        "garble": true,
+        "kinds": [
+          {
+            "kind": "empty_content",
+            "detail": "finish=length",
+            "sample": ""
+          }
+        ],
+        "kinds_named": [
+          "empty_content"
+        ],
+        "chars": 0,
+        "script": {}
+      },
+      "attempt": 2,
+      "attempts": [
+        {
+          "attempt": 1,
+          "max_tokens": 4096,
+          "completion_tokens": 4096,
+          "reasoning_tokens": 4095,
+          "visible_content_tokens": 0,
+          "visible_decode_tok_s": 0.0,
+          "all_delta_decode_tok_s": 53.57899771764364,
+          "finish_reason": "length",
+          "empty_content": true,
+          "truncated": true,
+          "needs_retry": true,
+          "retry_reason": "exhausted_4096_visible_tokens_below_32",
+          "energy": {
+            "joules": 49960.5233,
+            "n_samples": 628,
+            "mean_w": 68.414
+          }
+        },
+        {
+          "attempt": 2,
+          "max_tokens": 8192,
+          "completion_tokens": 8192,
+          "reasoning_tokens": 8191,
+          "visible_content_tokens": 0,
+          "visible_decode_tok_s": 0.0,
+          "all_delta_decode_tok_s": 48.34762335422551,
+          "finish_reason": "length",
+          "empty_content": true,
+          "truncated": true,
+          "needs_retry": false,
+          "retry_reason": null,
+          "energy": {
+            "joules": 7009.3008,
+            "n_samples": 182,
+            "mean_w": 40.784
+          }
+        }
+      ],
+      "retry_used": true,
+      "initial_max_tokens": 4096,
+      "final_max_tokens": 8192,
+      "needs_retry": false,
+      "retry_reason": null,
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 1,
+        "host": "spark-2",
+        "mean_w": 40.784,
+        "joules": 7009.3008,
+        "n_samples": 182,
+        "interval_s": 0.5,
+        "raw_samples_count": 182,
+        "samples_with_power": 182,
+        "total_measured_gpu_rail_joules": 7009.3008,
+        "joules_per_completion_tok": 0.855628,
+        "joules_per_visible_tok_whole_request": null,
+        "joules_per_visible_tok_label": "whole-request GPU-rail energy including reasoning and prompt processing; not wall power",
+        "energy_scope_note": "nvidia-smi GPU rail on spark-2 only; trapezoid over timestamped samples; not wall power"
+      },
+      "visible_content_preview": ""
+    },
+    {
+      "workload": "ctx-decode",
+      "depth_label": "@1m",
+      "depth_target": 1000000,
+      "concurrency": 1,
+      "repeat": 1,
+      "original": {
+        "protocol_id": "ctx-decode-256-v1",
+        "source_isolate_sha256": "5e96c0a875a67ed398262e056d9f84821d299e38674fe396bf8059183ef48868",
+        "source_isolate": "2026-12-24_8015-nemochonk-full_ctx-decode-256.json",
+        "depth_target": 1000000,
+        "concurrency": 1,
+        "repeat": 1,
+        "row_index": 6,
+        "original_max_tokens": 256,
+        "original_eos": "frozen max_tokens=256 ignore_eos=true min_tokens=256",
+        "original_empty_response": true
+      },
+      "prompt": {
+        "fresh_salt": "86f9b631",
+        "raw_token_estimate": 999966,
+        "calibration_attempts": [
+          {
+            "attempt": 1,
+            "guess_total": 999980,
+            "filler_target": 999949,
+            "overhead_tokens": 31,
+            "raw_token_count": 981294
+          },
+          {
+            "attempt": 2,
+            "guess_total": 1019021,
+            "filler_target": 1018990,
+            "overhead_tokens": 31,
+            "raw_token_count": 999966
+          }
+        ],
+        "prompt_sha256": "a32e5f77f1241468c3f0bcb2f1da80684bc6df08be391f93e6c9d0f98fc3452b",
+        "prompt_chars": 1812502,
+        "method": "reconstructed equivalent: same template/filler family/target with a fresh salt; original full prompt text was not stored in the historical raw evidence",
+        "original_prompt_sha256": "1188d4278f7b685f80d782135a7251a1344b778a8559a67ea23e468791ce0181",
+        "original_raw_token_estimate": 999954
+      },
+      "prompt_tokens": 999981,
+      "max_tokens": 8192,
+      "remaining_context_tokens": 48595,
+      "remaining_after_max_tokens": 40403,
+      "status": "ok",
+      "error": null,
+      "model_echo": "nemochonk-nano",
+      "request": {
+        "max_tokens": 8192,
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "reasoning_effort": "low",
+        "stream": true,
+        "ignore_eos": false,
+        "min_tokens": null,
+        "eos_policy": "natural EOS; no min_tokens, no ignore_eos"
+      },
+      "completion_tokens": 8192,
+      "reasoning_tokens": 8191,
+      "visible_content_tokens": 0,
+      "visible_tokens_server_estimate": 1,
+      "reasoning_fraction": 0.9998779296875,
+      "visible_fraction": 0.0,
+      "reasoning_delta_count": 2678,
+      "reasoning_chars": 19517,
+      "reasoning_delta_keys": [
+        "reasoning"
+      ],
+      "content_delta_count": 0,
+      "time_to_first_generated_delta_s": 1.2937378750066273,
+      "time_to_first_visible_content_s": null,
+      "time_before_visible_s": null,
+      "reasoning_lead_s": null,
+      "last_generated_delta_s": 150.2897469169693,
+      "last_visible_content_s": null,
+      "all_delta_window_s": 149.0244251670083,
+      "all_delta_decode_tok_s": 54.970854548302476,
+      "visible_window_s": 0.0,
+      "visible_window_basis": "first_visible_to_last_visible",
+      "visible_decode_tok_s": 0.0,
+      "visible_decode_to_end_tok_s": 0.0,
+      "visible_decode_span_tok_s": null,
+      "visible_tokens_per_wall_s": 0.0,
+      "wall_s": 150.31816304201493,
+      "wall_tok_s_total_completion": 54.4977388907439,
+      "prefill_tok_s": 772939.4178823724,
+      "finish_reason": "length",
+      "truncated": true,
+      "empty_content": true,
+      "visible_content_length_chars": 0,
+      "burst_span_s": 148.99600904196268,
+      "burst_threshold_s": 40.96,
+      "burst_flag": false,
+      "xml_in_content": false,
+      "reasoning_contamination": false,
+      "correctness": {
+        "kind": "ctx",
+        "visible_tokens": 0,
+        "adequate_threshold_tokens": 32,
+        "visible_adequate": false,
+        "completion_ok": false,
+        "basis": "open-ended visible content >= 32 independently tokenized tokens"
+      },
+      "garble": {
+        "garble": true,
+        "kinds": [
+          {
+            "kind": "empty_content",
+            "detail": "finish=length",
+            "sample": ""
+          }
+        ],
+        "kinds_named": [
+          "empty_content"
+        ],
+        "chars": 0,
+        "script": {}
+      },
+      "attempt": 2,
+      "attempts": [
+        {
+          "attempt": 1,
+          "max_tokens": 4096,
+          "completion_tokens": 4096,
+          "reasoning_tokens": 4095,
+          "visible_content_tokens": 0,
+          "visible_decode_tok_s": 0.0,
+          "all_delta_decode_tok_s": 48.34323819487311,
+          "finish_reason": "length",
+          "empty_content": true,
+          "truncated": true,
+          "needs_retry": true,
+          "retry_reason": "exhausted_4096_visible_tokens_below_32",
+          "energy": {
+            "joules": 58975.2108,
+            "n_samples": 814,
+            "mean_w": 68.864
+          }
+        },
+        {
+          "attempt": 2,
+          "max_tokens": 8192,
+          "completion_tokens": 8192,
+          "reasoning_tokens": 8191,
+          "visible_content_tokens": 0,
+          "visible_decode_tok_s": 0.0,
+          "all_delta_decode_tok_s": 54.970854548302476,
+          "finish_reason": "length",
+          "empty_content": true,
+          "truncated": true,
+          "needs_retry": false,
+          "retry_reason": null,
+          "energy": {
+            "joules": 6208.0016,
+            "n_samples": 160,
+            "mean_w": 41.062
+          }
+        }
+      ],
+      "retry_used": true,
+      "initial_max_tokens": 4096,
+      "final_max_tokens": 8192,
+      "needs_retry": false,
+      "retry_reason": null,
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 1,
+        "host": "spark-2",
+        "mean_w": 41.062,
+        "joules": 6208.0016,
+        "n_samples": 160,
+        "interval_s": 0.5,
+        "raw_samples_count": 160,
+        "samples_with_power": 160,
+        "total_measured_gpu_rail_joules": 6208.0016,
+        "joules_per_completion_tok": 0.757813,
+        "joules_per_visible_tok_whole_request": null,
+        "joules_per_visible_tok_label": "whole-request GPU-rail energy including reasoning and prompt processing; not wall power",
+        "energy_scope_note": "nvidia-smi GPU rail on spark-2 only; trapezoid over timestamped samples; not wall power"
+      },
+      "visible_content_preview": ""
+    }
+  ],
+  "energy": {
+    "rail": "gpu_nvidia_smi",
+    "nodes": 1,
+    "host": "spark-2",
+    "mean_w": 41.062,
+    "joules": 6208.0016,
+    "n_samples": 160,
+    "interval_s": 0.5,
+    "raw_samples_count": 160,
+    "samples_with_power": 160,
+    "total_measured_gpu_rail_joules": 6208.0016,
+    "joules_per_completion_tok": 0.757813,
+    "joules_per_visible_tok_whole_request": null,
+    "joules_per_visible_tok_label": "whole-request GPU-rail energy including reasoning and prompt processing; not wall power",
+    "energy_scope_note": "nvidia-smi GPU rail on spark-2 only; trapezoid over timestamped samples; not wall power"
+  },
+  "garble": {
+    "streams": 7,
+    "garbled": 7,
+    "clean": 0,
+    "kinds": {},
+    "cells": {
+      "@8k": {
+        "garble": true,
+        "kinds": [
+          {
+            "kind": "empty_content",
+            "detail": "finish=length",
+            "sample": ""
+          }
+        ],
+        "kinds_named": [
+          "empty_content"
+        ],
+        "chars": 0,
+        "script": {}
+      },
+      "@32k": {
+        "garble": true,
+        "kinds": [
+          {
+            "kind": "empty_content",
+            "detail": "finish=length",
+            "sample": ""
+          }
+        ],
+        "kinds_named": [
+          "empty_content"
+        ],
+        "chars": 0,
+        "script": {}
+      },
+      "@128k": {
+        "garble": true,
+        "kinds": [
+          {
+            "kind": "empty_content",
+            "detail": "finish=length",
+            "sample": ""
+          }
+        ],
+        "kinds_named": [
+          "empty_content"
+        ],
+        "chars": 0,
+        "script": {}
+      },
+      "@256k": {
+        "garble": true,
+        "kinds": [
+          {
+            "kind": "empty_content",
+            "detail": "finish=length",
+            "sample": ""
+          }
+        ],
+        "kinds_named": [
+          "empty_content"
+        ],
+        "chars": 0,
+        "script": {}
+      },
+      "@512k": {
+        "garble": true,
+        "kinds": [
+          {
+            "kind": "empty_content",
+            "detail": "finish=length",
+            "sample": ""
+          }
+        ],
+        "kinds_named": [
+          "empty_content"
+        ],
+        "chars": 0,
+        "script": {}
+      },
+      "@900k": {
+        "garble": true,
+        "kinds": [
+          {
+            "kind": "empty_content",
+            "detail": "finish=length",
+            "sample": ""
+          }
+        ],
+        "kinds_named": [
+          "empty_content"
+        ],
+        "chars": 0,
+        "script": {}
+      },
+      "@1m": {
+        "garble": true,
+        "kinds": [
+          {
+            "kind": "empty_content",
+            "detail": "finish=length",
+            "sample": ""
+          }
+        ],
+        "kinds_named": [
+          "empty_content"
+        ],
+        "chars": 0,
+        "script": {}
+      }
+    }
+  },
+  "note": "Separately versioned reasoning-budget recovery protocol (NOT frozen ctx-decode-256-v1). Depths 8K..1M; start max_tokens=4096 natural EOS; retry once at 8192 only if exhausted without adequate visible output. reasoning_effort=low; visible tokens independently tokenized with MistralTokenizer; all-delta and visible-only windows separate; single-Spark GPU rail."
+}

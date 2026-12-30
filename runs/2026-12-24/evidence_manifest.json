@@ -1,0 +1,211 @@
+{
+  "schema": "yume-benchmarks-public-evidence/v1",
+  "report": "reports/2026-12-24-nemochonk-nano-95b-a7b-one-spark.md",
+  "subject": {
+    "model": "Mistral NemoChonk Nano 95B-A7B Preview",
+    "checkpoint_repo": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+    "checkpoint_revision": "001e8a39c5a0559a4da5683056bcc5547f0a2a18",
+    "recipe_repo": "https://github.com/tonyd2wild/Mistral5-NemoChonk-Nano-DGX-Spark",
+    "recipe_revision": "340d87d68cd44bc9f7c4ee44d89de993028b1b9a",
+    "hardware": "single NVIDIA DGX Spark (spark-2), NVIDIA GB10",
+    "variant": "E: online INT4 group size 16 with selective MXFP8 retention",
+    "engine": "vLLM Mistral fork + tonyd2wild patches; TP=1; MTP=3; reasoning_effort=low",
+    "context_tokens": 1048576,
+    "port": 8015,
+    "served_id": "nemochonk-nano"
+  },
+  "hash_provenance": {
+    "public_hashes": "public_sha256 values and SHA256SUMS are computed AFTER sanitization and describe the files published in this repository.",
+    "source_hashes": "source_sha256 and source_manifest_sha256 values are pre-sanitization SHA-256 values of the original private benchmark artifacts; those artifacts were verified unchanged and are not published."
+  },
+  "sanitization": {
+    "removed": [
+      "raw reasoning text and reasoning previews",
+      "raw stream files and sample file references",
+      "absolute paths and scratch paths",
+      "internal service IP addresses",
+      "credentials/auth headers and personal usernames",
+      "cost scenario tables",
+      "historical smoke logs and unrelated operational logs"
+    ],
+    "kept": [
+      "server-reported reasoning token counts, reasoning fractions, reasoning delta counts and reasoning character counts",
+      "prompt tokens, completion tokens, visible token counts, timing fields, energy fields, correctness/garble flags, protocol identities and configuration",
+      "visible output previews and structural checks; full raw streams remain private"
+    ],
+    "host_label": "spark-2"
+  },
+  "campaigns": [
+    {
+      "campaign_id": "2026-12-24_8015-nemochonk-full",
+      "label": "full_agent_grid",
+      "source_manifest": "2026-12-24_8015-nemochonk-full_handoff_manifest.json",
+      "source_manifest_sha256": "b268db305c01de3692b33aac2c41782c6e1ca83fd4d43ed38527af26306d80de",
+      "source_isolate_count": 12,
+      "source_raw_evidence_count": 105,
+      "public_files": [
+        {
+          "public_path": "runs/2026-12-24/2026-12-24_8015-nemochonk-full_ctx-decode-256.json",
+          "public_sha256": "b2bc240f5a1d9a966293660417d3ad7b7b1dbc8f085f6a9e300d74e43750ac2d",
+          "bytes": 18125,
+          "source_file": "2026-12-24_8015-nemochonk-full_ctx-decode-256.json",
+          "source_sha256": "5e96c0a875a67ed398262e056d9f84821d299e38674fe396bf8059183ef48868"
+        },
+        {
+          "public_path": "runs/2026-12-24/2026-12-24_8015-nemochonk-full_hermes-workload-35k.json",
+          "public_sha256": "2e96638696ac84adc57c7e80b5358e75aecc766d207f3af48daaf68f082d3653",
+          "bytes": 8329,
+          "source_file": "2026-12-24_8015-nemochonk-full_hermes-workload-35k.json",
+          "source_sha256": "9d08572776b856a708b43e23d9c3818cb81bbc50f3031124d0e95d757df3c144"
+        },
+        {
+          "public_path": "runs/2026-12-24/2026-12-24_8015-nemochonk-full_job-at-depth.json",
+          "public_sha256": "4acc5601304ad57f84ceae98b8ace087d19b7b73a281d2d39e0634b7f97be5bd",
+          "bytes": 30128,
+          "source_file": "2026-12-24_8015-nemochonk-full_job-at-depth.json",
+          "source_sha256": "0edfa55bf5e9795c2654e63d02fc86572b3ed721f362c9eb1e381839adbf7fb9"
+        },
+        {
+          "public_path": "runs/2026-12-24/2026-12-24_8015-nemochonk-full_maths-numeric-v1_decode.json",
+          "public_sha256": "05cdbce87857c3fabce1ca5427fad6ff056dd990c5449707f42ab521996c3fe9",
+          "bytes": 6660,
+          "source_file": "2026-12-24_8015-nemochonk-full_maths-numeric-v1_decode.json",
+          "source_sha256": "2258a964a06b099ee92e41da9b226c2c6404235f9e95fb2a03d37bd920f53ddb"
+        },
+        {
+          "public_path": "runs/2026-12-24/2026-12-24_8015-nemochonk-full_needle-5-50-95.json",
+          "public_sha256": "3a2b0d847c3491a892fc5cdb87af360413fed7e307ace41ef7e97b791e953386",
+          "bytes": 15314,
+          "source_file": "2026-12-24_8015-nemochonk-full_needle-5-50-95.json",
+          "source_sha256": "2bd63366eefe150fb792db2447d3b95c4794b1b25a97c0a492bf8ab27d5dc34d"
+        },
+        {
+          "public_path": "runs/2026-12-24/2026-12-24_8015-nemochonk-full_omp-workload-35k.json",
+          "public_sha256": "fdc8452dfa4bbd764e77f310d6f8077ddc03391c8e0595f7b2b7d19d28354dc3",
+          "bytes": 7328,
+          "source_file": "2026-12-24_8015-nemochonk-full_omp-workload-35k.json",
+          "source_sha256": "a96f5a346c0ec97b99237f26a06ac7adf34873e9137f16e6525a0e887afe702e"
+        },
+        {
+          "public_path": "runs/2026-12-24/2026-12-24_8015-nemochonk-full_sparkdash-code-clamp_decode.json",
+          "public_sha256": "50bb98462b57fd99b12561b5d1aedb95a8cb20a1e3c50165ba533545d84e9016",
+          "bytes": 5961,
+          "source_file": "2026-12-24_8015-nemochonk-full_sparkdash-code-clamp_decode.json",
+          "source_sha256": "91ec011639106934baafac18abeca14e957372c6030a07c9a9c3f514037e905c"
+        },
+        {
+          "public_path": "runs/2026-12-24/2026-12-24_8015-nemochonk-full_sparkdash-conc-sweep-v1.json",
+          "public_sha256": "0f57809990e110997c07a93c5ff1439d83b58a675396d3a5e13bfdb51cd5e010",
+          "bytes": 17306,
+          "source_file": "2026-12-24_8015-nemochonk-full_sparkdash-conc-sweep-v1.json",
+          "source_sha256": "62205ca1e814a0399ab4656dcab333890706b9ddf7a6ca4bac574b75c5d253c6"
+        },
+        {
+          "public_path": "runs/2026-12-24/2026-12-24_8015-nemochonk-full_sparkdash-json-catalog_decode.json",
+          "public_sha256": "bbfc45ad38ac1514d9046da38115c63919bcf88c489ad406cdeeb9b10aeda44a",
+          "bytes": 5866,
+          "source_file": "2026-12-24_8015-nemochonk-full_sparkdash-json-catalog_decode.json",
+          "source_sha256": "aead20df076de816d10a013d82665394e6fca9c18d86f84a1d7a870c7854085b"
+        },
+        {
+          "public_path": "runs/2026-12-24/2026-12-24_8015-nemochonk-full_sparkdash-prose-600_decode.json",
+          "public_sha256": "6455befa267d7d459525206b81165e5f6cd3b240d00c1d1694840409ca2d90e5",
+          "bytes": 5767,
+          "source_file": "2026-12-24_8015-nemochonk-full_sparkdash-prose-600_decode.json",
+          "source_sha256": "60f7a39b250a215887b529c3c4106b0e1cb75668dc42fe8af63df70fa5d48657"
+        },
+        {
+          "public_path": "runs/2026-12-24/2026-12-24_8015-nemochonk-full_sparkdash-structured-count-200_decode.json",
+          "public_sha256": "7a37f488cd25cfc909afd0352b654d9f85e85a57e81a5cc8b52b79a86d6087d0",
+          "bytes": 17435,
+          "source_file": "2026-12-24_8015-nemochonk-full_sparkdash-structured-count-200_decode.json",
+          "source_sha256": "f5f0b0bf895dea65f7b49785224d6cc9b3dad32812573f1b240b118a93b9c413"
+        },
+        {
+          "public_path": "runs/2026-12-24/2026-12-24_8015-nemochonk-full_tools-omp-v1.json",
+          "public_sha256": "01e140124dd794f0b06cc88efad913206bdfe247ca6bc2f92476b9a2d0b988c9",
+          "bytes": 6187,
+          "source_file": "2026-12-24_8015-nemochonk-full_tools-omp-v1.json",
+          "source_sha256": "607f9e226c2d742cfd693d97d3814ae9fa17f84a68dddffb97728b4bd95de186"
+        }
+      ]
+    },
+    {
+      "campaign_id": "2026-12-25_8015-nemochonk-reasoning-recovery-v1",
+      "label": "reasoning_budget_recovery",
+      "source_manifest": "2026-12-25_8015-nemochonk-reasoning-recovery-v1_manifest.json",
+      "source_manifest_sha256": "d003953b24e090c0682bc2bbb79f40b09902b39ec95324e6822460acb1e9e321",
+      "source_isolate_count": 5,
+      "source_raw_evidence_count": 58,
+      "public_files": [
+        {
+          "public_path": "runs/2026-12-24/2026-12-25_8015-nemochonk-reasoning-recovery-v1_ctx-decode-recovery.json",
+          "public_sha256": "cf14ebffe519790c20602254de23dc852066d891b12c9a2bdb90b9ff57668426",
+          "bytes": 48527,
+          "source_file": "2026-12-25_8015-nemochonk-reasoning-recovery-v1_ctx-decode-recovery.json",
+          "source_sha256": "68ee169c966e60de6acf1c9da738dc763cd84716d4b21195c87083032307320c"
+        },
+        {
+          "public_path": "runs/2026-12-24/2026-12-25_8015-nemochonk-reasoning-recovery-v1_job-at-depth-recovery.json",
+          "public_sha256": "50b97c8f05a635187beb238688071b92026e153d9101f82f28bf9e879b8fdf08",
+          "bytes": 26868,
+          "source_file": "2026-12-25_8015-nemochonk-reasoning-recovery-v1_job-at-depth-recovery.json",
+          "source_sha256": "c25a2170a7be5236dc950807f9094d4db437070568300fd958564c4a29c433da"
+        },
+        {
+          "public_path": "runs/2026-12-24/2026-12-25_8015-nemochonk-reasoning-recovery-v1_prose-c1-recovery.json",
+          "public_sha256": "ea52a7559c82a36fed0d3ab068c7a2aa516d1e34f83e1522086fa662a0dbad15",
+          "bytes": 13226,
+          "source_file": "2026-12-25_8015-nemochonk-reasoning-recovery-v1_prose-c1-recovery.json",
+          "source_sha256": "7b16b3f037c7876065b8d592f4430d76712ee03ab631f0d94466f52f41a377a1"
+        },
+        {
+          "public_path": "runs/2026-12-24/2026-12-25_8015-nemochonk-reasoning-recovery-v1_prose-conc-sweep-recovery.json",
+          "public_sha256": "f44c26aebe8d62d52bd2784c7fe22efacd2355e1272e1171717466fd65e8f415",
+          "bytes": 120030,
+          "source_file": "2026-12-25_8015-nemochonk-reasoning-recovery-v1_prose-conc-sweep-recovery.json",
+          "source_sha256": "bc16a842b4b717084eca6de16abd742eb144f42d19e6ae4b99e1693245d4442b"
+        },
+        {
+          "public_path": "runs/2026-12-24/2026-12-25_8015-nemochonk-reasoning-recovery-v1_structured-c4-recovery.json",
+          "public_sha256": "535665a706fc3d9a6c45e58c51e4cd5a451b3e67813a2a0b65eb0a386b5d2a9d",
+          "bytes": 24227,
+          "source_file": "2026-12-25_8015-nemochonk-reasoning-recovery-v1_structured-c4-recovery.json",
+          "source_sha256": "071e7df5b5cfd076827aedb391d7e3b8c46a35cb9319ccb4e1faed197c081041"
+        }
+      ]
+    },
+    {
+      "campaign_id": "2026-12-25_8015-nemochonk-bounded-control-v1",
+      "label": "bounded_prompt_control",
+      "source_manifest": "2026-12-25_8015-nemochonk-bounded-control-v1_manifest.json",
+      "source_manifest_sha256": "3f798145e3f39a593ea9c7182f368c1730812f5bd6f53af44729265c4916c9de",
+      "source_isolate_count": 2,
+      "source_raw_evidence_count": 30,
+      "public_files": [
+        {
+          "public_path": "runs/2026-12-24/2026-12-25_8015-nemochonk-bounded-control-v1_phase1-ab-8k.json",
+          "public_sha256": "9c7851fcff169f12b70d3756f449288eb08bdc283c5875f0d24ddcf6ceb098a8",
+          "bytes": 80580,
+          "source_file": "2026-12-25_8015-nemochonk-bounded-control-v1_phase1-ab-8k.json",
+          "source_sha256": "362c364fe5a60f89254c0364efc38a11ec644aecb310859fde3cf400b468b4ae"
+        },
+        {
+          "public_path": "runs/2026-12-24/2026-12-25_8015-nemochonk-bounded-control-v1_phase2-depth-ladder.json",
+          "public_sha256": "b850a261c2860f6e4a1044ca2a5da3c9fc8ebd4a50776ae6c502d58c27924306",
+          "bytes": 74749,
+          "source_file": "2026-12-25_8015-nemochonk-bounded-control-v1_phase2-depth-ladder.json",
+          "source_sha256": "6b94cce841b749ab1882047ed454f19329a3e07ea2f78da2ea975a78cca2897c"
+        }
+      ]
+    }
+  ],
+  "launch_receipt": {
+    "public_path": "runs/2026-12-24/launch_receipt.json",
+    "public_sha256": "2bdc80dd8fb3de35ce5e612de7c1901ee4d73221c9917586cf8a40ec15c20797",
+    "bytes": 3176,
+    "source_file": "2026-12-24 launch_receipt.json (operational copied receipt)",
+    "source_sha256": "7f46b623058573f710cd69758c77358a331520f61c7f7d4cd6fa72307265f340"
+  },
+  "public_file_count": 21
+}

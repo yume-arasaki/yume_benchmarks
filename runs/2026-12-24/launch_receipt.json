@@ -1,0 +1,102 @@
+{
+  "when": "2026-12-24T01:48:48Z",
+  "strain_id": "nemochonk-nano-95b-a7b/vllm-tp1/tonyd2wild/340d87d",
+  "served_id": "nemochonk-nano",
+  "recipe_repo": "https://github.com/tonyd2wild/Mistral5-NemoChonk-Nano-DGX-Spark",
+  "recipe_sha_at_bench": "340d87d",
+  "recipe_sha_full": "340d87d68cd44bc9f7c4ee44d89de993028b1b9a",
+  "model_repo": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+  "model_revision": "001e8a39c5a0559a4da5683056bcc5547f0a2a18",
+  "image": "vllm/vllm-omni:nightly-f6e0087788a977e906200deb77e2605f5a9ca5d1",
+  "image_id": "sha256:83ed4af2c538c67cb594874f64ab6eec0dcdde577f084cc99193a55d3d2c8c71",
+  "nodes": 1,
+  "topology": "tp1",
+  "host_label": "spark-2",
+  "port": 8015,
+  "launch_args": [
+    "/work/venv/bin/python",
+    "/work/venv/bin/vllm",
+    "serve",
+    "/model",
+    "--served-model-name",
+    "nemochonk-nano",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8015",
+    "--tokenizer-mode",
+    "mistral",
+    "--config-format",
+    "mistral",
+    "--load-format",
+    "mistral",
+    "--reasoning-parser",
+    "mistral",
+    "--tool-call-parser",
+    "mistral",
+    "--enable-auto-tool-choice",
+    "--mm-encoder-attn-backend",
+    "TORCH_SDPA",
+    "--max-model-len",
+    "1048576",
+    "--max-num-seqs",
+    "16",
+    "--max-num-batched-tokens",
+    "8192",
+    "--gpu-memory-utilization",
+    "0.75",
+    "--speculative-config",
+    "{\"method\":\"mtp\",\"num_speculative_tokens\":3}"
+  ],
+  "variant": "E (VLLM_ML5_ONLINE_INT4=1, VLLM_ML5_INT4_GROUP_SIZE=16, VLLM_ML5_INT4_LM_HEAD=1, VLLM_ML5_KEEP_ATTN=1, VLLM_ML5_KEEP_LATENT=1)",
+  "quantization": "online INT4 group size 16 with selective MXFP8 retention",
+  "configured_context_tokens": 1048576,
+  "max_num_seqs": 16,
+  "max_num_batched_tokens": 8192,
+  "gpu_memory_utilization": 0.75,
+  "speculative_decoding": {
+    "method": "mtp",
+    "num_speculative_tokens": 3
+  },
+  "reasoning_config": {
+    "effort_supported": [
+      "low",
+      "high",
+      "max"
+    ],
+    "effort_none_http_status": 400,
+    "thinking_off_supported": false,
+    "live_delta_key": "reasoning"
+  },
+  "model_loading": {
+    "memory_gib": 55.93,
+    "load_seconds": 72.28,
+    "init_engine_seconds": 23.3
+  },
+  "weight_files_sha256_check": [
+    "consolidated-00001-of-00004.safetensors: OK",
+    "consolidated-00002-of-00004.safetensors: OK",
+    "consolidated-00003-of-00004.safetensors: OK",
+    "consolidated-00004-of-00004.safetensors: OK",
+    "tekken.json: OK"
+  ],
+  "weights_sha256_all_ok": true,
+  "kv_cache_live_process": {
+    "available_gib": 31.01,
+    "tokens": 5092104,
+    "max_concurrency_at_1048576": 4.86,
+    "basis": "restart cycle 2 serve log 2026-12-23T01:27:41Z/01:27:54Z; live process pid 2887"
+  },
+  "kv_cache_initial_start_before_restarts": {
+    "available_gib": 32.64,
+    "tokens": 5297707,
+    "max_concurrency_at_1048576": 5.05,
+    "basis": "initial start serve log 2026-12-23T01:19:01Z/01:20:23Z; recorded in lineage"
+  },
+  "memory_headroom_at_preflight": {
+    "available_gib": 21,
+    "basis": "free -h at grid preflight and final check"
+  },
+  "serving_mutated": false,
+  "source_receipt_sha256": "7f46b623058573f710cd69758c77358a331520f61c7f7d4cd6fa72307265f340"
+}

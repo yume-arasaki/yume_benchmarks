@@ -1,0 +1,725 @@
+{
+  "run_id": "2026-12-24_8015-nemochonk-full_sparkdash-conc-sweep-v1",
+  "when": "2026-12-24T01:52:07Z",
+  "strain_id": "nemochonk-nano-95b-a7b/vllm-tp1/tonyd2wild/340d87d",
+  "checkpoint": "nemochonk-nano-95b-a7b",
+  "recipe_repo": "https://github.com/tonyd2wild/Mistral5-NemoChonk-Nano-DGX-Spark",
+  "recipe_sha_at_bench": "340d87d",
+  "live_sha_match": true,
+  "protocol": {
+    "id": "sparkdash-conc-sweep-v1",
+    "metric": "decode_aggregate",
+    "max_tokens": 600,
+    "ignore_eos": true
+  },
+  "lane": "conc",
+  "host": "spark-2",
+  "port": 8015,
+  "nodes": 1,
+  "served_id": "nemochonk-nano",
+  "thinking": true,
+  "reasoning_effort": "low",
+  "reasoning_mode": "reasoning-on-low (always on; cannot disable)",
+  "source": "scripts/yume_arasaki_conc_sweep_nemochonk_full.py",
+  "headline": {
+    "C1_aggregate": 48.37,
+    "C2_aggregate": 78.13,
+    "C4_aggregate": 117.07,
+    "C8_aggregate": 164.61,
+    "C16_aggregate": 215.94
+  },
+  "rows": [
+    {
+      "n": 1,
+      "n_ok": 1,
+      "n_launched": 1,
+      "decode_aggregate": 48.3653,
+      "decode_aggregate_content_window": 0.0,
+      "wall_aggregate": 46.8583,
+      "per_stream_tok_s": [
+        48.3653
+      ],
+      "per_stream_decode_mean": 48.3653,
+      "per_stream_decode_min": 48.3653,
+      "ttft_median_s": 0.3989,
+      "ttft_max_s": 0.3989,
+      "completions_tokens_sum": 600,
+      "completion_tokens_sum": 600,
+      "prompt_tokens_sum": 54,
+      "barrier_wall_s": 12.8049,
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 1,
+        "host": "spark-2",
+        "mean_w": 32.432,
+        "joules": 459.2286,
+        "n_samples": 16,
+        "interval_s": 0.5,
+        "raw_samples_count": 16,
+        "samples_with_power": 16,
+        "joules_per_completion_tok": 0.765381,
+        "joules_per_prompt_tok": 8.50423333,
+        "decode_dominant_j_per_tok": 0.765381,
+        "prompt_heavy_j_per_tok": 8.50423333
+      },
+      "energy_joules": 459.2286,
+      "n_samples": 16,
+      "joules_per_completion_tok": 0.765381,
+      "joules_per_prompt_tok": 8.50423333,
+      "garble": {
+        "streams": 1,
+        "garbled": 1,
+        "clean": 0,
+        "kinds": {
+          "empty_content": 1
+        }
+      },
+      "burst_flag": false,
+      "burst_flags": [
+        false
+      ],
+      "empty_content_streams": 1,
+      "visible_content_streams": 0,
+      "truncated_flags": [
+        true
+      ],
+      "reasoning_contamination_flags": [
+        false
+      ],
+      "decode_is_tiny_sample": false,
+      "decode_span_s": [
+        12.400788041995838
+      ],
+      "finish_reasons": [
+        "length"
+      ],
+      "reasoning_chars": [
+        2555
+      ],
+      "reasoning_tokens": [
+        599
+      ],
+      "max_running_observed": 1,
+      "max_waiting_observed": 0,
+      "queueing_observed": false,
+      "queued_over_cap": false,
+      "queued_not_running_observed": false,
+      "active_streams_observed_max": 1,
+      "metrics_samples_count": 46,
+      "errors": []
+    },
+    {
+      "n": 2,
+      "n_ok": 2,
+      "n_launched": 2,
+      "decode_aggregate": 78.1284,
+      "decode_aggregate_content_window": 0.0,
+      "wall_aggregate": 75.2514,
+      "per_stream_tok_s": [
+        39.5966,
+        39.2888
+      ],
+      "per_stream_decode_mean": 39.4427,
+      "per_stream_decode_min": 39.2888,
+      "ttft_median_s": 0.6308,
+      "ttft_max_s": 0.6745,
+      "completions_tokens_sum": 1200,
+      "completion_tokens_sum": 1200,
+      "prompt_tokens_sum": 107,
+      "barrier_wall_s": 15.9467,
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 1,
+        "host": "spark-2",
+        "mean_w": 35.238,
+        "joules": 606.6215,
+        "n_samples": 19,
+        "interval_s": 0.5,
+        "raw_samples_count": 19,
+        "samples_with_power": 19,
+        "joules_per_completion_tok": 0.505518,
+        "joules_per_prompt_tok": 5.66935981,
+        "decode_dominant_j_per_tok": 0.505518,
+        "prompt_heavy_j_per_tok": 5.66935981
+      },
+      "energy_joules": 606.6215,
+      "n_samples": 19,
+      "joules_per_completion_tok": 0.505518,
+      "joules_per_prompt_tok": 5.66935981,
+      "garble": {
+        "streams": 2,
+        "garbled": 2,
+        "clean": 0,
+        "kinds": {
+          "empty_content": 2
+        }
+      },
+      "burst_flag": false,
+      "burst_flags": [
+        false,
+        false
+      ],
+      "empty_content_streams": 2,
+      "visible_content_streams": 0,
+      "truncated_flags": [
+        true,
+        true
+      ],
+      "reasoning_contamination_flags": [
+        false,
+        false
+      ],
+      "decode_is_tiny_sample": false,
+      "decode_span_s": [
+        15.143043957999907,
+        15.269097041978966
+      ],
+      "finish_reasons": [
+        "length",
+        "length"
+      ],
+      "reasoning_chars": [
+        2537,
+        2590
+      ],
+      "reasoning_tokens": [
+        599,
+        599
+      ],
+      "max_running_observed": 2,
+      "max_waiting_observed": 0,
+      "queueing_observed": false,
+      "queued_over_cap": false,
+      "queued_not_running_observed": false,
+      "active_streams_observed_max": 2,
+      "metrics_samples_count": 55,
+      "errors": []
+    },
+    {
+      "n": 4,
+      "n_ok": 4,
+      "n_launched": 4,
+      "decode_aggregate": 117.0654,
+      "decode_aggregate_content_window": 0.0,
+      "wall_aggregate": 112.5604,
+      "per_stream_tok_s": [
+        29.5367,
+        29.7276,
+        30.6988,
+        29.869
+      ],
+      "per_stream_decode_mean": 29.958,
+      "per_stream_decode_min": 29.5367,
+      "ttft_median_s": 1.136,
+      "ttft_max_s": 1.1974,
+      "completions_tokens_sum": 2400,
+      "completion_tokens_sum": 2400,
+      "prompt_tokens_sum": 216,
+      "barrier_wall_s": 21.3221,
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 1,
+        "host": "spark-2",
+        "mean_w": 38.121,
+        "joules": 851.5786,
+        "n_samples": 24,
+        "interval_s": 0.5,
+        "raw_samples_count": 24,
+        "samples_with_power": 24,
+        "joules_per_completion_tok": 0.354824,
+        "joules_per_prompt_tok": 3.94249352,
+        "decode_dominant_j_per_tok": 0.354824,
+        "prompt_heavy_j_per_tok": 3.94249352
+      },
+      "energy_joules": 851.5786,
+      "n_samples": 24,
+      "joules_per_completion_tok": 0.354824,
+      "joules_per_prompt_tok": 3.94249352,
+      "garble": {
+        "streams": 4,
+        "garbled": 4,
+        "clean": 0,
+        "kinds": {
+          "empty_content": 4
+        }
+      },
+      "burst_flag": false,
+      "burst_flags": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "empty_content_streams": 4,
+      "visible_content_streams": 0,
+      "truncated_flags": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "reasoning_contamination_flags": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "decode_is_tiny_sample": false,
+      "decode_span_s": [
+        20.305650499998592,
+        20.17815937497653,
+        19.538450792024378,
+        20.081514332967345
+      ],
+      "finish_reasons": [
+        "length",
+        "length",
+        "length",
+        "length"
+      ],
+      "reasoning_chars": [
+        2532,
+        2613,
+        2462,
+        2718
+      ],
+      "reasoning_tokens": [
+        599,
+        599,
+        599,
+        599
+      ],
+      "max_running_observed": 4,
+      "max_waiting_observed": 0,
+      "queueing_observed": false,
+      "queued_over_cap": false,
+      "queued_not_running_observed": false,
+      "active_streams_observed_max": 4,
+      "metrics_samples_count": 72,
+      "errors": []
+    },
+    {
+      "n": 8,
+      "n_ok": 8,
+      "n_launched": 8,
+      "decode_aggregate": 164.6081,
+      "decode_aggregate_content_window": 516.9314,
+      "wall_aggregate": 157.3733,
+      "per_stream_tok_s": [
+        21.3134,
+        21.7161,
+        21.715,
+        22.4334,
+        21.9531,
+        21.0698,
+        21.0478,
+        21.0281
+      ],
+      "per_stream_decode_mean": 21.5346,
+      "per_stream_decode_min": 21.0281,
+      "ttft_median_s": 1.7034,
+      "ttft_max_s": 1.9899,
+      "completions_tokens_sum": 4800,
+      "completion_tokens_sum": 4800,
+      "prompt_tokens_sum": 430,
+      "barrier_wall_s": 30.5008,
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 1,
+        "host": "spark-2",
+        "mean_w": 40.658,
+        "joules": 1276.896,
+        "n_samples": 33,
+        "interval_s": 0.5,
+        "raw_samples_count": 33,
+        "samples_with_power": 33,
+        "joules_per_completion_tok": 0.26602,
+        "joules_per_prompt_tok": 2.96952558,
+        "decode_dominant_j_per_tok": 0.26602,
+        "prompt_heavy_j_per_tok": 2.96952558
+      },
+      "energy_joules": 1276.896,
+      "n_samples": 33,
+      "joules_per_completion_tok": 0.26602,
+      "joules_per_prompt_tok": 2.96952558,
+      "garble": {
+        "streams": 8,
+        "garbled": 6,
+        "clean": 2,
+        "kinds": {
+          "empty_content": 6
+        }
+      },
+      "burst_flag": false,
+      "burst_flags": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "empty_content_streams": 6,
+      "visible_content_streams": 2,
+      "truncated_flags": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "reasoning_contamination_flags": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "decode_is_tiny_sample": false,
+      "decode_span_s": [
+        28.148335042002145,
+        27.627222708018962,
+        27.62335454201093,
+        26.744787666015327,
+        27.326907792012207,
+        28.469429624965414,
+        28.503470874973573,
+        28.528998292051256
+      ],
+      "finish_reasons": [
+        "length",
+        "length",
+        "length",
+        "length",
+        "length",
+        "length",
+        "length",
+        "length"
+      ],
+      "reasoning_chars": [
+        2589,
+        2429,
+        2530,
+        2038,
+        2555,
+        2622,
+        2561,
+        2644
+      ],
+      "reasoning_tokens": [
+        599,
+        522,
+        599,
+        444,
+        599,
+        599,
+        599,
+        599
+      ],
+      "max_running_observed": 8,
+      "max_waiting_observed": 0,
+      "queueing_observed": false,
+      "queued_over_cap": false,
+      "queued_not_running_observed": false,
+      "active_streams_observed_max": 8,
+      "metrics_samples_count": 100,
+      "errors": []
+    },
+    {
+      "n": 16,
+      "n_ok": 16,
+      "n_launched": 16,
+      "decode_aggregate": 215.9437,
+      "decode_aggregate_content_window": 1761.143,
+      "wall_aggregate": 207.3691,
+      "per_stream_tok_s": [
+        14.1757,
+        15.1898,
+        15.2063,
+        14.3866,
+        14.5806,
+        13.8122,
+        14.7283,
+        14.3851,
+        13.9624,
+        13.6705,
+        14.9221,
+        14.338,
+        14.4517,
+        14.3153,
+        15.2098,
+        14.0205
+      ],
+      "per_stream_decode_mean": 14.4597,
+      "per_stream_decode_min": 13.6705,
+      "ttft_median_s": 3.2713,
+      "ttft_max_s": 3.8699,
+      "completions_tokens_sum": 9600,
+      "completion_tokens_sum": 9600,
+      "prompt_tokens_sum": 864,
+      "barrier_wall_s": 46.2946,
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 1,
+        "host": "spark-2",
+        "mean_w": 43.937,
+        "joules": 2091.345,
+        "n_samples": 50,
+        "interval_s": 0.5,
+        "raw_samples_count": 50,
+        "samples_with_power": 50,
+        "joules_per_completion_tok": 0.217848,
+        "joules_per_prompt_tok": 2.42053819,
+        "decode_dominant_j_per_tok": 0.217848,
+        "prompt_heavy_j_per_tok": 2.42053819
+      },
+      "energy_joules": 2091.345,
+      "n_samples": 50,
+      "joules_per_completion_tok": 0.217848,
+      "joules_per_prompt_tok": 2.42053819,
+      "garble": {
+        "streams": 16,
+        "garbled": 15,
+        "clean": 1,
+        "kinds": {
+          "empty_content": 15
+        }
+      },
+      "burst_flag": false,
+      "burst_flags": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "empty_content_streams": 15,
+      "visible_content_streams": 1,
+      "truncated_flags": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "reasoning_contamination_flags": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "decode_is_tiny_sample": false,
+      "decode_span_s": [
+        42.320855666999705,
+        39.49632074998226,
+        39.4567085839808,
+        41.70122350001475,
+        41.149240500002634,
+        43.432202416006476,
+        40.72957629204029,
+        41.70493429200724,
+        42.96480520803016,
+        43.88703358301427,
+        40.19746612501331,
+        41.84566987497965,
+        41.514183291990776,
+        41.91248395800358,
+        39.44284229102777,
+        42.79253412503749
+      ],
+      "finish_reasons": [
+        "length",
+        "length",
+        "length",
+        "length",
+        "length",
+        "length",
+        "length",
+        "length",
+        "length",
+        "length",
+        "length",
+        "length",
+        "length",
+        "length",
+        "length",
+        "length"
+      ],
+      "reasoning_chars": [
+        2592,
+        2692,
+        2449,
+        2629,
+        2585,
+        2648,
+        2455,
+        2648,
+        2705,
+        2572,
+        2499,
+        2625,
+        2657,
+        2607,
+        2702,
+        2631
+      ],
+      "reasoning_tokens": [
+        599,
+        599,
+        599,
+        599,
+        599,
+        599,
+        545,
+        599,
+        599,
+        599,
+        599,
+        599,
+        599,
+        599,
+        599,
+        599
+      ],
+      "max_running_observed": 16,
+      "max_waiting_observed": 0,
+      "queueing_observed": false,
+      "queued_over_cap": false,
+      "queued_not_running_observed": false,
+      "active_streams_observed_max": 16,
+      "metrics_samples_count": 146,
+      "errors": []
+    }
+  ],
+  "ceiling": {
+    "ladder": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "max_num_seqs_ceiling": 16,
+    "max_num_seqs_ceiling_source": "verified vLLM launch arg --max-num-seqs 16",
+    "stop_reason": "max_num_seqs_ceiling_16_verified_at_C16_all_active",
+    "first_all_fail_rung": null,
+    "queued_rungs": [],
+    "active_stream_note": "max_running_observed is the simultaneous active stream count read from vLLM metrics; queued-not-running streams are never counted as active.",
+    "saturation_note": "peak decode_aggregate at C16 (215.9437 tok/s); ceiling cap is 16 sequences"
+  },
+  "max_num_seqs_ceiling": 16,
+  "garble": {
+    "streams": 31,
+    "garbled": 28,
+    "clean": 3,
+    "kinds": {
+      "empty_content": 28
+    },
+    "cells": {
+      "C1": {
+        "streams": 1,
+        "garbled": 1,
+        "clean": 0,
+        "kinds": {
+          "empty_content": 1
+        },
+        "samples": []
+      },
+      "C2": {
+        "streams": 2,
+        "garbled": 2,
+        "clean": 0,
+        "kinds": {
+          "empty_content": 2
+        },
+        "samples": []
+      },
+      "C4": {
+        "streams": 4,
+        "garbled": 4,
+        "clean": 0,
+        "kinds": {
+          "empty_content": 4
+        },
+        "samples": []
+      },
+      "C8": {
+        "streams": 8,
+        "garbled": 6,
+        "clean": 2,
+        "kinds": {
+          "empty_content": 6
+        },
+        "samples": []
+      },
+      "C16": {
+        "streams": 16,
+        "garbled": 15,
+        "clean": 1,
+        "kinds": {
+          "empty_content": 15
+        },
+        "samples": []
+      }
+    }
+  },
+  "energy": {
+    "rail": "gpu_nvidia_smi",
+    "nodes": 1,
+    "host": "spark-2",
+    "mean_w": 32.432,
+    "joules": 459.2286,
+    "n_samples": 16,
+    "interval_s": 0.5,
+    "raw_samples_count": 16,
+    "samples_with_power": 16,
+    "joules_per_completion_tok": 0.765381,
+    "joules_per_prompt_tok": 8.50423333,
+    "decode_dominant_j_per_tok": 0.765381,
+    "prompt_heavy_j_per_tok": 8.50423333
+  },
+  "burst_flag": false,
+  "note": "REASONING-ON-LOW: Mistral tokenizer path rejects thinking-off and chat_template_kwargs; all requests use reasoning_effort=low. Timing is all-delta (reasoning + content + tool/call args) from first generated delta; reasoning tokens/reasoning text are captured separately from visible content. Frozen sparkdash-conc-sweep-v1 prose-600 (max_tokens=600 min_tokens=600 ignore_eos=true), T=0 top_p=1, unique salt per stream, empty KV. Ladder C1..C16 with vLLM metrics polling to separate active vs queued streams. decode_aggregate is all-delta; per-rung timestamped energy."
+}

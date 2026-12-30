@@ -1,0 +1,216 @@
+{
+  "run_id": "2026-12-24_8015-nemochonk-full_tools-omp-v1",
+  "when": "2026-12-24T00:26:40Z",
+  "strain_id": "nemochonk-nano-95b-a7b/vllm-tp1/tonyd2wild/340d87d",
+  "checkpoint": "nemochonk-nano-95b-a7b",
+  "recipe_repo": "https://github.com/tonyd2wild/Mistral5-NemoChonk-Nano-DGX-Spark",
+  "recipe_sha_at_bench": "340d87d",
+  "live_sha_match": true,
+  "protocol": {
+    "id": "tools-omp-v1",
+    "metric": "tool_calls_present",
+    "max_tokens": 128,
+    "ignore_eos": false
+  },
+  "lane": "tools",
+  "host": "spark-2",
+  "port": 8015,
+  "nodes": 1,
+  "served_id": "nemochonk-nano",
+  "thinking": true,
+  "reasoning_effort": "low",
+  "reasoning_mode": "reasoning-on-low (always on; cannot disable)",
+  "source": "scripts/yume_arasaki_night1_nemochonk_full.py",
+  "headline": {
+    "tool_calls_present": 1,
+    "xml_in_content": false,
+    "tool_calls_present_all_repeats": true
+  },
+  "rows": [
+    {
+      "repeat": 1,
+      "tool_calls_present": true,
+      "tool_names": [
+        "get_weather"
+      ],
+      "tool_calls": [
+        {
+          "id": "U8CSOA75I",
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "arguments": "{\"city\": \"Tokyo\"}"
+          }
+        }
+      ],
+      "xml_in_content": false,
+      "content": "",
+      "finish_reason": "tool_calls",
+      "prompt_tokens": 92,
+      "usage_prompt_tokens": 92,
+      "completion_tokens": 37,
+      "usage": {
+        "prompt_tokens": 92,
+        "total_tokens": 129,
+        "completion_tokens": 37,
+        "completion_tokens_details": {
+          "reasoning_tokens": 22
+        }
+      },
+      "reasoning_chars": 90,
+      "reasoning_tokens": 22,
+      "reasoning_delta_keys": [
+        "reasoning"
+      ],
+      "wall_s": 0.8986424999893643,
+      "wall_tok_s": 41.173214042778866,
+      "ttft_s": 0.37534974998561665,
+      "ttft_content_s": 0.8145860419899691,
+      "decode_tok_s": 70.70612004415314,
+      "decode_span_s": 0.5191405000223313,
+      "burst_flag": false,
+      "decode_is_tiny_sample": false,
+      "truncated": false,
+      "reasoning_contamination": false,
+      "content_empty": true,
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 1,
+        "host": "spark-2",
+        "mean_w": 27.283,
+        "joules": 35.7622,
+        "n_samples": 3,
+        "interval_s": 0.5,
+        "raw_samples_count": 3,
+        "samples_with_power": 3,
+        "joules_per_completion_tok": 0.966546,
+        "joules_per_prompt_tok": 0.38871957,
+        "decode_dominant_j_per_tok": 0.966546,
+        "prompt_heavy_j_per_tok": 0.38871957
+      },
+      "energy_joules": 35.7622,
+      "n_samples": 3,
+      "joules_per_completion_tok": 0.966546,
+      "joules_per_prompt_tok": 0.38871957,
+      "garble": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 0,
+        "script": {}
+      }
+    },
+    {
+      "repeat": 2,
+      "tool_calls_present": true,
+      "tool_names": [
+        "get_weather"
+      ],
+      "tool_calls": [
+        {
+          "id": "d2azEgin9",
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "arguments": "{\"city\": \"Tokyo\"}"
+          }
+        }
+      ],
+      "xml_in_content": false,
+      "content": "",
+      "finish_reason": "tool_calls",
+      "prompt_tokens": 91,
+      "usage_prompt_tokens": 91,
+      "completion_tokens": 39,
+      "usage": {
+        "prompt_tokens": 91,
+        "total_tokens": 130,
+        "completion_tokens": 39,
+        "completion_tokens_details": {
+          "reasoning_tokens": 24
+        }
+      },
+      "reasoning_chars": 94,
+      "reasoning_tokens": 24,
+      "reasoning_delta_keys": [
+        "reasoning"
+      ],
+      "wall_s": 0.8464067500026431,
+      "wall_tok_s": 46.07713726276192,
+      "ttft_s": 0.3743193330010399,
+      "ttft_content_s": 0.8052618330111727,
+      "decode_tok_s": 82.61181847993961,
+      "decode_span_s": 0.4676512079895474,
+      "burst_flag": false,
+      "decode_is_tiny_sample": false,
+      "truncated": false,
+      "reasoning_contamination": false,
+      "content_empty": true,
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 1,
+        "host": "spark-2",
+        "mean_w": 27.073,
+        "joules": 33.5148,
+        "n_samples": 3,
+        "interval_s": 0.5,
+        "raw_samples_count": 3,
+        "samples_with_power": 3,
+        "joules_per_completion_tok": 0.859354,
+        "joules_per_prompt_tok": 0.36829451,
+        "decode_dominant_j_per_tok": 0.859354,
+        "prompt_heavy_j_per_tok": 0.36829451
+      },
+      "energy_joules": 33.5148,
+      "n_samples": 3,
+      "joules_per_completion_tok": 0.859354,
+      "joules_per_prompt_tok": 0.36829451,
+      "garble": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 0,
+        "script": {}
+      }
+    }
+  ],
+  "energy": {
+    "rail": "gpu_nvidia_smi",
+    "nodes": 1,
+    "host": "spark-2",
+    "mean_w": 27.283,
+    "joules": 35.7622,
+    "n_samples": 3,
+    "interval_s": 0.5,
+    "raw_samples_count": 3,
+    "samples_with_power": 3,
+    "joules_per_completion_tok": 0.966546,
+    "joules_per_prompt_tok": 0.38871957,
+    "decode_dominant_j_per_tok": 0.966546,
+    "prompt_heavy_j_per_tok": 0.38871957
+  },
+  "garble": {
+    "streams": 2,
+    "garbled": 0,
+    "clean": 2,
+    "kinds": {},
+    "cells": {
+      "tools_r1": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 0,
+        "script": {}
+      },
+      "tools_r2": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 0,
+        "script": {}
+      }
+    }
+  },
+  "burst_flag": false,
+  "note": "REASONING-ON-LOW: Mistral tokenizer path rejects thinking-off and chat_template_kwargs; all requests use reasoning_effort=low. Timing is all-delta (reasoning + content + tool/call args) from first generated delta; reasoning tokens/reasoning text are captured separately from visible content. Frozen tools-omp-v1, max_tokens=128, tool_choice=auto, two independent repeats, T=0 top_p=1. Tiny completion is a parser/quality gate, not a speed headline. Single-Spark GPU rail."
+}

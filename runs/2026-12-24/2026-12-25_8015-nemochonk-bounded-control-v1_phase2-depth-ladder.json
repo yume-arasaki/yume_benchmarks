@@ -1,0 +1,2023 @@
+{
+  "run_id": "2026-12-25_8015-nemochonk-bounded-control-v1_phase2-depth-ladder",
+  "when": "2026-12-25T10:22:37Z",
+  "strain_id": "nemochonk-nano-95b-a7b/vllm-tp1/tonyd2wild/340d87d",
+  "checkpoint": "nemochonk-nano-95b-a7b",
+  "recipe_repo": "https://github.com/tonyd2wild/Mistral5-NemoChonk-Nano-DGX-Spark",
+  "recipe_sha_at_bench": "340d87d",
+  "live_sha_match": true,
+  "protocol": {
+    "id": "ctx-bounded-reasoning-control-v1",
+    "metric": "visible_decode_tok_s",
+    "experiment_version": "bounded-control-v1",
+    "budget_policy": {
+      "initial_max_tokens": 4096,
+      "retry_max_tokens": 8192,
+      "max_retries": 1
+    },
+    "eos_policy": "natural EOS; ignore_eos=false, min_tokens absent",
+    "not_frozen_protocol": true,
+    "distinct_from": [
+      "ctx-decode-256-v1",
+      "ctx-decode-reasoning-recovery-v1"
+    ]
+  },
+  "lane": "phase2-depth-ladder",
+  "host": "spark-2",
+  "port": 8015,
+  "nodes": 1,
+  "served_id": "nemochonk-nano",
+  "thinking": true,
+  "reasoning_effort": "low",
+  "reasoning_mode": "reasoning-on-low",
+  "source": "scripts/nemochonk_bounded_control.py",
+  "experiment_prefix": "2026-12-25_8015-nemochonk-bounded-control-v1_",
+  "headline": {
+    "depths_run": [
+      32768,
+      131072,
+      262144,
+      524288,
+      900000,
+      1000000
+    ],
+    "complete_visible_answers": 6,
+    "stop_rule_triggered": false,
+    "stopped_after_depth": null
+  },
+  "rows": [
+    {
+      "cell_id": "p2_B_32768",
+      "workload": "ctx-bounded-control",
+      "variant": "B",
+      "depth_target": 32768,
+      "concurrency": 1,
+      "repeat": 1,
+      "prompt": {
+        "depth_target": 32768,
+        "target_raw_tokens": 32748,
+        "fresh_salt": "ad787b7f",
+        "filler_target": 32707,
+        "filler_sha256": "157de32ab35b2686948cfeb7e54c2368276b2ed1fd1bfc8838e45f93b9aface8",
+        "filler_chars": 59421,
+        "calibration_attempts": [
+          {
+            "attempt": 1,
+            "guess_total": 32748,
+            "filler_target": 32707,
+            "overhead_tokens": 41,
+            "raw_token_count": 32824
+          }
+        ],
+        "instruction_text": "Ignore the numbered filler. Then write a numbered list of exactly 10 unique RoCEv2 facts. Write one sentence per fact. Stop after fact 10.",
+        "prompt_sha256": "d134673c700cbaec1bd4e559d4be7cac2f4f20ea476f07f750f490910f807a0a",
+        "prompt_chars": 59572,
+        "raw_token_estimate": 32824,
+        "tokenizer": "container MistralTokenizer (instruct_tokenizer.tokenizer.encode bos=False eos=False)",
+        "method": "same filler family/pack helper and target depth-20 as recovery experiment; fresh salt per cell/repetition",
+        "variant": "B",
+        "pair_id": null,
+        "pair_position": null
+      },
+      "prompt_tokens": 32839,
+      "max_tokens": 4096,
+      "initial_max_tokens": 4096,
+      "remaining_context_tokens": 1015737,
+      "remaining_after_max_tokens": 1011641,
+      "original": {
+        "protocol_id": "ctx-decode-256-v1",
+        "source_isolate_sha256": "5e96c0a875a67ed398262e056d9f84821d299e38674fe396bf8059183ef48868",
+        "source_isolate": "2026-12-24_8015-nemochonk-full_ctx-decode-256.json",
+        "depth_target": 32768,
+        "concurrency": 1,
+        "repeat": 1,
+        "row_index": 1,
+        "original_max_tokens": 256,
+        "original_eos": "max_tokens=256 ignore_eos=true min_tokens=256",
+        "workload_note": "original open-ended ctx-decode instruction; different frozen budget/EOS"
+      },
+      "recovery": {
+        "protocol_id": "ctx-decode-reasoning-recovery-v1",
+        "source_isolate_sha256": "68ee169c966e60de6acf1c9da738dc763cd84716d4b21195c87083032307320c",
+        "source_isolate": "2026-12-25_8015-nemochonk-reasoning-recovery-v1_ctx-decode-recovery.json",
+        "depth_target": 32768,
+        "concurrency": 1,
+        "repeat": 1,
+        "row_index": 1,
+        "recovery_max_tokens": 8192,
+        "recovery_eos": "natural EOS 4096 -> 8192 retry; reason recovery protocol",
+        "workload_note": "recovery open-ended ctx-decode instruction; same prompt family but open-ended instruction"
+      },
+      "status": "ok",
+      "error": null,
+      "model_echo": "nemochonk-nano",
+      "request": {
+        "max_tokens": 4096,
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "reasoning_effort": "low",
+        "stream": true,
+        "ignore_eos": false,
+        "min_tokens": null,
+        "eos_policy": "natural EOS; no min_tokens, no ignore_eos"
+      },
+      "completion_tokens": 777,
+      "reasoning_tokens": 591,
+      "visible_content_tokens": 183,
+      "visible_tokens_server_estimate": 186,
+      "reasoning_fraction": 0.7606177606177607,
+      "visible_fraction": 0.23552123552123552,
+      "reasoning_delta_count": 282,
+      "reasoning_chars": 2181,
+      "reasoning_delta_keys": [
+        "reasoning"
+      ],
+      "content_delta_count": 53,
+      "time_to_first_generated_delta_s": 10.802946915966459,
+      "time_to_first_visible_content_s": 22.39503233297728,
+      "time_before_visible_s": 22.39503233297728,
+      "reasoning_lead_s": 11.592085417010821,
+      "last_generated_delta_s": 24.518695415987168,
+      "last_visible_content_s": 24.518695415987168,
+      "all_delta_window_s": 13.764003625023179,
+      "all_delta_decode_tok_s": 56.45159803557459,
+      "visible_window_s": 2.1236630830098875,
+      "visible_window_basis": "first_visible_to_last_visible",
+      "visible_decode_tok_s": 86.17186100001908,
+      "visible_decode_to_end_tok_s": 84.25731656233658,
+      "visible_decode_span_tok_s": 86.17186100001908,
+      "visible_tokens_per_wall_s": 7.449031970600783,
+      "wall_s": 24.566950540989637,
+      "wall_tok_s_total_completion": 31.627857055501682,
+      "prefill_tok_s": 3039.818695347365,
+      "prefill_tok_s_method": "usage.prompt_tokens / time_to_first_generated_delta_s (client stream TTFT; includes prompt processing; cache-assisted when prefix cache hit)",
+      "finish_reason": "stop",
+      "truncated": false,
+      "empty_content": false,
+      "visible_content_length_chars": 743,
+      "burst_span_s": 13.715748500020709,
+      "burst_threshold_s": 3.885,
+      "burst_flag": false,
+      "xml_in_content": false,
+      "reasoning_contamination": false,
+      "garble": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 743,
+        "script": {}
+      },
+      "checks": {
+        "variant": "B",
+        "visible_exists": true,
+        "visible_adequate_threshold": 32,
+        "visible_adequate": true,
+        "parse_method": "line",
+        "item_count": 10,
+        "item_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "numbered_sequence_from_1": true,
+        "exactly_10_numbered_items": true,
+        "empty_or_malformed_items": 0,
+        "duplicate_items_exact": [],
+        "duplicate_items_near": [],
+        "duplicate_items_near_count": 0,
+        "all_items_distinct": true,
+        "sentence_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "one_sentence_per_item": true,
+        "on_topic_fraction": 1.0,
+        "on_topic_heuristic": true,
+        "on_topic_basis": "heuristic keyword check only; factual accuracy is not scored",
+        "natural_stop": true,
+        "task_complete": true,
+        "complete_visible_answer": true,
+        "malformed": false,
+        "items": [
+          {
+            "number": 1,
+            "text": "RoCEv2 stands for RDMA over Converged Ethernet version 2."
+          },
+          {
+            "number": 2,
+            "text": "It carries RDMA traffic over UDP/IP, allowing Layer 3 routing."
+          },
+          {
+            "number": 3,
+            "text": "It commonly uses UDP destination port 4791."
+          },
+          {
+            "number": 4,
+            "text": "Unlike RoCEv1, it is not restricted to a single Layer 2 broadcast domain."
+          },
+          {
+            "number": 5,
+            "text": "It supports both IPv4 and IPv6 networks."
+          },
+          {
+            "number": 6,
+            "text": "It requires a lossless Ethernet fabric, typically using Priority Flow Control."
+          },
+          {
+            "number": 7,
+            "text": "Congestion-control mechanisms such as DCQCN and ECN help prevent packet loss and queue buildup."
+          },
+          {
+            "number": 8,
+            "text": "It can use ECMP to distribute traffic across multiple equal-cost paths."
+          },
+          {
+            "number": 9,
+            "text": "RoCEv2 packets contain an InfiniBand Base Transport Header after the UDP header."
+          },
+          {
+            "number": 10,
+            "text": "RoCEv2 provides low-latency, high-bandwidth RDMA but depends on correct end-to-end fabric configuration."
+          }
+        ]
+      },
+      "cache": {
+        "before": {
+          "when": "2026-12-25T09:48:10Z",
+          "prefix_cache_queries": 107209732.0,
+          "prefix_cache_hits": 93636224.0,
+          "prompt_tokens_cached": 93636224.0
+        },
+        "after": {
+          "when": "2026-12-25T09:48:35Z",
+          "prefix_cache_queries": 107242571.0,
+          "prefix_cache_hits": 93636224.0,
+          "prompt_tokens_cached": 93636224.0
+        },
+        "prefix_cache_queries_delta": 32839.0,
+        "prefix_cache_hits_delta": 0.0,
+        "cached_tokens_usage": null,
+        "cached_tokens_usage_available": false,
+        "hit_fraction_of_prompt": 0.0,
+        "cache_status": "no_cache_hit_observed"
+      },
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 1,
+        "host": "spark-2",
+        "mean_w": 49.76,
+        "joules": 1310.0517,
+        "n_samples": 27,
+        "interval_s": 0.5,
+        "raw_samples_count": 27,
+        "samples_with_power": 27,
+        "total_measured_gpu_rail_joules": 1310.0517,
+        "joules_per_completion_tok": 1.686038,
+        "joules_per_visible_tok_whole_request": 7.158752,
+        "joules_per_visible_tok_label": "whole-request GPU-rail energy including reasoning and prompt processing; not wall power",
+        "energy_scope_note": "nvidia-smi GPU rail on spark-2 only; trapezoid over timestamped samples; not wall power"
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "max_tokens": 4096,
+          "completion_tokens": 777,
+          "reasoning_tokens": 591,
+          "visible_content_tokens": 183,
+          "visible_decode_tok_s": 86.17186100001908,
+          "all_delta_decode_tok_s": 56.45159803557459,
+          "time_to_first_visible_content_s": 22.39503233297728,
+          "finish_reason": "stop",
+          "empty_content": false,
+          "truncated": false,
+          "item_count": 10,
+          "exact_10_numbered_items": true,
+          "complete_visible_answer": true,
+          "attempt_success": true,
+          "needs_retry": false,
+          "retry_reason": null,
+          "cache_status": "no_cache_hit_observed",
+          "prefix_cache_hits_delta": 0.0,
+          "energy": {
+            "joules": 1310.0517,
+            "n_samples": 27,
+            "mean_w": 49.76,
+            "joules_per_completion_tok": 1.686038,
+            "joules_per_visible_tok_whole_request": 7.158752,
+            "joules_per_visible_tok_label": "whole-request GPU-rail energy including reasoning and prompt processing; not wall power"
+          }
+        }
+      ],
+      "retry_used": false,
+      "final_max_tokens": 4096,
+      "failed_attempt_energy_joules": 0.0,
+      "failed_attempts_count": 0,
+      "visible_content_preview": "1. RoCEv2 stands for RDMA over Converged Ethernet version 2.\n2. It carries RDMA traffic over UDP/IP, allowing Layer 3 routing.\n3. It commonly uses UDP destination port 4791.\n4. Unlike RoCEv1, it is not restricted to a single Layer 2 broadca",
+      "phase": 2,
+      "baseline_8k": {
+        "isolate_sha256": "362c364fe5a60f89254c0364efc38a11ec644aecb310859fde3cf400b468b4ae",
+        "depth_target": 8192,
+        "results": [
+          {
+            "repeat": 1,
+            "complete_visible_answer": true,
+            "visible_content_tokens": 223,
+            "reasoning_tokens": 547,
+            "time_to_first_visible_content_s": 11.713652707985602,
+            "visible_decode_tok_s": 81.60985876297825
+          },
+          {
+            "repeat": 2,
+            "complete_visible_answer": true,
+            "visible_content_tokens": 185,
+            "reasoning_tokens": 571,
+            "time_to_first_visible_content_s": 13.736822917009704,
+            "visible_decode_tok_s": 86.62799028857047
+          },
+          {
+            "repeat": 3,
+            "complete_visible_answer": true,
+            "visible_content_tokens": 248,
+            "reasoning_tokens": 632,
+            "time_to_first_visible_content_s": 12.7060899999924,
+            "visible_decode_tok_s": 94.76358434850337
+          }
+        ]
+      }
+    },
+    {
+      "cell_id": "p2_B_131072",
+      "workload": "ctx-bounded-control",
+      "variant": "B",
+      "depth_target": 131072,
+      "concurrency": 1,
+      "repeat": 1,
+      "prompt": {
+        "depth_target": 131072,
+        "target_raw_tokens": 131052,
+        "fresh_salt": "e1068a06",
+        "filler_target": 133476,
+        "filler_sha256": "41daaec5ffaf4f150eb61ebc0938412c951e44dcceb507d52dce4d0ffb797582",
+        "filler_chars": 242469,
+        "calibration_attempts": [
+          {
+            "attempt": 1,
+            "guess_total": 131052,
+            "filler_target": 131011,
+            "overhead_tokens": 41,
+            "raw_token_count": 128632
+          },
+          {
+            "attempt": 2,
+            "guess_total": 133517,
+            "filler_target": 133476,
+            "overhead_tokens": 41,
+            "raw_token_count": 131029
+          }
+        ],
+        "instruction_text": "Ignore the numbered filler. Then write a numbered list of exactly 10 unique RoCEv2 facts. Write one sentence per fact. Stop after fact 10.",
+        "prompt_sha256": "466b5be7206cd6ac5a38faf5092fb25e7e9900ad218fbc38de89a0526168d791",
+        "prompt_chars": 242620,
+        "raw_token_estimate": 131029,
+        "tokenizer": "container MistralTokenizer (instruct_tokenizer.tokenizer.encode bos=False eos=False)",
+        "method": "same filler family/pack helper and target depth-20 as recovery experiment; fresh salt per cell/repetition",
+        "variant": "B",
+        "pair_id": null,
+        "pair_position": null
+      },
+      "prompt_tokens": 131044,
+      "max_tokens": 4096,
+      "initial_max_tokens": 4096,
+      "remaining_context_tokens": 917532,
+      "remaining_after_max_tokens": 913436,
+      "original": {
+        "protocol_id": "ctx-decode-256-v1",
+        "source_isolate_sha256": "5e96c0a875a67ed398262e056d9f84821d299e38674fe396bf8059183ef48868",
+        "source_isolate": "2026-12-24_8015-nemochonk-full_ctx-decode-256.json",
+        "depth_target": 131072,
+        "concurrency": 1,
+        "repeat": 1,
+        "row_index": 2,
+        "original_max_tokens": 256,
+        "original_eos": "max_tokens=256 ignore_eos=true min_tokens=256",
+        "workload_note": "original open-ended ctx-decode instruction; different frozen budget/EOS"
+      },
+      "recovery": {
+        "protocol_id": "ctx-decode-reasoning-recovery-v1",
+        "source_isolate_sha256": "68ee169c966e60de6acf1c9da738dc763cd84716d4b21195c87083032307320c",
+        "source_isolate": "2026-12-25_8015-nemochonk-reasoning-recovery-v1_ctx-decode-recovery.json",
+        "depth_target": 131072,
+        "concurrency": 1,
+        "repeat": 1,
+        "row_index": 2,
+        "recovery_max_tokens": 8192,
+        "recovery_eos": "natural EOS 4096 -> 8192 retry; reason recovery protocol",
+        "workload_note": "recovery open-ended ctx-decode instruction; same prompt family but open-ended instruction"
+      },
+      "status": "ok",
+      "error": null,
+      "model_echo": "nemochonk-nano",
+      "request": {
+        "max_tokens": 4096,
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "reasoning_effort": "low",
+        "stream": true,
+        "ignore_eos": false,
+        "min_tokens": null,
+        "eos_policy": "natural EOS; no min_tokens, no ignore_eos"
+      },
+      "completion_tokens": 1124,
+      "reasoning_tokens": 930,
+      "visible_content_tokens": 191,
+      "visible_tokens_server_estimate": 194,
+      "reasoning_fraction": 0.8274021352313167,
+      "visible_fraction": 0.1699288256227758,
+      "reasoning_delta_count": 407,
+      "reasoning_chars": 3684,
+      "reasoning_delta_keys": [
+        "reasoning"
+      ],
+      "content_delta_count": 54,
+      "time_to_first_generated_delta_s": 47.004605624999385,
+      "time_to_first_visible_content_s": 64.04854574997444,
+      "time_before_visible_s": 64.04854574997444,
+      "reasoning_lead_s": 17.04394012497505,
+      "last_generated_delta_s": 66.27408412500517,
+      "last_visible_content_s": 66.27408412500517,
+      "all_delta_window_s": 19.27279591700062,
+      "all_delta_decode_tok_s": 58.32054699487138,
+      "visible_window_s": 2.2255383750307374,
+      "visible_window_basis": "first_visible_to_last_visible",
+      "visible_decode_tok_s": 85.82193061369344,
+      "visible_decode_to_end_tok_s": 85.69419371291869,
+      "visible_decode_span_tok_s": 85.82193061369344,
+      "visible_tokens_per_wall_s": 2.881826920733506,
+      "wall_s": 66.277401542,
+      "wall_tok_s_total_completion": 16.959023345049534,
+      "prefill_tok_s": 2787.897021101785,
+      "prefill_tok_s_method": "usage.prompt_tokens / time_to_first_generated_delta_s (client stream TTFT; includes prompt processing; cache-assisted when prefix cache hit)",
+      "finish_reason": "stop",
+      "truncated": false,
+      "empty_content": false,
+      "visible_content_length_chars": 781,
+      "burst_span_s": 19.26947850000579,
+      "burst_threshold_s": 5.62,
+      "burst_flag": false,
+      "xml_in_content": false,
+      "reasoning_contamination": false,
+      "garble": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 781,
+        "script": {}
+      },
+      "checks": {
+        "variant": "B",
+        "visible_exists": true,
+        "visible_adequate_threshold": 32,
+        "visible_adequate": true,
+        "parse_method": "line",
+        "item_count": 10,
+        "item_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "numbered_sequence_from_1": true,
+        "exactly_10_numbered_items": true,
+        "empty_or_malformed_items": 0,
+        "duplicate_items_exact": [],
+        "duplicate_items_near": [],
+        "duplicate_items_near_count": 0,
+        "all_items_distinct": true,
+        "sentence_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "one_sentence_per_item": true,
+        "on_topic_fraction": 1.0,
+        "on_topic_heuristic": true,
+        "on_topic_basis": "heuristic keyword check only; factual accuracy is not scored",
+        "natural_stop": true,
+        "task_complete": true,
+        "complete_visible_answer": true,
+        "malformed": false,
+        "items": [
+          {
+            "number": 1,
+            "text": "RoCEv2 stands for RDMA over Converged Ethernet version 2."
+          },
+          {
+            "number": 2,
+            "text": "RoCEv2 lets a network adapter perform RDMA data transfers without continuous CPU involvement on the remote host."
+          },
+          {
+            "number": 3,
+            "text": "RoCEv2 encapsulates RoCE traffic in UDP and IP packets."
+          },
+          {
+            "number": 4,
+            "text": "RoCEv2 supports Layer 3 routing, whereas RoCEv1 is confined to a Layer 2 network."
+          },
+          {
+            "number": 5,
+            "text": "RoCEv2 commonly uses UDP destination port 4791."
+          },
+          {
+            "number": 6,
+            "text": "RoCEv2 uses queue pairs and completion queues to manage RDMA operations."
+          },
+          {
+            "number": 7,
+            "text": "RoCEv2 depends on a lossless Ethernet fabric to maintain performance."
+          },
+          {
+            "number": 8,
+            "text": "Priority-based Flow Control can pause selected Ethernet traffic classes during congestion."
+          },
+          {
+            "number": 9,
+            "text": "Explicit Congestion Notification can help RoCEv2 deployments detect and manage congestion."
+          },
+          {
+            "number": 10,
+            "text": "RoCEv2 does not use TCP and instead relies on Ethernet, IP, and UDP."
+          }
+        ]
+      },
+      "cache": {
+        "before": {
+          "when": "2026-12-25T09:48:35Z",
+          "prefix_cache_queries": 107242571.0,
+          "prefix_cache_hits": 93636224.0,
+          "prompt_tokens_cached": 93636224.0
+        },
+        "after": {
+          "when": "2026-12-25T09:49:43Z",
+          "prefix_cache_queries": 107373615.0,
+          "prefix_cache_hits": 93636224.0,
+          "prompt_tokens_cached": 93636224.0
+        },
+        "prefix_cache_queries_delta": 131044.0,
+        "prefix_cache_hits_delta": 0.0,
+        "cached_tokens_usage": null,
+        "cached_tokens_usage_available": false,
+        "hit_fraction_of_prompt": 0.0,
+        "cache_status": "no_cache_hit_observed"
+      },
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 1,
+        "host": "spark-2",
+        "mean_w": 61.673,
+        "joules": 4241.419,
+        "n_samples": 68,
+        "interval_s": 0.5,
+        "raw_samples_count": 68,
+        "samples_with_power": 68,
+        "total_measured_gpu_rail_joules": 4241.419,
+        "joules_per_completion_tok": 3.773504,
+        "joules_per_visible_tok_whole_request": 22.206382,
+        "joules_per_visible_tok_label": "whole-request GPU-rail energy including reasoning and prompt processing; not wall power",
+        "energy_scope_note": "nvidia-smi GPU rail on spark-2 only; trapezoid over timestamped samples; not wall power"
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "max_tokens": 4096,
+          "completion_tokens": 1124,
+          "reasoning_tokens": 930,
+          "visible_content_tokens": 191,
+          "visible_decode_tok_s": 85.82193061369344,
+          "all_delta_decode_tok_s": 58.32054699487138,
+          "time_to_first_visible_content_s": 64.04854574997444,
+          "finish_reason": "stop",
+          "empty_content": false,
+          "truncated": false,
+          "item_count": 10,
+          "exact_10_numbered_items": true,
+          "complete_visible_answer": true,
+          "attempt_success": true,
+          "needs_retry": false,
+          "retry_reason": null,
+          "cache_status": "no_cache_hit_observed",
+          "prefix_cache_hits_delta": 0.0,
+          "energy": {
+            "joules": 4241.419,
+            "n_samples": 68,
+            "mean_w": 61.673,
+            "joules_per_completion_tok": 3.773504,
+            "joules_per_visible_tok_whole_request": 22.206382,
+            "joules_per_visible_tok_label": "whole-request GPU-rail energy including reasoning and prompt processing; not wall power"
+          }
+        }
+      ],
+      "retry_used": false,
+      "final_max_tokens": 4096,
+      "failed_attempt_energy_joules": 0.0,
+      "failed_attempts_count": 0,
+      "visible_content_preview": "1. RoCEv2 stands for RDMA over Converged Ethernet version 2.\n2. RoCEv2 lets a network adapter perform RDMA data transfers without continuous CPU involvement on the remote host.\n3. RoCEv2 encapsulates RoCE traffic in UDP and IP packets.\n4. R",
+      "phase": 2,
+      "baseline_8k": {
+        "isolate_sha256": "362c364fe5a60f89254c0364efc38a11ec644aecb310859fde3cf400b468b4ae",
+        "depth_target": 8192,
+        "results": [
+          {
+            "repeat": 1,
+            "complete_visible_answer": true,
+            "visible_content_tokens": 223,
+            "reasoning_tokens": 547,
+            "time_to_first_visible_content_s": 11.713652707985602,
+            "visible_decode_tok_s": 81.60985876297825
+          },
+          {
+            "repeat": 2,
+            "complete_visible_answer": true,
+            "visible_content_tokens": 185,
+            "reasoning_tokens": 571,
+            "time_to_first_visible_content_s": 13.736822917009704,
+            "visible_decode_tok_s": 86.62799028857047
+          },
+          {
+            "repeat": 3,
+            "complete_visible_answer": true,
+            "visible_content_tokens": 248,
+            "reasoning_tokens": 632,
+            "time_to_first_visible_content_s": 12.7060899999924,
+            "visible_decode_tok_s": 94.76358434850337
+          }
+        ]
+      }
+    },
+    {
+      "cell_id": "p2_B_262144",
+      "workload": "ctx-bounded-control",
+      "variant": "B",
+      "depth_target": 262144,
+      "concurrency": 1,
+      "repeat": 1,
+      "prompt": {
+        "depth_target": 262144,
+        "target_raw_tokens": 262124,
+        "fresh_salt": "8ef0de35",
+        "filler_target": 267076,
+        "filler_sha256": "11291ec70931f28e05355a29fdc0a7ebe09fe28bf50f76d647cbaf4da724221d",
+        "filler_chars": 475020,
+        "calibration_attempts": [
+          {
+            "attempt": 1,
+            "guess_total": 262124,
+            "filler_target": 262083,
+            "overhead_tokens": 41,
+            "raw_token_count": 257224
+          },
+          {
+            "attempt": 2,
+            "guess_total": 267117,
+            "filler_target": 267076,
+            "overhead_tokens": 41,
+            "raw_token_count": 262120
+          }
+        ],
+        "instruction_text": "Ignore the numbered filler. Then write a numbered list of exactly 10 unique RoCEv2 facts. Write one sentence per fact. Stop after fact 10.",
+        "prompt_sha256": "6d3db40df40820c495d945e73be8675070b366ee858668642a11214e61a77ea9",
+        "prompt_chars": 475171,
+        "raw_token_estimate": 262120,
+        "tokenizer": "container MistralTokenizer (instruct_tokenizer.tokenizer.encode bos=False eos=False)",
+        "method": "same filler family/pack helper and target depth-20 as recovery experiment; fresh salt per cell/repetition",
+        "variant": "B",
+        "pair_id": null,
+        "pair_position": null
+      },
+      "prompt_tokens": 262135,
+      "max_tokens": 4096,
+      "initial_max_tokens": 4096,
+      "remaining_context_tokens": 786441,
+      "remaining_after_max_tokens": 782345,
+      "original": {
+        "protocol_id": "ctx-decode-256-v1",
+        "source_isolate_sha256": "5e96c0a875a67ed398262e056d9f84821d299e38674fe396bf8059183ef48868",
+        "source_isolate": "2026-12-24_8015-nemochonk-full_ctx-decode-256.json",
+        "depth_target": 262144,
+        "concurrency": 1,
+        "repeat": 1,
+        "row_index": 3,
+        "original_max_tokens": 256,
+        "original_eos": "max_tokens=256 ignore_eos=true min_tokens=256",
+        "workload_note": "original open-ended ctx-decode instruction; different frozen budget/EOS"
+      },
+      "recovery": {
+        "protocol_id": "ctx-decode-reasoning-recovery-v1",
+        "source_isolate_sha256": "68ee169c966e60de6acf1c9da738dc763cd84716d4b21195c87083032307320c",
+        "source_isolate": "2026-12-25_8015-nemochonk-reasoning-recovery-v1_ctx-decode-recovery.json",
+        "depth_target": 262144,
+        "concurrency": 1,
+        "repeat": 1,
+        "row_index": 3,
+        "recovery_max_tokens": 8192,
+        "recovery_eos": "natural EOS 4096 -> 8192 retry; reason recovery protocol",
+        "workload_note": "recovery open-ended ctx-decode instruction; same prompt family but open-ended instruction"
+      },
+      "status": "ok",
+      "error": null,
+      "model_echo": "nemochonk-nano",
+      "request": {
+        "max_tokens": 4096,
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "reasoning_effort": "low",
+        "stream": true,
+        "ignore_eos": false,
+        "min_tokens": null,
+        "eos_policy": "natural EOS; no min_tokens, no ignore_eos"
+      },
+      "completion_tokens": 930,
+      "reasoning_tokens": 713,
+      "visible_content_tokens": 214,
+      "visible_tokens_server_estimate": 217,
+      "reasoning_fraction": 0.7666666666666667,
+      "visible_fraction": 0.23010752688172043,
+      "reasoning_delta_count": 336,
+      "reasoning_chars": 2735,
+      "reasoning_delta_keys": [
+        "reasoning"
+      ],
+      "content_delta_count": 62,
+      "time_to_first_generated_delta_s": 108.92036500002723,
+      "time_to_first_visible_content_s": 123.3115863330313,
+      "time_before_visible_s": 123.3115863330313,
+      "reasoning_lead_s": 14.391221333004069,
+      "last_generated_delta_s": 125.91974670800846,
+      "last_visible_content_s": 125.91974670800846,
+      "all_delta_window_s": 17.006203832977917,
+      "all_delta_decode_tok_s": 54.68592574414356,
+      "visible_window_s": 2.6081603749771602,
+      "visible_window_basis": "first_visible_to_last_visible",
+      "visible_decode_tok_s": 82.05016917407696,
+      "visible_decode_to_end_tok_s": 81.83611171475914,
+      "visible_decode_span_tok_s": 82.05016917407696,
+      "visible_tokens_per_wall_s": 1.6994030885078077,
+      "wall_s": 125.92656883300515,
+      "wall_tok_s_total_completion": 7.385256412674118,
+      "prefill_tok_s": 2406.666558636068,
+      "prefill_tok_s_method": "usage.prompt_tokens / time_to_first_generated_delta_s (client stream TTFT; includes prompt processing; cache-assisted when prefix cache hit)",
+      "finish_reason": "stop",
+      "truncated": false,
+      "empty_content": false,
+      "visible_content_length_chars": 885,
+      "burst_span_s": 16.99938170798123,
+      "burst_threshold_s": 4.65,
+      "burst_flag": false,
+      "xml_in_content": false,
+      "reasoning_contamination": false,
+      "garble": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 885,
+        "script": {}
+      },
+      "checks": {
+        "variant": "B",
+        "visible_exists": true,
+        "visible_adequate_threshold": 32,
+        "visible_adequate": true,
+        "parse_method": "line",
+        "item_count": 10,
+        "item_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "numbered_sequence_from_1": true,
+        "exactly_10_numbered_items": true,
+        "empty_or_malformed_items": 0,
+        "duplicate_items_exact": [],
+        "duplicate_items_near": [],
+        "duplicate_items_near_count": 0,
+        "all_items_distinct": true,
+        "sentence_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "one_sentence_per_item": true,
+        "on_topic_fraction": 1.0,
+        "on_topic_heuristic": true,
+        "on_topic_basis": "heuristic keyword check only; factual accuracy is not scored",
+        "natural_stop": true,
+        "task_complete": true,
+        "complete_visible_answer": true,
+        "malformed": false,
+        "items": [
+          {
+            "number": 1,
+            "text": "RoCEv2 stands for RDMA over Converged Ethernet version 2."
+          },
+          {
+            "number": 2,
+            "text": "RoCEv2 encapsulates RDMA traffic in UDP/IP packets, typically using UDP destination port 4791."
+          },
+          {
+            "number": 3,
+            "text": "Unlike RoCEv1, RoCEv2 uses IP routing and can operate across Layer 3 networks."
+          },
+          {
+            "number": 4,
+            "text": "RoCEv2 does not use TCP and instead relies on the RDMA transport protocol for connection reliability."
+          },
+          {
+            "number": 5,
+            "text": "RoCEv2 supports both IPv4 and IPv6 addressing through GIDs."
+          },
+          {
+            "number": 6,
+            "text": "RoCEv2 applications use the same RDMA verbs interface as InfiniBand applications."
+          },
+          {
+            "number": 7,
+            "text": "RoCEv2 performance depends on lossless Ethernet behavior, commonly enabled with Priority Flow Control."
+          },
+          {
+            "number": 8,
+            "text": "RoCEv2 uses Explicit Congestion Notification and DSCP-based QoS to manage congestion."
+          },
+          {
+            "number": 9,
+            "text": "RoCEv2 can run over standard Ethernet switches when congestion control is properly configured."
+          },
+          {
+            "number": 10,
+            "text": "RoCEv2 is commonly used for low-latency, high-bandwidth communication in data-center clusters."
+          }
+        ]
+      },
+      "cache": {
+        "before": {
+          "when": "2026-12-25T09:49:43Z",
+          "prefix_cache_queries": 107373615.0,
+          "prefix_cache_hits": 93636224.0,
+          "prompt_tokens_cached": 93636224.0
+        },
+        "after": {
+          "when": "2026-12-25T09:51:50Z",
+          "prefix_cache_queries": 107635750.0,
+          "prefix_cache_hits": 93636224.0,
+          "prompt_tokens_cached": 93636224.0
+        },
+        "prefix_cache_queries_delta": 262135.0,
+        "prefix_cache_hits_delta": 0.0,
+        "cached_tokens_usage": null,
+        "cached_tokens_usage_available": false,
+        "hit_fraction_of_prompt": 0.0,
+        "cache_status": "no_cache_hit_observed"
+      },
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 1,
+        "host": "spark-2",
+        "mean_w": 68.85,
+        "joules": 8826.9128,
+        "n_samples": 123,
+        "interval_s": 0.5,
+        "raw_samples_count": 123,
+        "samples_with_power": 123,
+        "total_measured_gpu_rail_joules": 8826.9128,
+        "joules_per_completion_tok": 9.491304,
+        "joules_per_visible_tok_whole_request": 41.247256,
+        "joules_per_visible_tok_label": "whole-request GPU-rail energy including reasoning and prompt processing; not wall power",
+        "energy_scope_note": "nvidia-smi GPU rail on spark-2 only; trapezoid over timestamped samples; not wall power"
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "max_tokens": 4096,
+          "completion_tokens": 930,
+          "reasoning_tokens": 713,
+          "visible_content_tokens": 214,
+          "visible_decode_tok_s": 82.05016917407696,
+          "all_delta_decode_tok_s": 54.68592574414356,
+          "time_to_first_visible_content_s": 123.3115863330313,
+          "finish_reason": "stop",
+          "empty_content": false,
+          "truncated": false,
+          "item_count": 10,
+          "exact_10_numbered_items": true,
+          "complete_visible_answer": true,
+          "attempt_success": true,
+          "needs_retry": false,
+          "retry_reason": null,
+          "cache_status": "no_cache_hit_observed",
+          "prefix_cache_hits_delta": 0.0,
+          "energy": {
+            "joules": 8826.9128,
+            "n_samples": 123,
+            "mean_w": 68.85,
+            "joules_per_completion_tok": 9.491304,
+            "joules_per_visible_tok_whole_request": 41.247256,
+            "joules_per_visible_tok_label": "whole-request GPU-rail energy including reasoning and prompt processing; not wall power"
+          }
+        }
+      ],
+      "retry_used": false,
+      "final_max_tokens": 4096,
+      "failed_attempt_energy_joules": 0.0,
+      "failed_attempts_count": 0,
+      "visible_content_preview": "1. RoCEv2 stands for RDMA over Converged Ethernet version 2.\n2. RoCEv2 encapsulates RDMA traffic in UDP/IP packets, typically using UDP destination port 4791.\n3. Unlike RoCEv1, RoCEv2 uses IP routing and can operate across Layer 3 networks.",
+      "phase": 2,
+      "baseline_8k": {
+        "isolate_sha256": "362c364fe5a60f89254c0364efc38a11ec644aecb310859fde3cf400b468b4ae",
+        "depth_target": 8192,
+        "results": [
+          {
+            "repeat": 1,
+            "complete_visible_answer": true,
+            "visible_content_tokens": 223,
+            "reasoning_tokens": 547,
+            "time_to_first_visible_content_s": 11.713652707985602,
+            "visible_decode_tok_s": 81.60985876297825
+          },
+          {
+            "repeat": 2,
+            "complete_visible_answer": true,
+            "visible_content_tokens": 185,
+            "reasoning_tokens": 571,
+            "time_to_first_visible_content_s": 13.736822917009704,
+            "visible_decode_tok_s": 86.62799028857047
+          },
+          {
+            "repeat": 3,
+            "complete_visible_answer": true,
+            "visible_content_tokens": 248,
+            "reasoning_tokens": 632,
+            "time_to_first_visible_content_s": 12.7060899999924,
+            "visible_decode_tok_s": 94.76358434850337
+          }
+        ]
+      }
+    },
+    {
+      "cell_id": "p2_B_524288",
+      "workload": "ctx-bounded-control",
+      "variant": "B",
+      "depth_target": 524288,
+      "concurrency": 1,
+      "repeat": 1,
+      "prompt": {
+        "depth_target": 524288,
+        "target_raw_tokens": 524268,
+        "fresh_salt": "988ce1f8",
+        "filler_target": 534226,
+        "filler_sha256": "1c44a8c72660f51ae902b52e785c8969f029273066055f3a5d65116cf346ce95",
+        "filler_chars": 950127,
+        "calibration_attempts": [
+          {
+            "attempt": 1,
+            "guess_total": 524268,
+            "filler_target": 524227,
+            "overhead_tokens": 41,
+            "raw_token_count": 514456
+          },
+          {
+            "attempt": 2,
+            "guess_total": 534267,
+            "filler_target": 534226,
+            "overhead_tokens": 41,
+            "raw_token_count": 524248
+          }
+        ],
+        "instruction_text": "Ignore the numbered filler. Then write a numbered list of exactly 10 unique RoCEv2 facts. Write one sentence per fact. Stop after fact 10.",
+        "prompt_sha256": "e7cb5fea0bb60481cb545f50718430ca5fb6172ad765fc8c4484bb4432045ec4",
+        "prompt_chars": 950278,
+        "raw_token_estimate": 524248,
+        "tokenizer": "container MistralTokenizer (instruct_tokenizer.tokenizer.encode bos=False eos=False)",
+        "method": "same filler family/pack helper and target depth-20 as recovery experiment; fresh salt per cell/repetition",
+        "variant": "B",
+        "pair_id": null,
+        "pair_position": null
+      },
+      "prompt_tokens": 524263,
+      "max_tokens": 4096,
+      "initial_max_tokens": 4096,
+      "remaining_context_tokens": 524313,
+      "remaining_after_max_tokens": 520217,
+      "original": {
+        "protocol_id": "ctx-decode-256-v1",
+        "source_isolate_sha256": "5e96c0a875a67ed398262e056d9f84821d299e38674fe396bf8059183ef48868",
+        "source_isolate": "2026-12-24_8015-nemochonk-full_ctx-decode-256.json",
+        "depth_target": 524288,
+        "concurrency": 1,
+        "repeat": 1,
+        "row_index": 4,
+        "original_max_tokens": 256,
+        "original_eos": "max_tokens=256 ignore_eos=true min_tokens=256",
+        "workload_note": "original open-ended ctx-decode instruction; different frozen budget/EOS"
+      },
+      "recovery": {
+        "protocol_id": "ctx-decode-reasoning-recovery-v1",
+        "source_isolate_sha256": "68ee169c966e60de6acf1c9da738dc763cd84716d4b21195c87083032307320c",
+        "source_isolate": "2026-12-25_8015-nemochonk-reasoning-recovery-v1_ctx-decode-recovery.json",
+        "depth_target": 524288,
+        "concurrency": 1,
+        "repeat": 1,
+        "row_index": 4,
+        "recovery_max_tokens": 8192,
+        "recovery_eos": "natural EOS 4096 -> 8192 retry; reason recovery protocol",
+        "workload_note": "recovery open-ended ctx-decode instruction; same prompt family but open-ended instruction"
+      },
+      "status": "ok",
+      "error": null,
+      "model_echo": "nemochonk-nano",
+      "request": {
+        "max_tokens": 4096,
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "reasoning_effort": "low",
+        "stream": true,
+        "ignore_eos": false,
+        "min_tokens": null,
+        "eos_policy": "natural EOS; no min_tokens, no ignore_eos"
+      },
+      "completion_tokens": 2741,
+      "reasoning_tokens": 2537,
+      "visible_content_tokens": 201,
+      "visible_tokens_server_estimate": 204,
+      "reasoning_fraction": 0.9255746078073696,
+      "visible_fraction": 0.0733309011309741,
+      "reasoning_delta_count": 986,
+      "reasoning_chars": 8419,
+      "reasoning_delta_keys": [
+        "reasoning"
+      ],
+      "content_delta_count": 53,
+      "time_to_first_generated_delta_s": 283.12142300000414,
+      "time_to_first_visible_content_s": 327.71824104100233,
+      "time_before_visible_s": 327.71824104100233,
+      "reasoning_lead_s": 44.59681804099819,
+      "last_generated_delta_s": 330.0460931659909,
+      "last_visible_content_s": 330.0460931659909,
+      "all_delta_window_s": 46.93715504097054,
+      "all_delta_decode_tok_s": 58.3972334413416,
+      "visible_window_s": 2.327852124988567,
+      "visible_window_basis": "first_visible_to_last_visible",
+      "visible_decode_tok_s": 86.34569088059543,
+      "visible_decode_to_end_tok_s": 85.88506698068468,
+      "visible_decode_span_tok_s": 86.34569088059543,
+      "visible_tokens_per_wall_s": 0.6089828090304841,
+      "wall_s": 330.0585780409747,
+      "wall_tok_s_total_completion": 8.304586465435605,
+      "prefill_tok_s": 1851.7249399385519,
+      "prefill_tok_s_method": "usage.prompt_tokens / time_to_first_generated_delta_s (client stream TTFT; includes prompt processing; cache-assisted when prefix cache hit)",
+      "finish_reason": "stop",
+      "truncated": false,
+      "empty_content": false,
+      "visible_content_length_chars": 758,
+      "burst_span_s": 46.924670165986754,
+      "burst_threshold_s": 13.705,
+      "burst_flag": false,
+      "xml_in_content": false,
+      "reasoning_contamination": false,
+      "garble": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 758,
+        "script": {}
+      },
+      "checks": {
+        "variant": "B",
+        "visible_exists": true,
+        "visible_adequate_threshold": 32,
+        "visible_adequate": true,
+        "parse_method": "line",
+        "item_count": 10,
+        "item_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "numbered_sequence_from_1": true,
+        "exactly_10_numbered_items": true,
+        "empty_or_malformed_items": 0,
+        "duplicate_items_exact": [],
+        "duplicate_items_near": [],
+        "duplicate_items_near_count": 0,
+        "all_items_distinct": true,
+        "sentence_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "one_sentence_per_item": true,
+        "on_topic_fraction": 1.0,
+        "on_topic_heuristic": true,
+        "on_topic_basis": "heuristic keyword check only; factual accuracy is not scored",
+        "natural_stop": true,
+        "task_complete": true,
+        "complete_visible_answer": true,
+        "malformed": false,
+        "items": [
+          {
+            "number": 1,
+            "text": "RoCEv2 stands for RDMA over Converged Ethernet version 2."
+          },
+          {
+            "number": 2,
+            "text": "RoCEv2 transports RDMA traffic over UDP/IP, commonly using destination UDP port 4791."
+          },
+          {
+            "number": 3,
+            "text": "RoCEv2 is IP-routable, whereas RoCEv1 is confined to Layer 2 Ethernet."
+          },
+          {
+            "number": 4,
+            "text": "RoCEv2 relies on lossless Ethernet behavior, commonly provided by Priority Flow Control (PFC)."
+          },
+          {
+            "number": 5,
+            "text": "RoCEv2 can use DSCP and ECN to manage congestion."
+          },
+          {
+            "number": 6,
+            "text": "RoCEv2 supports Equal-Cost Multipath (ECMP) for traffic distribution."
+          },
+          {
+            "number": 7,
+            "text": "RoCEv2 supports multicast for broadcast RDMA operations."
+          },
+          {
+            "number": 8,
+            "text": "RoCEv2 uses queue pairs and completion queues to perform RDMA operations."
+          },
+          {
+            "number": 9,
+            "text": "RoCEv2 packets include the InfiniBand Base Transport Header (BTH)."
+          },
+          {
+            "number": 10,
+            "text": "RoCEv2 commonly uses a hash-based UDP source port to help distribute traffic across multiple paths."
+          }
+        ]
+      },
+      "cache": {
+        "before": {
+          "when": "2026-12-25T09:51:50Z",
+          "prefix_cache_queries": 107635750.0,
+          "prefix_cache_hits": 93636224.0,
+          "prompt_tokens_cached": 93636224.0
+        },
+        "after": {
+          "when": "2026-12-25T09:57:21Z",
+          "prefix_cache_queries": 108160013.0,
+          "prefix_cache_hits": 93636224.0,
+          "prompt_tokens_cached": 93636224.0
+        },
+        "prefix_cache_queries_delta": 524263.0,
+        "prefix_cache_hits_delta": 0.0,
+        "cached_tokens_usage": null,
+        "cached_tokens_usage_available": false,
+        "hit_fraction_of_prompt": 0.0,
+        "cache_status": "no_cache_hit_observed"
+      },
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 1,
+        "host": "spark-2",
+        "mean_w": 68.773,
+        "joules": 23007.6155,
+        "n_samples": 318,
+        "interval_s": 0.5,
+        "raw_samples_count": 318,
+        "samples_with_power": 318,
+        "total_measured_gpu_rail_joules": 23007.6155,
+        "joules_per_completion_tok": 8.393877,
+        "joules_per_visible_tok_whole_request": 114.465749,
+        "joules_per_visible_tok_label": "whole-request GPU-rail energy including reasoning and prompt processing; not wall power",
+        "energy_scope_note": "nvidia-smi GPU rail on spark-2 only; trapezoid over timestamped samples; not wall power"
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "max_tokens": 4096,
+          "completion_tokens": 2741,
+          "reasoning_tokens": 2537,
+          "visible_content_tokens": 201,
+          "visible_decode_tok_s": 86.34569088059543,
+          "all_delta_decode_tok_s": 58.3972334413416,
+          "time_to_first_visible_content_s": 327.71824104100233,
+          "finish_reason": "stop",
+          "empty_content": false,
+          "truncated": false,
+          "item_count": 10,
+          "exact_10_numbered_items": true,
+          "complete_visible_answer": true,
+          "attempt_success": true,
+          "needs_retry": false,
+          "retry_reason": null,
+          "cache_status": "no_cache_hit_observed",
+          "prefix_cache_hits_delta": 0.0,
+          "energy": {
+            "joules": 23007.6155,
+            "n_samples": 318,
+            "mean_w": 68.773,
+            "joules_per_completion_tok": 8.393877,
+            "joules_per_visible_tok_whole_request": 114.465749,
+            "joules_per_visible_tok_label": "whole-request GPU-rail energy including reasoning and prompt processing; not wall power"
+          }
+        }
+      ],
+      "retry_used": false,
+      "final_max_tokens": 4096,
+      "failed_attempt_energy_joules": 0.0,
+      "failed_attempts_count": 0,
+      "visible_content_preview": "1. RoCEv2 stands for RDMA over Converged Ethernet version 2.\n2. RoCEv2 transports RDMA traffic over UDP/IP, commonly using destination UDP port 4791.\n3. RoCEv2 is IP-routable, whereas RoCEv1 is confined to Layer 2 Ethernet.\n4. RoCEv2 relies",
+      "phase": 2,
+      "baseline_8k": {
+        "isolate_sha256": "362c364fe5a60f89254c0364efc38a11ec644aecb310859fde3cf400b468b4ae",
+        "depth_target": 8192,
+        "results": [
+          {
+            "repeat": 1,
+            "complete_visible_answer": true,
+            "visible_content_tokens": 223,
+            "reasoning_tokens": 547,
+            "time_to_first_visible_content_s": 11.713652707985602,
+            "visible_decode_tok_s": 81.60985876297825
+          },
+          {
+            "repeat": 2,
+            "complete_visible_answer": true,
+            "visible_content_tokens": 185,
+            "reasoning_tokens": 571,
+            "time_to_first_visible_content_s": 13.736822917009704,
+            "visible_decode_tok_s": 86.62799028857047
+          },
+          {
+            "repeat": 3,
+            "complete_visible_answer": true,
+            "visible_content_tokens": 248,
+            "reasoning_tokens": 632,
+            "time_to_first_visible_content_s": 12.7060899999924,
+            "visible_decode_tok_s": 94.76358434850337
+          }
+        ]
+      }
+    },
+    {
+      "cell_id": "p2_B_900000",
+      "workload": "ctx-bounded-control",
+      "variant": "B",
+      "depth_target": 900000,
+      "concurrency": 1,
+      "repeat": 1,
+      "prompt": {
+        "depth_target": 900000,
+        "target_raw_tokens": 899980,
+        "fresh_salt": "19ec531c",
+        "filler_target": 915803,
+        "filler_sha256": "7c20d5e31f05f70c3c34f7fbe3eafda3ab000ccd0f49d1d1cc68fe0de34a394e",
+        "filler_chars": 1665876,
+        "calibration_attempts": [
+          {
+            "attempt": 1,
+            "guess_total": 899980,
+            "filler_target": 899940,
+            "overhead_tokens": 40,
+            "raw_token_count": 884391
+          },
+          {
+            "attempt": 2,
+            "guess_total": 915843,
+            "filler_target": 915803,
+            "overhead_tokens": 40,
+            "raw_token_count": 899995
+          }
+        ],
+        "instruction_text": "Ignore the numbered filler. Then write a numbered list of exactly 10 unique RoCEv2 facts. Write one sentence per fact. Stop after fact 10.",
+        "prompt_sha256": "e3084500354866103f0381fdab04dd9d01326ac11f5587e9448a2a2cee050594",
+        "prompt_chars": 1666027,
+        "raw_token_estimate": 899995,
+        "tokenizer": "container MistralTokenizer (instruct_tokenizer.tokenizer.encode bos=False eos=False)",
+        "method": "same filler family/pack helper and target depth-20 as recovery experiment; fresh salt per cell/repetition",
+        "variant": "B",
+        "pair_id": null,
+        "pair_position": null
+      },
+      "prompt_tokens": 900010,
+      "max_tokens": 4096,
+      "initial_max_tokens": 4096,
+      "remaining_context_tokens": 148566,
+      "remaining_after_max_tokens": 144470,
+      "original": {
+        "protocol_id": "ctx-decode-256-v1",
+        "source_isolate_sha256": "5e96c0a875a67ed398262e056d9f84821d299e38674fe396bf8059183ef48868",
+        "source_isolate": "2026-12-24_8015-nemochonk-full_ctx-decode-256.json",
+        "depth_target": 900000,
+        "concurrency": 1,
+        "repeat": 1,
+        "row_index": 5,
+        "original_max_tokens": 256,
+        "original_eos": "max_tokens=256 ignore_eos=true min_tokens=256",
+        "workload_note": "original open-ended ctx-decode instruction; different frozen budget/EOS"
+      },
+      "recovery": {
+        "protocol_id": "ctx-decode-reasoning-recovery-v1",
+        "source_isolate_sha256": "68ee169c966e60de6acf1c9da738dc763cd84716d4b21195c87083032307320c",
+        "source_isolate": "2026-12-25_8015-nemochonk-reasoning-recovery-v1_ctx-decode-recovery.json",
+        "depth_target": 900000,
+        "concurrency": 1,
+        "repeat": 1,
+        "row_index": 5,
+        "recovery_max_tokens": 8192,
+        "recovery_eos": "natural EOS 4096 -> 8192 retry; reason recovery protocol",
+        "workload_note": "recovery open-ended ctx-decode instruction; same prompt family but open-ended instruction"
+      },
+      "status": "ok",
+      "error": null,
+      "model_echo": "nemochonk-nano",
+      "request": {
+        "max_tokens": 4096,
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "reasoning_effort": "low",
+        "stream": true,
+        "ignore_eos": false,
+        "min_tokens": null,
+        "eos_policy": "natural EOS; no min_tokens, no ignore_eos"
+      },
+      "completion_tokens": 2410,
+      "reasoning_tokens": 2184,
+      "visible_content_tokens": 223,
+      "visible_tokens_server_estimate": 226,
+      "reasoning_fraction": 0.9062240663900415,
+      "visible_fraction": 0.09253112033195021,
+      "reasoning_delta_count": 888,
+      "reasoning_chars": 8008,
+      "reasoning_delta_keys": [
+        "reasoning"
+      ],
+      "content_delta_count": 59,
+      "time_to_first_generated_delta_s": 658.8052072499995,
+      "time_to_first_visible_content_s": 701.5849361250293,
+      "time_before_visible_s": 701.5849361250293,
+      "reasoning_lead_s": 42.77972887502983,
+      "last_generated_delta_s": 704.3701249590376,
+      "last_visible_content_s": 704.3701249590376,
+      "all_delta_window_s": 45.638081084005535,
+      "all_delta_decode_tok_s": 52.80677764614902,
+      "visible_window_s": 2.785188834008295,
+      "visible_window_basis": "first_visible_to_last_visible",
+      "visible_decode_tok_s": 80.06638446811174,
+      "visible_decode_to_end_tok_s": 78.01697750883982,
+      "visible_decode_span_tok_s": 80.06638446811174,
+      "visible_tokens_per_wall_s": 0.3165620337265059,
+      "wall_s": 704.443288334005,
+      "wall_tok_s_total_completion": 3.421141261349234,
+      "prefill_tok_s": 1366.1245996473576,
+      "prefill_tok_s_method": "usage.prompt_tokens / time_to_first_generated_delta_s (client stream TTFT; includes prompt processing; cache-assisted when prefix cache hit)",
+      "finish_reason": "stop",
+      "truncated": false,
+      "empty_content": false,
+      "visible_content_length_chars": 865,
+      "burst_span_s": 45.56491770903813,
+      "burst_threshold_s": 12.05,
+      "burst_flag": false,
+      "xml_in_content": false,
+      "reasoning_contamination": false,
+      "garble": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 865,
+        "script": {}
+      },
+      "checks": {
+        "variant": "B",
+        "visible_exists": true,
+        "visible_adequate_threshold": 32,
+        "visible_adequate": true,
+        "parse_method": "line",
+        "item_count": 10,
+        "item_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "numbered_sequence_from_1": true,
+        "exactly_10_numbered_items": true,
+        "empty_or_malformed_items": 0,
+        "duplicate_items_exact": [],
+        "duplicate_items_near": [],
+        "duplicate_items_near_count": 0,
+        "all_items_distinct": true,
+        "sentence_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "one_sentence_per_item": true,
+        "on_topic_fraction": 1.0,
+        "on_topic_heuristic": true,
+        "on_topic_basis": "heuristic keyword check only; factual accuracy is not scored",
+        "natural_stop": true,
+        "task_complete": true,
+        "complete_visible_answer": true,
+        "malformed": false,
+        "items": [
+          {
+            "number": 1,
+            "text": "RoCEv2 is RDMA over Converged Ethernet version 2, enabling direct memory access between hosts over Ethernet."
+          },
+          {
+            "number": 2,
+            "text": "RoCEv2 encapsulates RDMA traffic in UDP/IP packets, typically using UDP destination port 4791."
+          },
+          {
+            "number": 3,
+            "text": "RoCEv2 does not use TCP; it relies on UDP for transport."
+          },
+          {
+            "number": 4,
+            "text": "Unlike RoCEv1, RoCEv2 uses IP addressing and can be routed across Layer 3 networks."
+          },
+          {
+            "number": 5,
+            "text": "RoCEv2 supports both IPv4 and IPv6."
+          },
+          {
+            "number": 6,
+            "text": "RoCEv2 deployments commonly require a lossless Ethernet fabric, often using Priority Flow Control (PFC) to prevent packet loss."
+          },
+          {
+            "number": 7,
+            "text": "RoCEv2 can use Explicit Congestion Notification (ECN) to signal congestion before packets are dropped."
+          },
+          {
+            "number": 8,
+            "text": "RoCEv2 supports QoS through DSCP markings to prioritize RDMA traffic."
+          },
+          {
+            "number": 9,
+            "text": "RoCEv2 identifies RDMA endpoints with 128-bit Global IDs (GIDs)."
+          },
+          {
+            "number": 10,
+            "text": "RoCEv2 supports reliable connected (RC) queue pairs for acknowledged, ordered delivery."
+          }
+        ]
+      },
+      "cache": {
+        "before": {
+          "when": "2026-12-25T09:57:22Z",
+          "prefix_cache_queries": 108160013.0,
+          "prefix_cache_hits": 93636224.0,
+          "prompt_tokens_cached": 93636224.0
+        },
+        "after": {
+          "when": "2026-12-25T10:09:08Z",
+          "prefix_cache_queries": 109625451.0,
+          "prefix_cache_hits": 94200832.0,
+          "prompt_tokens_cached": 94200832.0
+        },
+        "prefix_cache_queries_delta": 1465438.0,
+        "prefix_cache_hits_delta": 564608.0,
+        "cached_tokens_usage": null,
+        "cached_tokens_usage_available": false,
+        "hit_fraction_of_prompt": 0.6273,
+        "cache_status": "prefix_cache_hit"
+      },
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 1,
+        "host": "spark-2",
+        "mean_w": 70.836,
+        "joules": 50200.6026,
+        "n_samples": 671,
+        "interval_s": 0.5,
+        "raw_samples_count": 671,
+        "samples_with_power": 671,
+        "total_measured_gpu_rail_joules": 50200.6026,
+        "joules_per_completion_tok": 20.830126,
+        "joules_per_visible_tok_whole_request": 225.11481,
+        "joules_per_visible_tok_label": "whole-request GPU-rail energy including reasoning and prompt processing; not wall power",
+        "energy_scope_note": "nvidia-smi GPU rail on spark-2 only; trapezoid over timestamped samples; not wall power"
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "max_tokens": 4096,
+          "completion_tokens": 2410,
+          "reasoning_tokens": 2184,
+          "visible_content_tokens": 223,
+          "visible_decode_tok_s": 80.06638446811174,
+          "all_delta_decode_tok_s": 52.80677764614902,
+          "time_to_first_visible_content_s": 701.5849361250293,
+          "finish_reason": "stop",
+          "empty_content": false,
+          "truncated": false,
+          "item_count": 10,
+          "exact_10_numbered_items": true,
+          "complete_visible_answer": true,
+          "attempt_success": true,
+          "needs_retry": false,
+          "retry_reason": null,
+          "cache_status": "prefix_cache_hit",
+          "prefix_cache_hits_delta": 564608.0,
+          "energy": {
+            "joules": 50200.6026,
+            "n_samples": 671,
+            "mean_w": 70.836,
+            "joules_per_completion_tok": 20.830126,
+            "joules_per_visible_tok_whole_request": 225.11481,
+            "joules_per_visible_tok_label": "whole-request GPU-rail energy including reasoning and prompt processing; not wall power"
+          }
+        }
+      ],
+      "retry_used": false,
+      "final_max_tokens": 4096,
+      "failed_attempt_energy_joules": 0.0,
+      "failed_attempts_count": 0,
+      "visible_content_preview": "1. RoCEv2 is RDMA over Converged Ethernet version 2, enabling direct memory access between hosts over Ethernet.\n2. RoCEv2 encapsulates RDMA traffic in UDP/IP packets, typically using UDP destination port 4791.\n3. RoCEv2 does not use TCP; it",
+      "phase": 2,
+      "baseline_8k": {
+        "isolate_sha256": "362c364fe5a60f89254c0364efc38a11ec644aecb310859fde3cf400b468b4ae",
+        "depth_target": 8192,
+        "results": [
+          {
+            "repeat": 1,
+            "complete_visible_answer": true,
+            "visible_content_tokens": 223,
+            "reasoning_tokens": 547,
+            "time_to_first_visible_content_s": 11.713652707985602,
+            "visible_decode_tok_s": 81.60985876297825
+          },
+          {
+            "repeat": 2,
+            "complete_visible_answer": true,
+            "visible_content_tokens": 185,
+            "reasoning_tokens": 571,
+            "time_to_first_visible_content_s": 13.736822917009704,
+            "visible_decode_tok_s": 86.62799028857047
+          },
+          {
+            "repeat": 3,
+            "complete_visible_answer": true,
+            "visible_content_tokens": 248,
+            "reasoning_tokens": 632,
+            "time_to_first_visible_content_s": 12.7060899999924,
+            "visible_decode_tok_s": 94.76358434850337
+          }
+        ]
+      }
+    },
+    {
+      "cell_id": "p2_B_1000000",
+      "workload": "ctx-bounded-control",
+      "variant": "B",
+      "depth_target": 1000000,
+      "concurrency": 1,
+      "repeat": 1,
+      "prompt": {
+        "depth_target": 1000000,
+        "target_raw_tokens": 999980,
+        "fresh_salt": "66987792",
+        "filler_target": 1016013,
+        "filler_sha256": "69e9c72a1a48324572bc58857acedb736b9d6a4a73dcb98c9e1a8cfa245fd5ce",
+        "filler_chars": 1891119,
+        "calibration_attempts": [
+          {
+            "attempt": 1,
+            "guess_total": 999980,
+            "filler_target": 999941,
+            "overhead_tokens": 39,
+            "raw_token_count": 984162
+          },
+          {
+            "attempt": 2,
+            "guess_total": 1016052,
+            "filler_target": 1016013,
+            "overhead_tokens": 39,
+            "raw_token_count": 999940
+          }
+        ],
+        "instruction_text": "Ignore the numbered filler. Then write a numbered list of exactly 10 unique RoCEv2 facts. Write one sentence per fact. Stop after fact 10.",
+        "prompt_sha256": "afcbdb3d7c84d045f2b308305823f6f4343e8c47aedf0f085ef830fd44faa215",
+        "prompt_chars": 1891270,
+        "raw_token_estimate": 999940,
+        "tokenizer": "container MistralTokenizer (instruct_tokenizer.tokenizer.encode bos=False eos=False)",
+        "method": "same filler family/pack helper and target depth-20 as recovery experiment; fresh salt per cell/repetition",
+        "variant": "B",
+        "pair_id": null,
+        "pair_position": null
+      },
+      "prompt_tokens": 999955,
+      "max_tokens": 4096,
+      "initial_max_tokens": 4096,
+      "remaining_context_tokens": 48621,
+      "remaining_after_max_tokens": 44525,
+      "original": {
+        "protocol_id": "ctx-decode-256-v1",
+        "source_isolate_sha256": "5e96c0a875a67ed398262e056d9f84821d299e38674fe396bf8059183ef48868",
+        "source_isolate": "2026-12-24_8015-nemochonk-full_ctx-decode-256.json",
+        "depth_target": 1000000,
+        "concurrency": 1,
+        "repeat": 1,
+        "row_index": 6,
+        "original_max_tokens": 256,
+        "original_eos": "max_tokens=256 ignore_eos=true min_tokens=256",
+        "workload_note": "original open-ended ctx-decode instruction; different frozen budget/EOS"
+      },
+      "recovery": {
+        "protocol_id": "ctx-decode-reasoning-recovery-v1",
+        "source_isolate_sha256": "68ee169c966e60de6acf1c9da738dc763cd84716d4b21195c87083032307320c",
+        "source_isolate": "2026-12-25_8015-nemochonk-reasoning-recovery-v1_ctx-decode-recovery.json",
+        "depth_target": 1000000,
+        "concurrency": 1,
+        "repeat": 1,
+        "row_index": 6,
+        "recovery_max_tokens": 8192,
+        "recovery_eos": "natural EOS 4096 -> 8192 retry; reason recovery protocol",
+        "workload_note": "recovery open-ended ctx-decode instruction; same prompt family but open-ended instruction"
+      },
+      "status": "ok",
+      "error": null,
+      "model_echo": "nemochonk-nano",
+      "request": {
+        "max_tokens": 4096,
+        "temperature": 0.0,
+        "top_p": 1.0,
+        "reasoning_effort": "low",
+        "stream": true,
+        "ignore_eos": false,
+        "min_tokens": null,
+        "eos_policy": "natural EOS; no min_tokens, no ignore_eos"
+      },
+      "completion_tokens": 1337,
+      "reasoning_tokens": 1122,
+      "visible_content_tokens": 212,
+      "visible_tokens_server_estimate": 215,
+      "reasoning_fraction": 0.8391922213911742,
+      "visible_fraction": 0.15856394913986538,
+      "reasoning_delta_count": 456,
+      "reasoning_chars": 4366,
+      "reasoning_delta_keys": [
+        "reasoning"
+      ],
+      "content_delta_count": 60,
+      "time_to_first_generated_delta_s": 774.8802910000086,
+      "time_to_first_visible_content_s": 804.0586928330013,
+      "time_before_visible_s": 804.0586928330013,
+      "reasoning_lead_s": 29.178401832992677,
+      "last_generated_delta_s": 807.0089567920077,
+      "last_visible_content_s": 807.0089567920077,
+      "all_delta_window_s": 32.15274649998173,
+      "all_delta_decode_tok_s": 41.58276183344896,
+      "visible_window_s": 2.9502639590064064,
+      "visible_window_basis": "first_visible_to_last_visible",
+      "visible_decode_tok_s": 71.85797709822467,
+      "visible_decode_to_end_tok_s": 71.27620492436365,
+      "visible_decode_span_tok_s": 71.85797709822467,
+      "visible_tokens_per_wall_s": 0.2626906088711425,
+      "wall_s": 807.0330374999903,
+      "wall_tok_s_total_completion": 1.6566855851920634,
+      "prefill_tok_s": 1290.4638453373555,
+      "prefill_tok_s_method": "usage.prompt_tokens / time_to_first_generated_delta_s (client stream TTFT; includes prompt processing; cache-assisted when prefix cache hit)",
+      "finish_reason": "stop",
+      "truncated": false,
+      "empty_content": false,
+      "visible_content_length_chars": 829,
+      "burst_span_s": 32.12866579199908,
+      "burst_threshold_s": 6.685,
+      "burst_flag": false,
+      "xml_in_content": false,
+      "reasoning_contamination": false,
+      "garble": {
+        "garble": false,
+        "kinds": [],
+        "kinds_named": [],
+        "chars": 829,
+        "script": {}
+      },
+      "checks": {
+        "variant": "B",
+        "visible_exists": true,
+        "visible_adequate_threshold": 32,
+        "visible_adequate": true,
+        "parse_method": "line",
+        "item_count": 10,
+        "item_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "numbered_sequence_from_1": true,
+        "exactly_10_numbered_items": true,
+        "empty_or_malformed_items": 0,
+        "duplicate_items_exact": [],
+        "duplicate_items_near": [],
+        "duplicate_items_near_count": 0,
+        "all_items_distinct": true,
+        "sentence_counts": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "one_sentence_per_item": true,
+        "on_topic_fraction": 1.0,
+        "on_topic_heuristic": true,
+        "on_topic_basis": "heuristic keyword check only; factual accuracy is not scored",
+        "natural_stop": true,
+        "task_complete": true,
+        "complete_visible_answer": true,
+        "malformed": false,
+        "items": [
+          {
+            "number": 1,
+            "text": "RoCEv2 stands for RDMA over Converged Ethernet version 2."
+          },
+          {
+            "number": 2,
+            "text": "RoCEv2 carries InfiniBand RDMA traffic over UDP/IP and Ethernet."
+          },
+          {
+            "number": 3,
+            "text": "RoCEv2 commonly uses UDP destination port 4791."
+          },
+          {
+            "number": 4,
+            "text": "Unlike RoCEv1, RoCEv2 can be routed across IP networks because it uses UDP/IP."
+          },
+          {
+            "number": 5,
+            "text": "RoCEv2 depends on lossless Ethernet behavior, often using Priority Flow Control and Explicit Congestion Notification."
+          },
+          {
+            "number": 6,
+            "text": "RoCEv2 uses queue pairs and completion queues similar to InfiniBand verbs."
+          },
+          {
+            "number": 7,
+            "text": "RoCEv2 can run on standard Ethernet NICs that support RDMA without InfiniBand hardware."
+          },
+          {
+            "number": 8,
+            "text": "RoCEv2 performance depends heavily on MTU, QoS, and congestion-control configuration."
+          },
+          {
+            "number": 9,
+            "text": "RoCEv2 is widely used for low-latency storage, HPC, and distributed machine learning."
+          },
+          {
+            "number": 10,
+            "text": "RoCEv2 deployments usually rely on network segmentation, ACLs, and optional IPsec for security."
+          }
+        ]
+      },
+      "cache": {
+        "before": {
+          "when": "2026-12-25T10:09:09Z",
+          "prefix_cache_queries": 109625451.0,
+          "prefix_cache_hits": 94200832.0,
+          "prompt_tokens_cached": 94200832.0
+        },
+        "after": {
+          "when": "2026-12-25T10:22:37Z",
+          "prefix_cache_queries": 112322408.0,
+          "prefix_cache_hits": 95894656.0,
+          "prompt_tokens_cached": 95894656.0
+        },
+        "prefix_cache_queries_delta": 2696957.0,
+        "prefix_cache_hits_delta": 1693824.0,
+        "cached_tokens_usage": null,
+        "cached_tokens_usage_available": false,
+        "hit_fraction_of_prompt": 1.6939,
+        "cache_status": "prefix_cache_hit"
+      },
+      "energy": {
+        "rail": "gpu_nvidia_smi",
+        "nodes": 1,
+        "host": "spark-2",
+        "mean_w": 71.658,
+        "joules": 58136.1481,
+        "n_samples": 756,
+        "interval_s": 0.5,
+        "raw_samples_count": 756,
+        "samples_with_power": 756,
+        "total_measured_gpu_rail_joules": 58136.1481,
+        "joules_per_completion_tok": 43.482534,
+        "joules_per_visible_tok_whole_request": 274.227114,
+        "joules_per_visible_tok_label": "whole-request GPU-rail energy including reasoning and prompt processing; not wall power",
+        "energy_scope_note": "nvidia-smi GPU rail on spark-2 only; trapezoid over timestamped samples; not wall power"
+      },
+      "attempts": [
+        {
+          "attempt": 1,
+          "max_tokens": 4096,
+          "completion_tokens": 1337,
+          "reasoning_tokens": 1122,
+          "visible_content_tokens": 212,
+          "visible_decode_tok_s": 71.85797709822467,
+          "all_delta_decode_tok_s": 41.58276183344896,
+          "time_to_first_visible_content_s": 804.0586928330013,
+          "finish_reason": "stop",
+          "empty_content": false,
+          "truncated": false,
+          "item_count": 10,
+          "exact_10_numbered_items": true,
+          "complete_visible_answer": true,
+          "attempt_success": true,
+          "needs_retry": false,
+          "retry_reason": null,
+          "cache_status": "prefix_cache_hit",
+          "prefix_cache_hits_delta": 1693824.0,
+          "energy": {
+            "joules": 58136.1481,
+            "n_samples": 756,
+            "mean_w": 71.658,
+            "joules_per_completion_tok": 43.482534,
+            "joules_per_visible_tok_whole_request": 274.227114,
+            "joules_per_visible_tok_label": "whole-request GPU-rail energy including reasoning and prompt processing; not wall power"
+          }
+        }
+      ],
+      "retry_used": false,
+      "final_max_tokens": 4096,
+      "failed_attempt_energy_joules": 0.0,
+      "failed_attempts_count": 0,
+      "visible_content_preview": "1. RoCEv2 stands for RDMA over Converged Ethernet version 2.\n2. RoCEv2 carries InfiniBand RDMA traffic over UDP/IP and Ethernet.\n3. RoCEv2 commonly uses UDP destination port 4791.\n4. Unlike RoCEv1, RoCEv2 can be routed across IP networks be",
+      "phase": 2,
+      "baseline_8k": {
+        "isolate_sha256": "362c364fe5a60f89254c0364efc38a11ec644aecb310859fde3cf400b468b4ae",
+        "depth_target": 8192,
+        "results": [
+          {
+            "repeat": 1,
+            "complete_visible_answer": true,
+            "visible_content_tokens": 223,
+            "reasoning_tokens": 547,
+            "time_to_first_visible_content_s": 11.713652707985602,
+            "visible_decode_tok_s": 81.60985876297825
+          },
+          {
+            "repeat": 2,
+            "complete_visible_answer": true,
+            "visible_content_tokens": 185,
+            "reasoning_tokens": 571,
+            "time_to_first_visible_content_s": 13.736822917009704,
+            "visible_decode_tok_s": 86.62799028857047
+          },
+          {
+            "repeat": 3,
+            "complete_visible_answer": true,
+            "visible_content_tokens": 248,
+            "reasoning_tokens": 632,
+            "time_to_first_visible_content_s": 12.7060899999924,
+            "visible_decode_tok_s": 94.76358434850337
+          }
+        ]
+      }
+    }
+  ],
+  "baseline_8k": {
+    "isolate_sha256": "362c364fe5a60f89254c0364efc38a11ec644aecb310859fde3cf400b468b4ae",
+    "depth_target": 8192,
+    "results": [
+      {
+        "repeat": 1,
+        "complete_visible_answer": true,
+        "visible_content_tokens": 223,
+        "reasoning_tokens": 547,
+        "time_to_first_visible_content_s": 11.713652707985602,
+        "visible_decode_tok_s": 81.60985876297825
+      },
+      {
+        "repeat": 2,
+        "complete_visible_answer": true,
+        "visible_content_tokens": 185,
+        "reasoning_tokens": 571,
+        "time_to_first_visible_content_s": 13.736822917009704,
+        "visible_decode_tok_s": 86.62799028857047
+      },
+      {
+        "repeat": 3,
+        "complete_visible_answer": true,
+        "visible_content_tokens": 248,
+        "reasoning_tokens": 632,
+        "time_to_first_visible_content_s": 12.7060899999924,
+        "visible_decode_tok_s": 94.76358434850337
+      }
+    ]
+  },
+  "phase2": {
+    "requested_depths": [
+      32768,
+      131072,
+      262144,
+      524288,
+      900000,
+      1000000
+    ],
+    "depths_run": [
+      32768,
+      131072,
+      262144,
+      524288,
+      900000,
+      1000000
+    ],
+    "stop_rule": "stop if two consecutive depths fail at both 4096 and 8192 budgets",
+    "stop_rule_triggered": false,
+    "stopped_after_depth": null,
+    "prompt_variant": "B",
+    "prompt_instruction": "Ignore the numbered filler. Then write a numbered list of exactly 10 unique RoCEv2 facts. Write one sentence per fact. Stop after fact 10."
+  },
+  "note": "Separately versioned Phase 2 bounded generation depth ladder of ctx-bounded-reasoning-control-v1 (not ctx-decode-256-v1 and not ctx-decode-reasoning-recovery-v1). Exact bounded prompt B at six depths, fresh salt per depth, 4096 natural EOS with one 8192 retry for empty/incomplete responses."
+}
